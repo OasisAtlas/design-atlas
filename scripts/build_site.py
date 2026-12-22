@@ -6,6 +6,9 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlparse
+
+from read_brand import MANIFEST, upstream_url
 
 ROOT = Path(__file__).resolve().parents[1]
 HEX = r"#[0-9a-fA-F]{6}(?!\w)|#[0-9a-fA-F]{3}(?!\w)"
@@ -229,6 +232,10 @@ def palette(key, colors):
             for choices in PREFERRED
         ]
     p = {k: colors[n] if n else None for k, n in zip(ROLES, names)}
+    return ensure_contrast(p, colors, notes)
+
+
+def ensure_contrast(p, colors, notes):
     pool = list(dict.fromkeys(colors.values()))
     if not p["bg"] or not p["accent"] or len(pool) < 2:
         raise ValueError("missing canvas, action or readable pair")
@@ -319,6 +326,66 @@ def parse(path, meta):
     colors = read_colors(header or raw)
     p, on, fill, notes = palette(key, colors)
     font, style, radius, button = dimensions(key, header, raw)
+    blocks = [v for k, v in colors.items() if k.startswith("block-")]
+    return describe(
+        key,
+        meta,
+        p,
+        on,
+        fill,
+        notes,
+        font,
+        style,
+        radius,
+        button,
+        blocks=blocks,
+        markdown=raw,
+        source="bundled",
+    )
+
+
+def measured(key, meta, site):
+    """Build a visual theme from public CSS observations only. Never read remote Markdown."""
+    if urlparse(site["url"]).scheme != "https" or not urlparse(site["url"]).hostname:
+        raise ValueError("Source must be an HTTPS page")
+    tokens = site["tokens"]
+    colors = {name: tokens[name]["hex"] for name in (*ROLES, "onAccent")}
+    if any(not re.fullmatch(r"#[a-f0-9]{6}", c) for c in colors.values()):
+        raise ValueError("Invalid sRGB sample")
+    p = {name: colors[name] for name in ROLES}
+    colors["on-primary"] = colors.pop("onAccent")
+    p, on, fill, notes = ensure_contrast(p, colors, [])
+    stack = tokens["font"]["computed"]
+    font = stack.split(",")[0].strip(" '\"")
+    style = "sans-serif"
+    if "mono" in font.lower():
+        style = "monospace"
+    elif re.search(r"(?<!-)serif|georgia", stack, re.IGNORECASE):
+        style = "serif"
+    radius, button = (tokens[k]["computed"] for k in ("radius", "buttonRadius"))
+    if not all(
+        re.fullmatch(r"\d+(?:\.\d+)?(?:e\+?\d+)?px", n) for n in (radius, button)
+    ):
+        raise ValueError("Invalid radius")
+    return describe(
+        key,
+        meta,
+        p,
+        on,
+        fill,
+        notes,
+        font,
+        style,
+        radius,
+        button,
+        blocks=[],
+        source="measured",
+        upstream=upstream_url(key),
+        sample={field: site[field] for field in ("url", "section", "capturedAt")},
+    )
+
+
+def describe(key, meta, p, on, fill, notes, font, style, radius, button, **details):
     theme = "dark" if luminance(p["bg"]) < 0.179 else "light"
     tone = "深色" if theme == "dark" else "浅色"
     corners = "直角" if radius == "0px" else f"{radius} 圆角"
@@ -329,9 +396,8 @@ def parse(path, meta):
         else ("直角按钮" if button == "0px" else f"{button} 圆角按钮")
     )
     summary = f"{tone}画布配 {font} {family}标题，面板采用{corners}，以 {p['accent']} 为强调色，操作使用{shape}。"
-    blocks = [v for k, v in colors.items() if k.startswith("block-")]
     return {
-        "blocks": blocks,
+        **details,
         "id": key,
         "name": meta["name"],
         "category": meta["category"],
@@ -346,12 +412,19 @@ def parse(path, meta):
         "fontStyle": style,
         "summary": summary,
         "fallback": notes,
-        "markdown": raw,
     }
 
 
 def main():
-    entries = json.loads((ROOT / "sources.json").read_text(encoding="utf8"))["brands"]
+    entries = MANIFEST["brands"]
+    remote = MANIFEST["remote"]
+    samples = json.loads((ROOT / "measurements.json").read_text(encoding="utf8"))[
+        "measurements"
+    ]
+    if entries.keys() & remote.keys() or remote.keys() != samples.keys():
+        raise SystemExit("CSS inventory and remote routes disagree")
+    if (len(entries), len(remote)) != (84, 50):
+        raise SystemExit("Unexpected catalog size for this release")
     files = {f.parent.name: f for f in sorted((ROOT / "brands").glob("*/DESIGN.md"))}
     if not entries or entries.keys() != files.keys():
         raise SystemExit(f"Source inventory mismatch: {set(entries) ^ set(files)}")
@@ -368,6 +441,12 @@ def main():
             StopIteration,
         ) as e:
             errors.append(f"{key}: {e!r}")
+    for key, meta in remote.items():
+        try:
+            rows.append(measured(key, meta, samples[key]))
+        except (ValueError, KeyError, TypeError) as e:
+            errors.append(f"{key}: {e!r}")
+    rows.sort(key=lambda row: row["id"])
     if errors:
         raise SystemExit("\n".join(errors))
     out = ROOT / "docs"
@@ -386,7 +465,7 @@ def main():
     (out / "atlas-data.js").write_text(
         "window.ATLAS=" + encode(meta) + ";\n", encoding="utf8"
     )
-    docs = {r["id"]: r["markdown"] for r in rows}
+    docs = {r["id"]: r["markdown"] for r in rows if r["source"] == "bundled"}
     (out / "markdown.js").write_text(
         "window.ATLAS_MD=" + encode(docs) + ";\n", encoding="utf8"
     )
@@ -412,7 +491,7 @@ def main():
         worker.write_text(content, encoding="utf8")
     themes = Counter(row["theme"] for row in rows)
     print(
-        f"成功解析 {len(rows)}/{len(files)} · light {themes['light']} · dark {themes['dark']} · 错误 0"
+        f"成功解析 {len(rows)}/{len(files) + len(remote)} · 本地 {len(files)} · 官网 CSS {len(remote)} · light {themes['light']} · dark {themes['dark']} · 错误 0"
     )
     changes = [
         r["id"] + "(" + ",".join(r["fallback"]) + ")" for r in rows if r["fallback"]

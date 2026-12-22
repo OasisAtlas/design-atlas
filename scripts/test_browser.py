@@ -2,7 +2,9 @@
 
 import argparse
 import json
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 
 from playwright.sync_api import sync_playwright
 
@@ -14,6 +16,12 @@ def run(browser, width):
     page = browser.new_page(viewport={"width": width, "height": 860})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on(
+        "request",
+        lambda r: (
+            errors.append(r.url) if r.url.startswith(("http:", "https:")) else None
+        ),
+    )
     page.set_default_timeout(5000)
     # Clipboard spy avoids overwriting the operator's system clipboard.
     page.add_init_script(
@@ -36,6 +44,16 @@ def run(browser, width):
     page.fill("#query", "__missing__")
     assert page.is_visible("#empty")
     page.click('[data-do="reset"]')
+    page.select_option("#source", "measured")
+    assert "50 套" in page.inner_text("#matches")
+    assert page.locator(".card [data-copy=markdown]").count() == 0
+    page.fill("#query", "arc")
+    assert page.is_visible('[data-brand="arc"] .upstream')
+    page.click('[data-do="reset"]')
+    page.select_option("#source", "bundled")
+    assert "84 套" in page.inner_text("#matches")
+    assert page.locator(".card .upstream").count() == 0
+    page.click('[data-do="reset"]')
     page.fill("#query", "#533afd")
     assert page.is_visible('[data-brand="stripe"]')
     page.click('[data-do="reset"]')
@@ -54,13 +72,16 @@ def run(browser, width):
             mini.style.getPropertyValue('--accent')!==b.palette.accent ||
             card.scrollWidth>card.clientWidth+1 || card.querySelector('.metadata h2').offsetHeight>55 ||
             card.querySelectorAll('.pal b').length!==6) issues.push(['layout',id,card.scrollWidth,card.clientWidth]);
+        const remote=b.source==='measured',link=card.querySelector('.upstream');
+        if(remote ? (!link || link.href!==b.upstream || link.target!=='_blank'|| ATLAS_MD[id] || card.querySelector('[data-copy=markdown]')) : !!link) issues.push(['upstream',id]);
+        if (card.querySelectorAll('[data-copy]').length!==(remote?2:3))issues.push(['actions',id]);
         for (const btn of card.querySelectorAll('[data-copy]')){
           window.lastCopy='';
           btn.click();
           await Promise.resolve();
           const ok = btn.dataset.copy==='markdown' ? lastCopy===ATLAS_MD[id] :
-            btn.dataset.copy==='prompt' ? lastCopy.includes('brands/'+id+'/DESIGN.md') :
-            lastCopy.includes('skills add') && lastCopy.includes(b.name);
+            btn.dataset.copy==='prompt' ? lastCopy.includes(remote?b.upstream:'brands/'+id+'/DESIGN.md') :
+            lastCopy.includes('skills add') && lastCopy.includes(b.name) && (!remote || lastCopy.includes('上游'));
           if(!ok||!document.querySelector('#toast').textContent.includes('已复制')) issues.push(['copy',id,btn.dataset.copy]);
         }
       }
@@ -98,6 +119,16 @@ def run(browser, width):
         btn.click();
         const stage=document.querySelector('#sample');
         const style=getComputedStyle(stage);
+        const isRemote=b.source==='measured';
+        if(document.querySelector('#origin').hidden===isRemote ||
+           document.querySelector('#fullDoc').hidden===isRemote ||
+           document.querySelector('#preview [data-copy=markdown]').hidden!==isRemote ||
+           (isRemote && (document.querySelector('#reference').href!==b.upstream ||
+               document.querySelector('#fullDoc').href!==b.upstream ||
+               document.querySelector('#official').href!==b.sample.url))) problems.push(['source switch',b.id]);
+        if(!stage.querySelector('.primary').getBoundingClientRect().width ||
+            getComputedStyle(stage.querySelector('.primary')).color===getComputedStyle(stage.querySelector('.primary')).backgroundColor)
+             problems.push(['button',b.id]);
         if(document.querySelector('#selected').textContent!==b.name ||
            document.querySelectorAll('#colors button').length!==6 ||
            !Object.entries(b.palette).every(([k,v])=>style.getPropertyValue('--'+k).trim()===v) ||
@@ -112,14 +143,61 @@ def run(browser, width):
       return problems;
     }""")
     assert not issues, issues[:12]
+    page.goto((ROOT / "docs/index.html").as_uri() + "#preview/arc")
+    page.wait_for_selector("#reference")
+    page.click(".switch")
+    assert not page.is_visible("#origin") and not page.is_visible("#fullDoc")
+    page.click(".switch")
+    page.click(".copyRule")
+    assert "/design-md/arc/DESIGN.md" in page.evaluate("lastCopy")
     page.click(".back")
     page.wait_for_selector("#library")
     assert not errors, errors
     page.close()
     print(
-        f"{width}px · {len(DATA)} cards, {len(DATA) * 3} copy actions, {len(DATA)} skins OK",
+        f"{width}px · {len(DATA)} cards, {len(DATA) * 2 + sum(1 for b in DATA if b['source'] == 'bundled')} copy actions, 50 links, {len(DATA)} skins OK",
         flush=True,
     )
+
+
+def offline_preview(browser):
+    """Reload a deep link after caching the gallery on a Pages-style subpath."""
+
+    class Handler(SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(ROOT / "docs"), **kwargs)
+
+        def log_message(self, *args):
+            pass
+
+        def translate_path(self, path):
+            return super().translate_path(path.removeprefix("/design-atlas"))
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        ctx = browser.new_context(viewport={"width": 390, "height": 844})
+        try:
+            page = ctx.new_page()
+            page.goto(f"http://127.0.0.1:{server.server_port}/design-atlas/")
+            page.wait_for_function(
+                "navigator.serviceWorker.controller !== null", timeout=10000
+            )
+            page.click('[data-brand="arc"] .try')
+            page.wait_for_selector("#reference")
+            assert page.url.endswith("#preview/arc")
+            ctx.set_offline(True)
+            page.reload(wait_until="networkidle")
+            page.wait_for_selector("#reference")
+            assert page.inner_text("#selected") == "Arc"
+            assert page.evaluate(
+                "ATLAS.length===134 && Object.keys(ATLAS_MD).length===84"
+            )
+            print("Offline reload of #preview/arc OK", flush=True)
+        finally:
+            ctx.close()
+            server.shutdown()
+            worker.join()
 
 
 if __name__ == "__main__":
@@ -136,4 +214,6 @@ if __name__ == "__main__":
             browser = engine.launch(headless=True)
             for width in [390, 1440]:
                 run(browser, width)
+            if engine.name == "chromium":
+                offline_preview(browser)
             browser.close()

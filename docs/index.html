@@ -71,14 +71,25 @@
               <button data-scene="内容展示" aria-pressed="false">内容展示</button>
               <button data-scene="生活消费" aria-pressed="false">生活消费</button>
             </div>
-            <label class="select"
-              ><i data-icon="contrast"></i
-              ><select id="theme" aria-label="亮暗主题">
-                <option value="">全部主题</option>
-                <option value="light">亮色主题</option>
-                <option value="dark">暗色主题</option></select
-              ><i data-icon="down"></i
-            ></label>
+            <div class="dropdowns">
+              <label class="select source-filter">
+                <i data-icon="layers"></i>
+                <select id="source" aria-label="预览参数来源">
+                  <option value="">全部来源</option>
+                  <option value="measured">官网实测</option>
+                  <option value="bundled">内置规范</option>
+                </select>
+                <i data-icon="down"></i>
+              </label>
+              <label class="select"
+                ><i data-icon="contrast"></i
+                ><select id="theme" aria-label="亮暗主题">
+                  <option value="">全部主题</option>
+                  <option value="light">亮色主题</option>
+                  <option value="dark">暗色主题</option></select
+                ><i data-icon="down"></i
+              ></label>
+            </div>
           </div>
         </section>
         <div id="matches" hidden>
@@ -123,6 +134,13 @@
               </div>
               <div id="colors"></div>
               <button class="copyRule" data-copy="prompt"><i data-icon="copy"></i>复制指令</button>
+            </div>
+            <div id="origin" hidden>
+              <span id="measuredNote"></span>
+              <a id="official" rel="noopener noreferrer" target="_blank"></a>
+              <a id="reference" rel="noopener noreferrer" target="_blank"
+                >上游原文 <i data-icon="out"></i
+              ></a>
             </div>
             <article id="sample" class="skin">
               <div class="sample-nav">
@@ -199,6 +217,9 @@
               </section>
             </article>
             <div class="bottom-actions">
+              <a class="upstream" id="fullDoc" hidden target="_blank" rel="noopener noreferrer"
+                ><i data-icon="out"></i>上游 DESIGN.md</a
+              >
               <button data-copy="markdown"><i data-icon="copy"></i>复制 DESIGN.md</button
               ><button data-copy="skill"><i data-icon="terminal"></i>复制 Skill 命令</button>
             </div>
@@ -208,7 +229,9 @@
     </main>
     <footer class="wrap">
       <span>本页仅作设计体系学习与参数化样式参考，各品牌名称及商标归原权利人所有</span
-      ><a href="./LICENSE-VoltAgent.txt">来源与许可 ↗</a>
+      ><a href="https://github.com/OasisAtlas/design-atlas#sources" target="_blank" rel="noopener"
+        >来源与许可 ↗</a
+      >
     </footer>
     <div id="overlay" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
@@ -225,7 +248,10 @@
             <code id="usage"></code
             ><button data-copy="invoke" aria-label="复制示例"><i data-icon="copy"></i></button>
           </div>
-          <p>也可以把仓库的 SKILL.md 和 brands 文件夹一起放进客户端的技能目录。</p>
+          <p>
+            84 份规范可离线使用。另 50 份仅在选中后读取 GitHub 原文。手动安装请保留
+            SKILL.md、brands、sources.json、scripts 和来源许可。
+          </p>
         </div>
         <div id="manual" hidden>
           <p>当前浏览器限制了剪贴板访问，请长按或全选复制。</p>

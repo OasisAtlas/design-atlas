@@ -76,6 +76,9 @@
     "figma",
     "spotify",
     "airbnb",
+    "github",
+    "arc",
+    "dribbble",
     "apple",
     "cursor",
     "framer",
@@ -85,8 +88,6 @@
     "vercel",
     "tesla",
     "sentry",
-    "arc",
-    "dribbble",
     "ghost",
   ];
   const rank = (item) => (order.includes(item.id) ? order.indexOf(item.id) : order.length);
@@ -218,18 +219,32 @@
   function card(b) {
     const index = order.indexOf(b.id);
     const kind =
-      index >= 0 && index <= 6 ? index : Array.from(b.id).reduce((n, c) => n + c.charCodeAt(0), 0) % 7;
+      index >= 0 && index <= 5
+        ? index
+        : b.id === "apple"
+          ? 6
+          : b.id === "github"
+            ? 0
+            : b.id === "arc"
+              ? 2
+              : b.id === "dribbble"
+                ? 3
+                : Array.from(b.id).reduce((n, c) => n + c.charCodeAt(0), 0) % 7;
     const [title, copy, cta, symbol] = examples[kind];
     const el = document.createElement("article");
     el.dataset.brand = b.id;
     el.className = "card";
+    const ref =
+      b.source === "measured"
+        ? `<a class="upstream" href="${esc(b.upstream)}" target="_blank" rel="noopener noreferrer" aria-label="查看 ${esc(b.name)} 上游 DESIGN.md" title="官网 CSS 实测 · 查看上游原文">${icon("out")}原文</a>`
+        : `<button data-copy="markdown" aria-label="复制 ${esc(b.name)} DESIGN.md 原文" title="复制 DESIGN.md 原文">${icon("copy")}规范</button>`;
     el.innerHTML = `<div class="skin mini ${b.fontStyle === "serif" ? "serif" : ""}" data-do="try" title="${esc(b.summary)}">
     ${art(kind, b)}<div class="mini-copy ${kind === 0 ? "metric" : ""}" lang="en">
     ${kind === 0 ? "<p>" + copy + "</p>" : ""}<h3>${title}</h3>${kind === 0 ? "" : "<p>" + copy + "</p>"}
     <span class="mock-btn">${cta} ${icon(symbol)}</span></div></div>
     <div class="metadata"><h2>${esc(b.name)}</h2>${icon(b.theme)}<span class="tag">${b.scene}</span><div class="pal">${swatches(b)}</div></div>
     <div class="actions">
-      <button data-copy="markdown" aria-label="复制 ${esc(b.name)} DESIGN.md 原文" title="复制 DESIGN.md 原文">${icon("copy")}规范</button>
+      ${ref}
       <button data-copy="prompt" aria-label="复制 ${esc(b.name)} 重做指令" title="复制重做页面指令">${icon("prompt")}指令</button>
       <button data-copy="skill" aria-label="复制 ${esc(b.name)} Skill 安装和调用命令" title="复制 Skill 安装和调用命令">${icon("terminal")}Skill</button>
       <button data-do="try" class="try" aria-label="进入 ${esc(b.name)} 实时换肤预览">实时预览 ${icon("out")}</button>
@@ -258,17 +273,22 @@
       $("#wall").replaceChildren();
     }
     const q = $("#query").value,
-      theme = $("#theme").value;
+      theme = $("#theme").value,
+      source = $("#source").value;
     const results = data.filter(
-      (b) => match(b, q) && (!theme || b.theme === theme) && (!scene || b.scene === scene),
+      (b) =>
+        match(b, q) &&
+        (!theme || b.theme === theme) &&
+        (!scene || b.scene === scene) &&
+        (!source || b.source === source),
     );
     const shown = Math.min(limit, results.length);
     const fragment = document.createDocumentFragment();
     results.slice($("#wall").childElementCount, shown).forEach((b) => fragment.appendChild(card(b)));
     $("#wall").appendChild(fragment);
-    $("#matches").hidden = !(q || theme || scene);
+    $("#matches").hidden = !(q || theme || scene || source);
     $("#matches span").textContent = `匹配 ${results.length} 套风格`;
-    $("#filters span").textContent = [scene, theme].filter(Boolean).length || "";
+    $("#filters span").textContent = [scene, theme, source].filter(Boolean).length || "";
     $("#empty").hidden = !!shown;
     $("#more").hidden = !shown;
     $("#more button").hidden = shown >= results.length;
@@ -291,11 +311,23 @@
     const target = $("#compare").checked ? baseline : b;
     $("#previewLink").href = "#preview/" + b.id;
     $("#selected").textContent = target.name;
-    $("#metrics").textContent =
-      `${target.font}  ·  圆角 ${target.radius}  ·  按钮 ${target.buttonRadius}`;
+    const buttonValue = parseFloat(target.buttonRadius) >= 999 ? "胶囊" : target.buttonRadius;
+    $("#metrics").textContent = `${target.font}  ·  圆角 ${target.radius}  ·  按钮 ${buttonValue}`;
+    $("#metrics").title = `${target.font} · ${target.radius} / ${target.buttonRadius}`;
+    const measured = target.source === "measured";
+    $("#origin").hidden = $("#fullDoc").hidden = !measured;
+    if (measured) {
+      $("#measuredNote").textContent = `官网 CSS 实测 · ${b.sample.capturedAt.slice(0, 10)}`;
+      $("#official").href = b.sample.url;
+      $("#official").innerHTML = esc(b.sample.section) + " " + icon("out");
+      $("#reference").href = $("#fullDoc").href = b.upstream;
+    } else {
+      for (const id of ["#official", "#reference", "#fullDoc"]) $(id).removeAttribute("href");
+    }
     $("#colors").innerHTML = swatches(target, true);
     $("#sample").classList.toggle("baseline", target === baseline);
     all("#preview [data-copy]").forEach((el) => (el.hidden = target === baseline));
+    $('#preview [data-copy="markdown"]').hidden = target === baseline || measured;
     skin($("#sample"), target);
     all("#list button").forEach((el) => el.setAttribute("aria-pressed", el.dataset.id === b.id));
   }
@@ -343,6 +375,8 @@
     timer = setTimeout(() => $("#toast").classList.remove("show"), 1950);
   }
   function invoke(b) {
+    if (b.source === "measured")
+      return `$design-atlas 仅读取上游 ${b.name}（${b.id}）的 DESIGN.md，按原文重做当前页面，保留原有功能和文案。`;
     return `$design-atlas 按 ${b.name}（${b.id}）的规范重做当前页面，保留原有功能和文案。`;
   }
   function modal(text) {
@@ -390,6 +424,7 @@
   }
   async function copyAction(what, b) {
     if (what === "markdown") {
+      if (b.source !== "bundled") return;
       if (!window.ATLAS_MD) {
         notify("正在读取原文…");
         try {
@@ -407,7 +442,7 @@
     }
     if (what === "prompt")
       return copy(
-        `请按 ${b.name} 的 DESIGN.md（brands/${b.id}/DESIGN.md）重做当前页面。只加载这一份规范，保留现有信息架构、文案、交互和数据。颜色、字号、圆角、边线及阴影全部取自原文，不用蓝紫或青紫渐变、霓虹边框、彩色 Emoji、机械等宽三栏、厚重阴影或占位套话。请实测 390px 换行、折叠和溢出，列出实际使用的 HEX 色值。若无法读取，请先向我索取这份原文。`,
+        `请按 ${b.name} 的 DESIGN.md（${b.source === "measured" ? b.upstream : `brands/${b.id}/DESIGN.md`}）重做当前页面。只加载这一份规范，保留现有信息架构、文案、交互和数据。颜色、字号、圆角、边线及阴影全部取自原文，不用蓝紫或青紫渐变、霓虹边框、彩色 Emoji、机械等宽三栏、厚重阴影或占位套话。请实测 390px 换行、折叠和溢出，列出实际使用的 HEX 色值。若无法读取，请先向我索取这份原文。`,
         "重做指令",
       );
     if (what === "install") return copy(install, "安装命令");
@@ -416,6 +451,7 @@
   }
   $("#query").addEventListener("input", () => render());
   $("#find").addEventListener("input", list);
+  $("#source").addEventListener("change", () => render());
   $("#theme").addEventListener("change", () => render());
   $("#compare").addEventListener("change", () => pick(current));
   $("#install").onclick = () => modal("");
@@ -455,7 +491,7 @@
     if (d.do === "try") location.hash = "preview/" + b.id;
     if (d.do === "back") location.hash = "library";
     if (d.do === "reset") {
-      $("#theme").value = $("#query").value = scene = "";
+      $("#theme").value = $("#source").value = $("#query").value = scene = "";
       render();
     }
     if (d.color) copy(d.color, d.color.toUpperCase() + " ");

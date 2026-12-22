@@ -469,7 +469,9 @@ h1 {
   padding-bottom: 15px;
   gap: 4px;
 }
+.actions .upstream,
 .actions button,
+.bottom-actions .upstream,
 .bottom-actions button {
   gap: 5px;
   font-size: 13px;
@@ -645,6 +647,7 @@ footer a {
   height: 28px;
 }
 .copyRule,
+.bottom-actions .upstream,
 .bottom-actions button {
   border-radius: 8px;
   border: 1px solid var(--line);
@@ -1291,6 +1294,7 @@ footer a {
   .actions {
     padding-bottom: 12px;
   }
+  .actions .upstream,
   .actions button {
     min-height: 40px;
   }
@@ -1396,6 +1400,7 @@ footer a {
     padding-left: 11px;
     padding-right: 11px;
   }
+  .actions .upstream,
   .actions button {
     font-size: 12px;
   }
@@ -1403,6 +1408,7 @@ footer a {
     padding: 0 7px;
     margin-left: 0;
   }
+  .actions .upstream,
   .actions button {
     gap: 3px;
   }
@@ -1421,6 +1427,7 @@ footer a {
   .bottom-actions {
     gap: 6px;
   }
+  .bottom-actions .upstream,
   .bottom-actions button {
     font-size: 12px;
     padding: 7px;
@@ -1440,4 +1447,99 @@ footer a {
 }
 .mini-art {
   pointer-events: none;
+}
+
+.dropdowns,
+.upstream,
+#origin a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.dropdowns {
+  gap: 10px;
+}
+.upstream {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.upstream i {
+  font-size: 12px;
+}
+#origin {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border: 1px solid var(--line);
+  border-top: none;
+  background: white;
+  color: var(--dim);
+  padding: 10px 22px;
+  font-size: 12px;
+}
+#origin a {
+  color: var(--black);
+  gap: 4px;
+  font-weight: 500;
+}
+#reference {
+  margin-left: auto;
+}
+.upstream:hover,
+#origin a:hover {
+  color: #bd411b;
+}
+@media (max-width: 1090px) and (min-width: 801px) {
+  .toolbar .search {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  #options {
+    flex: 0 0 auto;
+  }
+  .toolbar {
+    gap: 12px;
+  }
+  .search kbd {
+    display: none;
+  }
+  .dropdowns {
+    gap: 6px;
+  }
+  .select select {
+    padding: 0 31px 0 32px;
+    font-size: 13px;
+  }
+  .select i {
+    left: 9px;
+  }
+  .select i:last-child {
+    right: 9px;
+  }
+}
+@media (max-width: 800px) {
+  #origin {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  #origin a {
+    min-height: 30px;
+  }
+}
+@media (max-width: 680px) {
+  #measuredNote {
+    flex-basis: 100%;
+  }
+  #origin {
+    padding: 9px 15px 5px;
+  }
+  .dropdowns {
+    width: 100%;
+  }
+  .dropdowns .select {
+    flex: 1;
+  }
 }

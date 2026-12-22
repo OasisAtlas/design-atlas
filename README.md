@@ -2,7 +2,7 @@
 
 [打开风格库](https://oasisatlas.github.io/design-atlas/) · [试用实时换肤](https://oasisatlas.github.io/design-atlas/#preview/linear.app) · [English](#english)
 
-在同一张网页上试用品牌配色、字体和圆角。选好后，复制设计规范或调用 Skill，让 AI 用这一套规范重做你的页面。
+在同一张网页上切换 **134 套设计风格**，比较配色、字体与圆角。选好后，调用 Skill 让 AI 只读对应的一份 DESIGN.md。全部皮肤均可离线预览。
 
 ![Design Atlas 站点实拍，含六种原创参数化界面](preview.png)
 
@@ -16,17 +16,25 @@
 npx skills add OasisAtlas/design-atlas --skill design-atlas
 ```
 
-也可手动把 [SKILL.md](SKILL.md)、完整的 [brands](brands/) 和 [来源许可](docs/LICENSE-VoltAgent.txt) 一起放进项目的 `.agents/skills/design-atlas/`。Claude Code 可使用 `.claude/skills/design-atlas/`。保留 `brands/<id>/DESIGN.md` 层级，网站文件无需安装。
+手动安装时，把 [SKILL.md](SKILL.md)、[brands/](brands/)、[sources.json](sources.json)、[scripts/read_brand.py](scripts/read_brand.py) 和 [docs/LICENSE-VoltAgent.txt](docs/LICENSE-VoltAgent.txt) 按相同相对路径放进项目的 `.agents/skills/design-atlas/`。Claude Code 可使用 `.claude/skills/design-atlas/`。网站文件无需安装。
+
+| 来源 | 站点预览 | Skill 在选定品牌后读取 |
+| --- | --- | --- |
+| 84 份内置规范 | 从原文解析，卡片可复制全文 | 本地 `brands/<id>/DESIGN.md` |
+| 50 套官网实测 | 采用品牌公开网页的 CSS，点「原文」前往 GitHub | 仅从固定提交读取该品牌的一份上游文件，不将它写入仓库或站点 |
 
 在 Codex 中试试 `$design-atlas 用 Stripe 的规范重做定价页，保留现有套餐与支付逻辑。` 在 Claude Code 中可输入 `/design-atlas 用单一品牌风格设计阅读社区首页。`
 
-Skill 先读场景索引，品牌优先，场景次之。确定唯一 ID 后只读一份原文。颜色、字号、边框、圆角与阴影受原文约束。交付时要求报告实际色值与 390px 检查结果。
+也可试试 `$design-atlas 按 Arc 的设计规范重做个人主页。` Skill 先读索引，品牌优先，场景次之。交付时要求报告实际色值与 390px 验收结果。
+
+上游模式需要联网。运行 `python3 scripts/read_brand.py arc` 可测试单品牌读取。脚本只接受一个清单 ID，校验固定版本的 SHA-256，保留来源、署名和许可，把内容输出到标准输出。没有脚本执行能力时，具有网页读取权限的客户端可按 Skill 内的固定地址读取。这种模式没有脚本的哈希校验。无法访问或校验失败时请向客户端提供这份原文。
 
 ### 浏览和对比
 
-- 按 `/` 搜索品牌、品类、字体或 HEX。场景与亮暗条件可以叠加，移动端点「筛选」展开。
-- 「规范」复制原文，「指令」复制重做要求，「Skill」复制安装命令和调用示例。客户端没有原文时，请把「规范」的内容一并提供。
+- 按 `/` 搜索品牌、品类、字体或 HEX。场景、参数来源、亮暗条件可以叠加，移动端点「筛选」展开。
+- 「规范」复制内置原文，「原文 ↗」打开上游文件，「指令」复制重做要求，「Skill」复制安装命令和调用示例。可直接试用 [Arc](https://oasisatlas.github.io/design-atlas/#preview/arc) 和 [GitHub](https://oasisatlas.github.io/design-atlas/#preview/github)。
 - 点「实时预览」进入同一个样板页。切换品牌会保留页面内容和表单状态。点色块复制 HEX。蓝紫对比模式只用于演示，不属于任何品牌数据。
+- 实测风格在换肤台标出取样日期、官网取样页与上游原文。预览是独立采样，和 Skill 读取的第三方分析可能有差异。
 - 所有图形都由 HTML、CSS 和内联 SVG 构成。没有官网截图、品牌标志、远程字体、统计脚本或表单上报。缺少专有字体时按字体类别使用系统替代字体。
 
 ### 本地运行与校验
@@ -47,6 +55,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 python3 -m pip install playwright
 python3 -m playwright install chromium webkit
 python3 scripts/test_browser.py
+python3 scripts/measure_css.py
 ```
 
 ### 部署
@@ -61,23 +70,28 @@ python3 scripts/test_browser.py
 
 也可在已登录 Cloudflare 的环境中从仓库根目录运行 `npx wrangler pages deploy docs`，按提示选择或创建项目。部署后用手机打开站点并检查 `#preview/stripe`。访问速度受所在网络和托管域名影响。
 
+<a id="sources"></a>
 ### 数据与许可
 
-本公开版本收录 **84 份** 第三方分析，亮色 60 份、暗色 24 份。原件来自 [VoltAgent/awesome-design-md 固定提交](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md)，逐字节保留。上游共 134 份。[后加入的 50 份](https://github.com/VoltAgent/awesome-design-md/pull/482) 另附 [getdesign.md 条款](https://getdesign.md/license)，限制公开再分发和同类目录用途，未纳入此发行版。代码使用 [MIT](LICENSE)，收录的分析沿用 [VoltAgent 的 MIT 许可](docs/LICENSE-VoltAgent.txt)。品牌名称及商标归原权利人所有，收录不代表官方发布或背书。
+本版有 **134 套** 预览，100 套亮色、34 套暗色。固定版本来自 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md)。84 份内置文件按字节保留。[后加入的 50 份](https://github.com/VoltAgent/awesome-design-md/pull/482) 另附 [getdesign.md 许可](https://getdesign.md/license)，仅链接上游，不将原文、摘录或上游预览 HTML 打包。这 50 套站点预览独立测量品牌官网 CSS。网页切换品牌时不会主动请求 GitHub 或品牌站点。
 
-- [sources.json](sources.json) 记录路径 ID、展示名、品类和 SHA-256。按上游品类映射场景，跨场景品牌用 `sceneOverride` 指明用途。上游清单未列出的 Slack 依据目录归到协作工具。
-- [构建器](scripts/build_site.py) 解析结构化色值、Markdown 列表与表格。旧格式按文档中的角色标签找值。多主题文件选一个主画布。对同时出现在背景和表面上的文字、实心按钮文字，分别检查 4.5∶1。未达标时只在同文件中重选，调整记录在 `fallback`。`buttonBg` 和 `onAccent` 指示实际按钮配色，`palette.accent` 保留强调色。缺原件、校验和改变或无可读组合会终止构建。
-- [docs/data.json](docs/data.json) 保留完整原文和全部展示字段。`atlas-data.js` 为轻量索引，`markdown.js` 在首屏后加载原文，支持 `file://`。两者均由同一次构建生成，勿手改。更新数据时同步检查许可、清单和 Skill 路由，重建后提交 `docs/`。
+- [清单](sources.json) 按内置与上游两组记录 ID、展示名、品类和 SHA-256。按品类映射场景，跨场景品牌用 `sceneOverride` 指明用途。上游清单未列出的 Slack 依据目录归到协作工具。
+- [官网采样记录](measurements.json) 保留每个角色的 URL、采集时间、选择器、属性、计算值及对应 HEX。2026-12-22 在 Chromium 的 1440 × 1000 视口、浅色偏好下测量。44 个静态页面直接计算样式，3 个需脚本渲染，另外 3 个用公开取得的 HTML 和原站样式表计算。色彩按浏览器的 sRGB 输出记录，保留 CSS 变量、原始字体栈与圆角证据。
+- 取样页可能是品牌产品、地区站或官方栏目。例如 [Dribbble 设计博客](https://dribbble.com/stories)、[Midjourney 杂志](https://mag.midjourney.com/)、[Gamma 开发者文档](https://developers.gamma.app/)、[McKinsey.org](https://www.mckinsey.org/home) 和 [Saint Laurent 中国官网](https://www.ysl.cn/)。不同页面、版本和主题会影响呈现。站点展示选定元素的样式，不保证代表全站。
+- [构建器](scripts/build_site.py) 离线处理 84 份 Markdown 及 50 组 CSS 记录。将实测样式映射到演示组件，缺少独立边框色或次要文字色时可复用同页实测值。五组文字与背景组合逐一要求 4.5∶1，调整仅从同一来源选色，记录在 `fallback`。`buttonBg` 和 `onAccent` 指示按钮配色，`palette.accent` 保留强调色。`python3 scripts/measure_css.py` 离线检查 500 个样式值。可选的 `python3 scripts/measure_css.py --live arc` 仅复测该官网当前页面，若样式或选择器已变动则报告差异，不自动覆写。
+- [docs/data.json](docs/data.json) 包含全部预览。`bundled` 记录有 `markdown`，`measured` 记录有 `sample` 和 `upstream`。`atlas-data.js` 为轻量索引，`markdown.js` 仅含 84 份内置原文。在更新网站代码或数据后重新构建以刷新离线缓存版本，提交 `docs/`。
+
+项目代码使用 [MIT](LICENSE)，内置分析保留 [VoltAgent 的 MIT 许可](docs/LICENSE-VoltAgent.txt)。品牌名称及商标归原权利人所有。本站用于设计学习，收录不代表官方发布或背书。
 
 ## English
 
-Design Atlas pairs a single-brand Agent Skill with a static style gallery. Compare palettes, typography and radii on a shared sample page, then copy the source document or an editing prompt. The public edition contains **84 analyses** (60 light and 24 dark). The gallery uses original HTML, CSS and inline SVG, with local font fallbacks and no external runtime dependencies.
+Design Atlas pairs a single-brand Agent Skill with a static style gallery. Compare palettes, typography and radii on a shared sample page, then copy the source document or an editing prompt. All **134 previews** (100 light and 34 dark) work offline. The gallery uses 84 bundled references and 50 independent CSS samples. The gallery uses original HTML, CSS and inline SVG, with local font fallbacks and no external runtime dependencies.
 
 ### Install and use
 
-Run `npx skills add OasisAtlas/design-atlas --skill design-atlas` in your project with Node.js 22.20 or newer. Select the client and restart its session. For manual setup, copy `SKILL.md`, `brands/` and `docs/LICENSE-VoltAgent.txt` into `.agents/skills/design-atlas/` or `.claude/skills/design-atlas/`. Keep the original folder names.
+Run `npx skills add OasisAtlas/design-atlas --skill design-atlas` in your project with Node.js 22.20 or newer. Select the client and restart its session. For manual setup, copy `SKILL.md`, `brands/`, `sources.json`, `scripts/read_brand.py` and `docs/LICENSE-VoltAgent.txt` with their relative paths intact into `.agents/skills/design-atlas/` or `.claude/skills/design-atlas/`.
 
-Try `$design-atlas Restyle this pricing page with Stripe. Keep all plans and interactions intact.` Claude Code users can invoke `/design-atlas`. The Skill resolves one brand from the request or scenario before reading exactly one local specification. It asks for a 390px check and the actual colors used.
+Try `$design-atlas Restyle this pricing page with Stripe. Keep all plans and interactions intact.` Claude Code users can invoke `/design-atlas`. The Skill resolves one brand from the request or scenario before reading exactly one specification. For 84 IDs this is a local file. For the other 50, the Skill reads a single pinned GitHub file for your own UI. Try `python3 scripts/read_brand.py arc`. The Python helper checks SHA-256 and writes the original document to stdout without caching it. A web-only client may read the pinned URL directly without hash verification. If the network is unavailable, provide that document to the agent. It asks for a 390px check and the actual colors used.
 
 ### Preview and deploy
 
@@ -88,6 +102,10 @@ Open `docs/index.html` directly with its sibling files intact. For HTTP preview,
 
 ### Build and provenance
 
-Run `python3 scripts/build_site.py` and `python3 scripts/verify.py` using Python 3.10+ without third-party packages. The optional Playwright suite above checks both views, filters, clipboard payloads and layout at 390px and 1440px. The builder checks [source hashes](sources.json), reads token blocks, bullets and tables, and selects accessible pairs from each document. All five text/background pairs must reach 4.5:1. The output includes the original Markdown, a six-role palette, typography, radii, a summary and fallback diagnostics. Rebuild before publishing any changes.
+Run `python3 scripts/build_site.py` and `python3 scripts/verify.py` using Python 3.10+ without third-party packages. The optional Playwright suite above checks both views, filters, clipboard payloads, external link targets and layout at 390px and 1440px. The builder checks [source hashes](sources.json) for local files and enforces a 4.5 to 1 minimum for five text/background pairs per brand. Rebuild before publishing changes.
 
-The [upstream snapshot](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md) contains 134 analyses. This distribution excludes the 50 documents carrying separate [getdesign.md terms](https://getdesign.md/license) on redistribution and directories. See the [project MIT license](LICENSE) and [VoltAgent notice](docs/LICENSE-VoltAgent.txt). All trademarks belong to their owners. This is an independent educational reference, with no endorsement or affiliation.
+The [upstream snapshot](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md) contains 134 analyses. The 50 documents with separate [getdesign.md terms](https://getdesign.md/license) are linked only. Their previews come from [independent measurements](measurements.json) of the brands’ own sites, including product, regional, editorial and documentation pages. A preview and its upstream analysis may differ. The page never fetches remote documents in the background.
+
+The measurement file records timestamps, page URLs, selectors, properties, computed values and sRGB conversions. Colors and radii are assigned to equivalent demo roles within each site. Run `python3 scripts/measure_css.py` to validate the 500 stored values offline, or `python3 scripts/measure_css.py --live arc` to compare one public page with its snapshot. The latter may report drift if the site has changed. No data is overwritten.
+
+See the [project MIT license](LICENSE) and [VoltAgent notice](docs/LICENSE-VoltAgent.txt). All trademarks belong to their owners. This is an independent educational reference, with no endorsement or affiliation.

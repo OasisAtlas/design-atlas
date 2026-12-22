@@ -1,0 +1,3261 @@
+{
+  "browser": "Chromium 145.0.7632.6",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "colorScheme": "light",
+  "locale": "en-US",
+  "measurements": {
+    "algolia": {
+      "url": "https://www.algolia.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:49+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body>footer",
+          "property": "background-color",
+          "computed": "rgb(0, 0, 51)",
+          "hex": "#000033"
+        },
+        "surface": {
+          "selector": "#homepage-multi-content-carousel",
+          "property": "background-color",
+          "computed": "rgb(6, 19, 61)",
+          "hex": "#06133d"
+        },
+        "text": {
+          "selector": "html>body>div:nth-of-type(2)>div>div>div>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "muted": {
+          "selector": "#globalSearchButton>span",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "accent": {
+          "selector": "#main-header>div:nth-of-type(1)>div>div>div:nth-of-type(1)>a>span:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(69, 122, 255)",
+          "hex": "#457aff"
+        },
+        "border": {
+          "selector": "#main-header",
+          "property": "border-bottom-color",
+          "computed": "rgb(36, 39, 87)",
+          "hex": "#242757"
+        },
+        "radius": {
+          "selector": "#search-overlay>div",
+          "property": "border-top-left-radius",
+          "computed": "16px"
+        },
+        "buttonRadius": {
+          "selector": "#modal-link-modal_7ad06b20-a661-4467-a8ac-9be56f18add6",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "onAccent": {
+          "selector": "#main-header",
+          "property": "background-color",
+          "computed": "rgb(0, 0, 51)",
+          "hex": "#000033"
+        },
+        "font": {
+          "selector": "html>body>div:nth-of-type(2)>div>div>div>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "Sora, sans-serif"
+        }
+      }
+    },
+    "anthropic": {
+      "url": "https://www.anthropic.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:48+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(250, 249, 245)",
+          "hex": "#faf9f5"
+        },
+        "surface": {
+          "selector": "#base-ui-_R_aelkcnnb_",
+          "property": "background-color",
+          "computed": "rgb(245, 244, 237)",
+          "hex": "#f5f4ed"
+        },
+        "text": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(20, 20, 19)",
+          "hex": "#141413"
+        },
+        "muted": {
+          "selector": "#main-content>article>section:nth-of-type(3)>div>div>article:nth-of-type(1)>header>p",
+          "property": "color",
+          "computed": "rgb(94, 93, 89)",
+          "hex": "#5e5d59"
+        },
+        "accent": {
+          "selector": "#main-content>article>section:nth-of-type(2)>div>div>div>div:nth-of-type(2)>div>div>div>div:nth-of-type(2)>div>div:nth-of-type(2)>a:nth-of-type(2)",
+          "property": "background-color",
+          "computed": "rgb(48, 48, 46)",
+          "hex": "#30302e"
+        },
+        "border": {
+          "selector": "#base-ui-_R_1t5d75fiv9kcnnb_",
+          "property": "border-top-color",
+          "computed": "rgb(222, 220, 209)",
+          "hex": "#dedcd1"
+        },
+        "radius": {
+          "selector": "#main-content>article>section:nth-of-type(3)>div>div>article:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "16px"
+        },
+        "buttonRadius": {
+          "selector": "#main-content>article>section:nth-of-type(3)>div>div>article:nth-of-type(1)>a",
+          "property": "border-top-left-radius",
+          "computed": "10px"
+        },
+        "onAccent": {
+          "selector": "#main-content>article>section:nth-of-type(2)>div>div>div>div:nth-of-type(2)>div>div>div>div:nth-of-type(2)>div>div:nth-of-type(2)>a:nth-of-type(2)",
+          "property": "color",
+          "computed": "rgb(250, 249, 245)",
+          "hex": "#faf9f5"
+        },
+        "font": {
+          "selector": "#main-content>article>section:nth-of-type(2)>div>div>div>div:nth-of-type(2)>div>div>div>div:nth-of-type(1)>h2",
+          "property": "font-family",
+          "computed": "anthropicSerif, \"anthropicSerif Fallback\", serif"
+        }
+      }
+    },
+    "arc": {
+      "url": "https://arc.net/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:48+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#faq",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#profiles>div:nth-of-type(1)>div",
+          "property": "background-color",
+          "computed": "rgb(244, 244, 244)",
+          "hex": "#f4f4f4"
+        },
+        "text": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "muted": {
+          "selector": "#folders>div:nth-of-type(2)>div>div>aside>div>div>div:nth-of-type(2)>div:nth-of-type(6)>span",
+          "property": "color",
+          "computed": "rgb(114, 114, 114)",
+          "hex": "#727272"
+        },
+        "accent": {
+          "selector": "#profiles>div:nth-of-type(1)>div>button:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(11, 11, 11)",
+          "hex": "#0b0b0b"
+        },
+        "border": {
+          "selector": "html>body>div>div>footer",
+          "property": "border-top-color",
+          "computed": "rgb(231, 231, 231)",
+          "hex": "#e7e7e7"
+        },
+        "radius": {
+          "selector": "#peek>div:nth-of-type(2)>div>div>section",
+          "property": "border-top-left-radius",
+          "computed": "10px"
+        },
+        "buttonRadius": {
+          "selector": "html>body>div>div>main>section:nth-of-type(1)>div:nth-of-type(1)>button",
+          "property": "border-top-left-radius",
+          "computed": "60px"
+        },
+        "onAccent": {
+          "selector": "#profiles>div:nth-of-type(1)>div>button:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#hero-title",
+          "property": "font-family",
+          "computed": "\"Exposure VAR\", \"Iowan Old Style\", Georgia, serif"
+        }
+      }
+    },
+    "basecamp": {
+      "url": "https://basecamp.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:48+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "oklch(1 0 0)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#main-content>div",
+          "property": "background-color",
+          "computed": "oklch(0.9802 0.0074 151.89)",
+          "hex": "#f5faf6"
+        },
+        "text": {
+          "selector": "#main-content>div>div:nth-of-type(1)>div:nth-of-type(1)>header>h1",
+          "property": "color",
+          "computed": "oklch(0.3209 0.0204 233.83)",
+          "hex": "#29353c"
+        },
+        "muted": {
+          "selector": "html>body>footer>div:nth-of-type(1)>p",
+          "property": "color",
+          "computed": "oklch(0.3209 0.0204 233.83)",
+          "hex": "#29353c"
+        },
+        "accent": {
+          "selector": "html>body>footer>div:nth-of-type(2)>form>button",
+          "property": "background-color",
+          "computed": "oklch(0.5957 0.2005 256.64)",
+          "hex": "#117af3"
+        },
+        "border": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "oklch(0.3209 0.0204 233.83)",
+          "hex": "#29353c"
+        },
+        "radius": {
+          "selector": "#main-content",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "buttonRadius": {
+          "selector": "#main-content>div>nav>button",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "onAccent": {
+          "selector": "html>body>div:nth-of-type(3)>div>a",
+          "property": "color",
+          "computed": "oklch(1 0 0)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#main-content>div>div:nth-of-type(1)>div:nth-of-type(1)>header>h1",
+          "property": "font-family",
+          "computed": "Graphik, sans-serif"
+        }
+      }
+    },
+    "bitbucket": {
+      "url": "https://bitbucket.org/product",
+      "section": "产品首页",
+      "capturedAt": "2026-12-22T02:01:49+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#wac-root>div>div>div>footer",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#content>div:nth-of-type(8)>div",
+          "property": "background-color",
+          "computed": "rgb(248, 248, 248)",
+          "hex": "#f8f8f8"
+        },
+        "text": {
+          "selector": "#content>div:nth-of-type(1)>div>div>div>div>h1",
+          "property": "color",
+          "computed": "rgb(16, 18, 20)",
+          "hex": "#101214"
+        },
+        "muted": {
+          "selector": "#wac-root>div>div>div>footer>div>div:nth-of-type(1)>div>div:nth-of-type(3)>div:nth-of-type(4)>div:nth-of-type(2)>ul>li:nth-of-type(1)>a",
+          "property": "color",
+          "computed": "rgb(80, 82, 88)",
+          "hex": "#505258"
+        },
+        "accent": {
+          "selector": "#content>div:nth-of-type(1)>div>div>div>div>div>div>div:nth-of-type(2)>a",
+          "property": "background-color",
+          "computed": "rgb(24, 104, 219)",
+          "hex": "#1868db"
+        },
+        "border": {
+          "selector": "#content>div:nth-of-type(11)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-top-color",
+          "computed": "rgb(183, 185, 190)",
+          "hex": "#b7b9be"
+        },
+        "radius": {
+          "selector": "#content>div:nth-of-type(11)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "20px"
+        },
+        "buttonRadius": {
+          "selector": "#content>div:nth-of-type(1)>div>div>div>div>div>div>div:nth-of-type(2)>a",
+          "property": "border-top-left-radius",
+          "computed": "10000px"
+        },
+        "onAccent": {
+          "selector": "#content>div:nth-of-type(1)>div>div>div>div>div>div>div:nth-of-type(2)>a",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#content>div:nth-of-type(1)>div>div>div>div>h1",
+          "property": "font-family",
+          "computed": "\"Charlie Display\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif"
+        }
+      }
+    },
+    "character": {
+      "url": "https://blog.character.ai/",
+      "section": "官方博客",
+      "capturedAt": "2026-12-22T02:02:34+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "html>body>div>div>div>main>div:nth-of-type(1)>article:nth-of-type(1)>figure>div",
+          "property": "background-color",
+          "computed": "rgb(241, 241, 241)",
+          "hex": "#f1f1f1"
+        },
+        "text": {
+          "selector": "html>body>div>div>div>main>section:nth-of-type(1)>div>h1",
+          "property": "color",
+          "computed": "rgb(21, 23, 26)",
+          "hex": "#15171a"
+        },
+        "muted": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(51, 51, 51)",
+          "hex": "#333333"
+        },
+        "accent": {
+          "selector": "#gh-head>div>nav>ul>li:nth-of-type(1)>a",
+          "property": "color",
+          "computed": "rgb(21, 23, 26)",
+          "hex": "#15171a"
+        },
+        "border": {
+          "selector": "html>body>div>div>div>main>div:nth-of-type(2)>nav>span",
+          "property": "border-top-color",
+          "computed": "rgb(217, 217, 217)",
+          "hex": "#d9d9d9"
+        },
+        "radius": {
+          "selector": "html>body>div>div>div>main>div:nth-of-type(1)>article:nth-of-type(1)>figure>div>a>img",
+          "property": "border-top-left-radius",
+          "computed": "6px"
+        },
+        "buttonRadius": {
+          "selector": "html>body>div>div>div>main>div:nth-of-type(2)>nav>span",
+          "property": "border-top-left-radius",
+          "computed": "30px"
+        },
+        "onAccent": {
+          "selector": "#gh-head",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "html>body>div>div>div>main>section:nth-of-type(1)>div>h1",
+          "property": "font-family",
+          "computed": "\"Character Sans\", Inter, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "chase": {
+      "url": "https://www.chase.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:51+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#hp-root",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#trip1>div>div>div>div:nth-of-type(1)>div",
+          "property": "background-color",
+          "computed": "rgb(246, 246, 246)",
+          "hex": "#f6f6f6"
+        },
+        "text": {
+          "selector": "#main",
+          "property": "color",
+          "computed": "rgb(16, 24, 32)",
+          "hex": "#101820"
+        },
+        "muted": {
+          "selector": "#hp-root>div:nth-of-type(2)>footer>div:nth-of-type(2)>div>div>div>div:nth-of-type(1)>div>p:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(103, 108, 111)",
+          "hex": "#676c6f"
+        },
+        "accent": {
+          "selector": "#hp-root>div:nth-of-type(2)>footer>div:nth-of-type(1)>div>div>div:nth-of-type(3)>div:nth-of-type(1)>div>span>p>a:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(0, 96, 240)",
+          "hex": "#0060f0"
+        },
+        "border": {
+          "selector": "#hp-root>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-bottom-color",
+          "computed": "rgb(211, 217, 222)",
+          "hex": "#d3d9de"
+        },
+        "radius": {
+          "selector": "#trip1>div>div>div>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "#trip1>div>div>div>div:nth-of-type(1)>div",
+          "property": "border-top-left-radius",
+          "computed": "999px"
+        },
+        "onAccent": {
+          "selector": "#hp-root",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#browser-js-disabled-banner",
+          "property": "font-family",
+          "computed": "\"Open Sans\", \"Helvetica Neue\", helvetica, arial, sans-serif"
+        }
+      }
+    },
+    "circleci": {
+      "url": "https://circleci.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:50+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body>footer",
+          "property": "background-color",
+          "computed": "rgb(28, 39, 58)",
+          "hex": "#1c273a"
+        },
+        "surface": {
+          "selector": "html>body>div:nth-of-type(2)>div>section",
+          "property": "background-color",
+          "computed": "rgb(46, 60, 82)",
+          "hex": "#2e3c52"
+        },
+        "text": {
+          "selector": "#main>div>div:nth-of-type(2)>section:nth-of-type(1)>div>div>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "muted": {
+          "selector": "html>body>footer>div:nth-of-type(1)>nav>div:nth-of-type(1)>a",
+          "property": "color",
+          "computed": "rgb(250, 250, 250)",
+          "hex": "#fafafa"
+        },
+        "accent": {
+          "selector": "#main>div>div:nth-of-type(2)>section:nth-of-type(6)>div>div>div>div:nth-of-type(1)>a",
+          "property": "background-color",
+          "computed": "rgb(0, 219, 117)",
+          "hex": "#00db75"
+        },
+        "border": {
+          "selector": "html>body>div:nth-of-type(2)>div>section>div:nth-of-type(2)>div>div:nth-of-type(2)>a",
+          "property": "border-top-color",
+          "computed": "rgb(75, 98, 134)",
+          "hex": "#4b6286"
+        },
+        "radius": {
+          "selector": "#main>div>div:nth-of-type(2)>section:nth-of-type(1)>div>div",
+          "property": "border-top-left-radius",
+          "computed": "16px"
+        },
+        "buttonRadius": {
+          "selector": "#main>div>div:nth-of-type(2)>section:nth-of-type(6)>div>div>div>div:nth-of-type(1)>a",
+          "property": "border-top-left-radius",
+          "computed": "3.35544e+07px"
+        },
+        "onAccent": {
+          "selector": "#main>div>div:nth-of-type(2)>section:nth-of-type(6)>div>div>div>div:nth-of-type(1)>a",
+          "property": "color",
+          "computed": "rgb(0, 87, 0)",
+          "hex": "#005700"
+        },
+        "font": {
+          "selector": "#main>div>div:nth-of-type(2)>section:nth-of-type(1)>div>div>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "Inter, \"Inter Fallback\", ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+        }
+      }
+    },
+    "databricks": {
+      "url": "https://www.databricks.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:51+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#carousel_item-step-1_heading>div>a",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#main>div:nth-of-type(1)>section>section:nth-of-type(3)",
+          "property": "background-color",
+          "computed": "rgb(249, 247, 244)",
+          "hex": "#f9f7f4"
+        },
+        "text": {
+          "selector": "#main>div:nth-of-type(1)>section>div:nth-of-type(1)>section>div>div>div>div>div>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(27, 49, 57)",
+          "hex": "#1b3139"
+        },
+        "muted": {
+          "selector": "#carousel_item-step-1_heading>div>a>div:nth-of-type(1)>div>div:nth-of-type(2)>div:nth-of-type(2)>p",
+          "property": "color",
+          "computed": "rgb(90, 111, 119)",
+          "hex": "#5a6f77"
+        },
+        "accent": {
+          "selector": "#main-cta-trydatabricks-0",
+          "property": "background-color",
+          "computed": "rgb(235, 22, 0)",
+          "hex": "#eb1600"
+        },
+        "border": {
+          "selector": "#carousel_item-step-1_heading>div>a>div:nth-of-type(1)>div>div:nth-of-type(1)",
+          "property": "border-bottom-color",
+          "computed": "rgb(220, 224, 226)",
+          "hex": "#dce0e2"
+        },
+        "radius": {
+          "selector": "#main>div:nth-of-type(1)>section>section:nth-of-type(2)>div:nth-of-type(3)>div:nth-of-type(2)>div>div>div>a:nth-of-type(1)>div>div:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "16px"
+        },
+        "buttonRadius": {
+          "selector": "#mega-menu-product-0",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "onAccent": {
+          "selector": "#main-cta-trydatabricks-0",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#main>div:nth-of-type(1)>section>div:nth-of-type(1)>section>div>div>div>div>div>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "\"DM Sans\", sans-serif"
+        }
+      }
+    },
+    "deepseek": {
+      "url": "https://www.deepseek.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:04:25+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(249, 248, 248)",
+          "hex": "#f9f8f8"
+        },
+        "surface": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(249, 248, 248)",
+          "hex": "#f9f8f8"
+        },
+        "text": {
+          "selector": "html>body>div>div>main>section>div:nth-of-type(3)>div:nth-of-type(1)>div:nth-of-type(2)>h1",
+          "property": "color",
+          "computed": "rgb(21, 36, 67)",
+          "hex": "#152443"
+        },
+        "muted": {
+          "selector": "html>body>div>div>div:nth-of-type(2)>nav>a:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(30, 35, 44)",
+          "hex": "#1e232c"
+        },
+        "accent": {
+          "selector": "html>body>div>div>main>section>div:nth-of-type(3)>div:nth-of-type(2)>div:nth-of-type(1)>div>button",
+          "property": "background-color",
+          "computed": "rgb(65, 118, 230)",
+          "hex": "#4176e6"
+        },
+        "border": {
+          "selector": "body",
+          "property": "--dsw-alias-button-ghost-active-border",
+          "computed": "#b7c8fe",
+          "hex": "#b7c8fe"
+        },
+        "radius": {
+          "selector": "html>body>div>div>main>section>div:nth-of-type(3)>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "24px"
+        },
+        "buttonRadius": {
+          "selector": "html>body>div>div>main>section>div:nth-of-type(3)>div:nth-of-type(2)>div:nth-of-type(1)>div>div>button:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "18px"
+        },
+        "onAccent": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(249, 248, 248)",
+          "hex": "#f9f8f8"
+        },
+        "font": {
+          "selector": "html>body>div>div>main>section>div:nth-of-type(3)>div:nth-of-type(1)>div:nth-of-type(2)>h1",
+          "property": "font-family",
+          "computed": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+        }
+      }
+    },
+    "deloitte": {
+      "url": "https://www.deloitte.com/us/en.html",
+      "section": "美国官网",
+      "capturedAt": "2026-12-22T02:01:52+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#Footer>div:nth-of-type(2)",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#modern-homepage-da3e8d7f23>div>div>div:nth-of-type(1)>div>div:nth-of-type(2)>div>div:nth-of-type(5)",
+          "property": "background-color",
+          "computed": "rgb(245, 246, 246)",
+          "hex": "#f5f6f6"
+        },
+        "text": {
+          "selector": "#title-v2-fe4aee34>h3",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "muted": {
+          "selector": "#text-v2-586ff3a>div>p",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "accent": {
+          "selector": "#promo-v3-deeb3d74",
+          "property": "color",
+          "computed": "rgb(0, 124, 176)",
+          "hex": "#007cb0"
+        },
+        "border": {
+          "selector": "#modern-homepage-da3e8d7f23>div>div>noscript>div",
+          "property": "border-top-color",
+          "computed": "rgb(220, 220, 220)",
+          "hex": "#dcdcdc"
+        },
+        "radius": {
+          "selector": "#modern-homepage-da3e8d7f23>div>div>div:nth-of-type(1)>div>div:nth-of-type(2)>div>div:nth-of-type(5)>div>div>div>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(4)>div>div",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "buttonRadius": {
+          "selector": "#btn--37b848e9",
+          "property": "border-top-left-radius",
+          "computed": "100px"
+        },
+        "onAccent": {
+          "selector": "#btn--37b848e9>a",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#call-to-action-v4-cta-global-content>div:nth-of-type(2)>div:nth-of-type(2)>div>div>div:nth-of-type(1)>div:nth-of-type(1)>div>h1",
+          "property": "font-family",
+          "computed": "\"Open Sans\", Aptos, Helvetica, sans-serif"
+        }
+      }
+    },
+    "docker": {
+      "url": "https://www.docker.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:53+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(255, 253, 250)",
+          "hex": "#fffdfa"
+        },
+        "surface": {
+          "selector": "#era-of-trust",
+          "property": "background-color",
+          "computed": "rgb(245, 242, 238)",
+          "hex": "#f5f2ee"
+        },
+        "text": {
+          "selector": "#dkr_homepage-blog-prev",
+          "property": "color",
+          "computed": "rgb(16, 16, 16)",
+          "hex": "#101010"
+        },
+        "muted": {
+          "selector": "#wp--skip-link--target>article>div>div>section:nth-of-type(6)>div>div>div>p",
+          "property": "color",
+          "computed": "oklch(0.38 0.01 260)",
+          "hex": "#3f4348"
+        },
+        "accent": {
+          "selector": "#dkr_head_contact_sales",
+          "property": "background-color",
+          "computed": "rgb(71, 91, 255)",
+          "hex": "#475bff"
+        },
+        "border": {
+          "selector": "#ot-sdk-btn",
+          "property": "color",
+          "computed": "oklch(0.68 0.01 260)",
+          "hex": "#95989f"
+        },
+        "radius": {
+          "selector": "#proof>div>div>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "#dkr_head_contact_sales",
+          "property": "border-top-left-radius",
+          "computed": "3px"
+        },
+        "onAccent": {
+          "selector": "#dkr_head_sign_in",
+          "property": "color",
+          "computed": "rgb(255, 253, 250)",
+          "hex": "#fffdfa"
+        },
+        "font": {
+          "selector": "#wp--skip-link--target>article>div>div>div:nth-of-type(1)>section>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "\"GT Planar\", system-ui, sans-serif"
+        }
+      }
+    },
+    "dribbble": {
+      "url": "https://dribbble.com/stories",
+      "section": "设计博客",
+      "capturedAt": "2026-12-22T02:02:34+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#wrap",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#blog-index>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div",
+          "property": "background-color",
+          "computed": "rgb(243, 243, 246)",
+          "hex": "#f3f3f6"
+        },
+        "text": {
+          "selector": "#main>div>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(13, 12, 34)",
+          "hex": "#0d0c22"
+        },
+        "muted": {
+          "selector": "#main>div>div:nth-of-type(2)>div:nth-of-type(2)>p",
+          "property": "color",
+          "computed": "rgb(110, 109, 122)",
+          "hex": "#6e6d7a"
+        },
+        "accent": {
+          "selector": "#blog-index>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div>button",
+          "property": "background-color",
+          "computed": "rgb(234, 76, 137)",
+          "hex": "#ea4c89"
+        },
+        "border": {
+          "selector": "#main>div>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-bottom-color",
+          "computed": "rgb(224, 224, 224)",
+          "hex": "#e0e0e0"
+        },
+        "radius": {
+          "selector": "#blog-index>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div>div>input",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "#blog-index>div:nth-of-type(3)>div>div>a",
+          "property": "border-top-left-radius",
+          "computed": "1e+07px"
+        },
+        "onAccent": {
+          "selector": "#main>div>div:nth-of-type(3)>div>a",
+          "property": "color",
+          "computed": "rgb(13, 12, 34)",
+          "hex": "#0d0c22"
+        },
+        "font": {
+          "selector": "#main>div>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "\"Mona Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "gamma": {
+      "url": "https://developers.gamma.app/",
+      "section": "开发者文档",
+      "capturedAt": "2026-12-22T02:02:34+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(249, 250, 251)",
+          "hex": "#f9fafb"
+        },
+        "surface": {
+          "selector": "#base-ui-_R_3ucmdmiv5ubsnpfivb_",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "text": {
+          "selector": "#gitbook-main-content>div:nth-of-type(1)>header>h1",
+          "property": "color",
+          "computed": "rgb(28, 29, 31)",
+          "hex": "#1c1d1f"
+        },
+        "muted": {
+          "selector": "#tab-python>span",
+          "property": "color",
+          "computed": "rgb(94, 100, 108)",
+          "hex": "#5e646c"
+        },
+        "accent": {
+          "selector": "html>body>header>div>div>div>nav>a:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(24, 98, 212)",
+          "hex": "#1862d4"
+        },
+        "border": {
+          "selector": "#gitbook-main-content>div:nth-of-type(2)>a",
+          "property": "border-top-color",
+          "computed": "rgb(226, 230, 236)",
+          "hex": "#e2e6ec"
+        },
+        "radius": {
+          "selector": "#gitbook-main-content>div:nth-of-type(1)>div>div>div:nth-of-type(15)",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "#base-ui-_R_3ucmdmiv5ubsnpfivb_",
+          "property": "border-top-left-radius",
+          "computed": "24px"
+        },
+        "onAccent": {
+          "selector": "html>body>header>div>div>div>nav>a:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#gitbook-main-content>div:nth-of-type(1)>header>h1",
+          "property": "font-family",
+          "computed": "CustomFont_content, sans-serif"
+        }
+      }
+    },
+    "gemini": {
+      "url": "https://gemini.google.com/app",
+      "section": "产品界面",
+      "capturedAt": "2026-12-22T02:02:36+00:00",
+      "mode": "rendered",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(250, 249, 249)",
+          "hex": "#faf9f9"
+        },
+        "surface": {
+          "selector": "#app-root>chat-app>main>top-bar-actions>div>div:nth-of-type(3)>div:nth-of-type(2)>div:nth-of-type(2)>gem-button:nth-of-type(1)>button",
+          "property": "background-color",
+          "computed": "rgb(242, 240, 240)",
+          "hex": "#f2f0f0"
+        },
+        "text": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(31, 31, 31)",
+          "hex": "#1f1f1f"
+        },
+        "muted": {
+          "selector": "#xap-skip-link-target>div>chat-window>div:nth-of-type(2)>input-container>hallucination-disclaimer>div>p",
+          "property": "color",
+          "computed": "rgb(68, 71, 70)",
+          "hex": "#444746"
+        },
+        "accent": {
+          "selector": "#app-root>chat-app>main>top-bar-actions>div>div:nth-of-type(3)>div:nth-of-type(2)>div:nth-of-type(2)>gem-button:nth-of-type(2)>button",
+          "property": "background-color",
+          "computed": "rgb(157, 210, 255)",
+          "hex": "#9dd2ff"
+        },
+        "border": {
+          "selector": "#xap-skip-link-target>div>chat-window>div:nth-of-type(2)>input-container>hallucination-disclaimer>div>p",
+          "property": "color",
+          "computed": "rgb(68, 71, 70)",
+          "hex": "#444746"
+        },
+        "radius": {
+          "selector": "#app-root>chat-app>main",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "buttonRadius": {
+          "selector": "#app-root>chat-app>main>top-bar-actions>div>div:nth-of-type(3)>div:nth-of-type(2)>div:nth-of-type(2)>gem-button:nth-of-type(1)>button",
+          "property": "border-top-left-radius",
+          "computed": "9999px"
+        },
+        "onAccent": {
+          "selector": "#app-root>chat-app>main>div>chat-app-side-nav-menu-button>side-nav-sparkle-button>a",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "font": {
+          "selector": "#chat-history>infinite-scroller>div>modular-zero-state>div:nth-of-type(2)>div:nth-of-type(1)>zero-state-takeover-greeting>div>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "\"Google Sans Flex\", \"Google Sans\", \"Helvetica Neue\", sans-serif"
+        }
+      }
+    },
+    "ghost": {
+      "url": "https://ghost.org/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:53+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body>div:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "html>body>div:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "text": {
+          "selector": "html>body>div:nth-of-type(1)>main>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(17, 34, 32)",
+          "hex": "#112220"
+        },
+        "muted": {
+          "selector": "html>body>div:nth-of-type(1)>main>div:nth-of-type(8)>div>div>div>p:nth-of-type(2)",
+          "property": "color",
+          "computed": "rgb(51, 65, 85)",
+          "hex": "#334155"
+        },
+        "accent": {
+          "selector": "html>body>div:nth-of-type(1)>header>div:nth-of-type(1)>div>div:nth-of-type(3)>a:nth-of-type(2)",
+          "property": "background-color",
+          "computed": "rgb(21, 23, 26)",
+          "hex": "#15171a"
+        },
+        "border": {
+          "selector": "html>body>div:nth-of-type(1)>main>div:nth-of-type(8)>ul>li:nth-of-type(6)>div>a",
+          "property": "border-top-color",
+          "computed": "rgb(229, 229, 229)",
+          "hex": "#e5e5e5"
+        },
+        "radius": {
+          "selector": "html>body>div:nth-of-type(1)>main>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "16px"
+        },
+        "buttonRadius": {
+          "selector": "html>body>div:nth-of-type(1)>header>div:nth-of-type(1)>div>div:nth-of-type(3)>a:nth-of-type(2)",
+          "property": "border-top-left-radius",
+          "computed": "6px"
+        },
+        "onAccent": {
+          "selector": "html>body>div:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(1)>nav>a:nth-of-type(2)",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "html>body>div:nth-of-type(1)>main>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "InterVariable, sans-serif"
+        }
+      }
+    },
+    "gitbook": {
+      "url": "https://www.gitbook.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:53+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(5)>div:nth-of-type(4)>div>div",
+          "property": "background-color",
+          "computed": "rgb(250, 250, 249)",
+          "hex": "#fafaf9"
+        },
+        "text": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div>div>div:nth-of-type(3)>div>div:nth-of-type(1)>div>h1",
+          "property": "color",
+          "computed": "rgb(28, 25, 23)",
+          "hex": "#1c1917"
+        },
+        "muted": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(4)>div:nth-of-type(5)>div:nth-of-type(1)>div:nth-of-type(3)>p",
+          "property": "color",
+          "computed": "rgb(87, 83, 77)",
+          "hex": "#57534d"
+        },
+        "accent": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(5)>div:nth-of-type(4)>div>div>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(3)>div:nth-of-type(1)>a",
+          "property": "background-color",
+          "computed": "rgb(254, 85, 27)",
+          "hex": "#fe551b"
+        },
+        "border": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div>div>div:nth-of-type(4)>div:nth-of-type(3)>div>a",
+          "property": "background-color",
+          "computed": "rgb(239, 238, 237)",
+          "hex": "#efeeed"
+        },
+        "radius": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(5)>div:nth-of-type(5)>div>div>div>div:nth-of-type(2)>div:nth-of-type(1)>div>a:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "10px"
+        },
+        "buttonRadius": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(4)>div:nth-of-type(9)>div:nth-of-type(1)>div:nth-of-type(4)>div>a",
+          "property": "border-top-left-radius",
+          "computed": "99px"
+        },
+        "onAccent": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(4)>div:nth-of-type(2)>div>div>div:nth-of-type(4)>p>a",
+          "property": "color",
+          "computed": "rgb(28, 25, 23)",
+          "hex": "#1c1917"
+        },
+        "font": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div>div>div:nth-of-type(3)>div>div:nth-of-type(1)>div>h1",
+          "property": "font-family",
+          "computed": "\"General Sans Variable Variable Bold\", \"General Sans Variable Variable Bold Placeholder\", sans-serif"
+        }
+      }
+    },
+    "github": {
+      "url": "https://github.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:56+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "html>body>div:nth-of-type(1)>div:nth-of-type(6)>react-partial>div>div>footer",
+          "property": "background-color",
+          "computed": "rgb(242, 245, 243)",
+          "hex": "#f2f5f3"
+        },
+        "text": {
+          "selector": "html>body>div:nth-of-type(1)>div:nth-of-type(5)>main>react-app>div>div>div>div>div>div:nth-of-type(1)>div:nth-of-type(1)>div>div>div>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "muted": {
+          "selector": "#FirstElement__WuwIpX-_R_3i5_>div>section>div>div>div>p",
+          "property": "color",
+          "computed": "rgb(88, 99, 91)",
+          "hex": "#58635b"
+        },
+        "accent": {
+          "selector": "#FirstElement__WuwIpX-_R_3i5_>div>div>a:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(8, 135, 43)",
+          "hex": "#08872b"
+        },
+        "border": {
+          "selector": "#FirstElement__WuwIpX-_R_3i5_>div>div>a:nth-of-type(2)",
+          "property": "border-top-color",
+          "computed": "rgb(210, 217, 212)",
+          "hex": "#d2d9d4"
+        },
+        "radius": {
+          "selector": "html>body>div:nth-of-type(1)>div:nth-of-type(5)>main>react-app>div>div>div>div>div>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(1)>div>div>div:nth-of-type(2)>div>div",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "buttonRadius": {
+          "selector": "#FirstElement__WuwIpX-_R_3i5_>div>div>a:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "6px"
+        },
+        "onAccent": {
+          "selector": "#FirstElement__WuwIpX-_R_3i5_>div>div>a:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "html>body>div:nth-of-type(1)>div:nth-of-type(5)>main>react-app>div>div>div>div>div>div:nth-of-type(1)>div:nth-of-type(1)>div>div>div>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "\"Mona Sans\", MonaSansFallback, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+        }
+      }
+    },
+    "gitlab": {
+      "url": "https://about.gitlab.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:55+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#be-footer",
+          "property": "background-color",
+          "computed": "rgb(24, 23, 29)",
+          "hex": "#18171d"
+        },
+        "surface": {
+          "selector": "#page->main>section:nth-of-type(5)>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(40, 39, 45)",
+          "hex": "#28272d"
+        },
+        "text": {
+          "selector": "#page->main>section:nth-of-type(1)>div:nth-of-type(2)>div>h1",
+          "property": "color",
+          "computed": "rgb(252, 251, 252)",
+          "hex": "#fcfbfc"
+        },
+        "muted": {
+          "selector": "#page->main>section:nth-of-type(5)>div:nth-of-type(1)>div>p",
+          "property": "color",
+          "computed": "rgb(162, 161, 166)",
+          "hex": "#a2a1a6"
+        },
+        "accent": {
+          "selector": "#page->main>section:nth-of-type(4)>div:nth-of-type(2)>div>div:nth-of-type(2)>a",
+          "property": "background-color",
+          "computed": "rgb(252, 251, 252)",
+          "hex": "#fcfbfc"
+        },
+        "border": {
+          "selector": "#page->main>section:nth-of-type(7)",
+          "property": "border-top-color",
+          "computed": "rgb(69, 66, 77)",
+          "hex": "#45424d"
+        },
+        "radius": {
+          "selector": "#navigation-submenu-trigger-0",
+          "property": "border-top-left-radius",
+          "computed": "4px"
+        },
+        "buttonRadius": {
+          "selector": "#page->main>section:nth-of-type(4)>div:nth-of-type(2)>div>div:nth-of-type(2)>a",
+          "property": "border-top-left-radius",
+          "computed": "4px"
+        },
+        "onAccent": {
+          "selector": "#page->main>section:nth-of-type(7)>ul>li:nth-of-type(1)>a",
+          "property": "color",
+          "computed": "rgb(24, 23, 29)",
+          "hex": "#18171d"
+        },
+        "font": {
+          "selector": "#page->main>section:nth-of-type(1)>div:nth-of-type(2)>div>h1",
+          "property": "font-family",
+          "computed": "\"GitLab Sans\", sans-serif"
+        }
+      }
+    },
+    "huggingface": {
+      "url": "https://huggingface.co/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:55+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body>div>main>div:nth-of-type(1)>div",
+          "property": "background-color",
+          "computed": "rgb(11, 15, 25)",
+          "hex": "#0b0f19"
+        },
+        "surface": {
+          "selector": "html>body>div>div:nth-of-type(3)>header>div>nav>ul>li:nth-of-type(11)>a",
+          "property": "background-color",
+          "computed": "oklch(0.21 0.034 264.665)",
+          "hex": "#101828"
+        },
+        "text": {
+          "selector": "html>body>div>main>div:nth-of-type(1)>div>h1",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "muted": {
+          "selector": "html>body>div>main>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(2)>div>article:nth-of-type(1)>a>div>div>span:nth-of-type(3)",
+          "property": "color",
+          "computed": "oklch(0.872 0.01 258.338)",
+          "hex": "#d1d5dc"
+        },
+        "accent": {
+          "selector": "html>body>div>main>div:nth-of-type(3)>div:nth-of-type(7)>a:nth-of-type(1)>h4>div",
+          "property": "background-color",
+          "computed": "oklch(0.705 0.213 47.604)",
+          "hex": "#ff6900"
+        },
+        "border": {
+          "selector": "html>body>div>main>div:nth-of-type(1)>div>div:nth-of-type(2)>div>a",
+          "property": "border-top-color",
+          "computed": "oklch(0.446 0.03 256.802)",
+          "hex": "#4a5565"
+        },
+        "radius": {
+          "selector": "html>body>div>main>div:nth-of-type(3)>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "#s4-button",
+          "property": "border-top-left-radius",
+          "computed": "3.35544e+07px"
+        },
+        "onAccent": {
+          "selector": "html>body>div>main>div:nth-of-type(3)>div:nth-of-type(4)>div:nth-of-type(1)>div:nth-of-type(1)>div>a",
+          "property": "color",
+          "computed": "oklch(0.21 0.034 264.665)",
+          "hex": "#101828"
+        },
+        "font": {
+          "selector": "html>body>div>main>div:nth-of-type(1)>div>h1",
+          "property": "font-family",
+          "computed": "\"Source Sans Pro\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+        }
+      }
+    },
+    "jenkins": {
+      "url": "https://www.jenkins.io/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:04:25+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "body",
+          "property": "--bs-gray-200",
+          "computed": "#e9ecef",
+          "hex": "#e9ecef"
+        },
+        "text": {
+          "selector": "html>body>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(3)>h1",
+          "property": "color",
+          "computed": "rgb(0, 12, 26)",
+          "hex": "#000c1a"
+        },
+        "muted": {
+          "selector": "html>body>div:nth-of-type(5)>div>ul>li:nth-of-type(1)>a>p",
+          "property": "color",
+          "computed": "rgb(71, 100, 133)",
+          "hex": "#476485"
+        },
+        "accent": {
+          "selector": "#sponsorsblock>div:nth-of-type(1)>ul>li:nth-of-type(1)>a",
+          "property": "color",
+          "computed": "color(display-p3 0.135 0.417 0.93)",
+          "hex": "#006cf6"
+        },
+        "border": {
+          "selector": "body",
+          "property": "--bs-border-color",
+          "computed": "#dee2e6",
+          "hex": "#dee2e6"
+        },
+        "radius": {
+          "selector": "html>body>div:nth-of-type(5)>div>ul>li:nth-of-type(1)>a>div",
+          "property": "border-top-left-radius",
+          "computed": "10.56px"
+        },
+        "buttonRadius": {
+          "selector": "#ProjectCarousel_376>div>div:nth-of-type(2)>div:nth-of-type(1)>div>div>div:nth-of-type(2)>div>a",
+          "property": "border-top-left-radius",
+          "computed": "10.56px"
+        },
+        "onAccent": {
+          "selector": "#ProjectCarousel_376>button:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "html>body>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(3)>h1",
+          "property": "font-family",
+          "computed": "georgia"
+        }
+      }
+    },
+    "langchain": {
+      "url": "https://www.langchain.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:55+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(3, 7, 16)",
+          "hex": "#030710"
+        },
+        "surface": {
+          "selector": "html>body>div>main>section:nth-of-type(2)>div:nth-of-type(1)>div>div:nth-of-type(2)>div:nth-of-type(2)>a:nth-of-type(2)>div",
+          "property": "background-color",
+          "computed": "rgb(11, 16, 24)",
+          "hex": "#0b1018"
+        },
+        "text": {
+          "selector": "#EMAIL",
+          "property": "color",
+          "computed": "rgb(204, 233, 255)",
+          "hex": "#cce9ff"
+        },
+        "muted": {
+          "selector": "html>body>div>footer>div>div>div>div:nth-of-type(3)>div>a:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(127, 200, 255)",
+          "hex": "#7fc8ff"
+        },
+        "accent": {
+          "selector": "#wf-form-footer_form>input:nth-of-type(2)",
+          "property": "background-color",
+          "computed": "rgb(229, 244, 255)",
+          "hex": "#e5f4ff"
+        },
+        "border": {
+          "selector": "html>body>div>div:nth-of-type(3)>div:nth-of-type(2)>div",
+          "property": "border-top-color",
+          "computed": "rgb(38, 44, 54)",
+          "hex": "#262c36"
+        },
+        "radius": {
+          "selector": "html>body>div>main>section:nth-of-type(2)>div:nth-of-type(1)>div>div:nth-of-type(4)>figure:nth-of-type(1)>img",
+          "property": "border-top-left-radius",
+          "computed": "14px"
+        },
+        "buttonRadius": {
+          "selector": "#EMAIL",
+          "property": "border-top-left-radius",
+          "computed": "6px"
+        },
+        "onAccent": {
+          "selector": "#wf-form-footer_form>input:nth-of-type(2)",
+          "property": "color",
+          "computed": "rgb(3, 7, 16)",
+          "hex": "#030710"
+        },
+        "font": {
+          "selector": "html>body>div>main>section:nth-of-type(1)>div>div:nth-of-type(1)>div>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "Twklausanne, Tahoma, sans-serif"
+        }
+      }
+    },
+    "loom": {
+      "url": "https://www.loom.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:57+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#skip-to-content>aside>div",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#skip-to-content>section:nth-of-type(11)>div>div>div>figure:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(233, 242, 254)",
+          "hex": "#e9f2fe"
+        },
+        "text": {
+          "selector": "#skip-to-content>section:nth-of-type(1)>div:nth-of-type(1)>header>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(16, 18, 20)",
+          "hex": "#101214"
+        },
+        "muted": {
+          "selector": "html>body>div>div>a>span",
+          "property": "color",
+          "computed": "rgb(16, 18, 20)",
+          "hex": "#101214"
+        },
+        "accent": {
+          "selector": "#skip-to-content>aside>div>div>a",
+          "property": "background-color",
+          "computed": "rgb(24, 104, 219)",
+          "hex": "#1868db"
+        },
+        "border": {
+          "selector": "html>body>div>div>a>span",
+          "property": "color",
+          "computed": "rgb(16, 18, 20)",
+          "hex": "#101214"
+        },
+        "radius": {
+          "selector": "#skip-to-content>section:nth-of-type(7)>section>ul>a:nth-of-type(1)>div>picture>img",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "#skip-to-content>aside>div>div>a",
+          "property": "border-top-left-radius",
+          "computed": "9999px"
+        },
+        "onAccent": {
+          "selector": "#skip-to-content>aside>div>div>a",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#skip-to-content>section:nth-of-type(1)>div:nth-of-type(1)>header>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "\"Charlie Display\", sans-serif"
+        }
+      }
+    },
+    "mckinsey": {
+      "url": "https://www.mckinsey.org/home",
+      "section": "McKinsey.org",
+      "capturedAt": "2026-12-22T02:02:34+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#lego-block-8cfad00e-efc6-48b6-8417-28533f2f45a3",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "html>body>div>div:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(240, 240, 240)",
+          "hex": "#f0f0f0"
+        },
+        "text": {
+          "selector": "#lego-block-8cfad00e-efc6-48b6-8417-28533f2f45a3>div>div>div>div>div:nth-of-type(1)>h3",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "muted": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(51, 51, 51)",
+          "hex": "#333333"
+        },
+        "accent": {
+          "selector": "#skipToMain>div:nth-of-type(2)>div>div>div:nth-of-type(7)>div>div:nth-of-type(1)>div>div>div>div:nth-of-type(2)>div:nth-of-type(2)>a",
+          "property": "color",
+          "computed": "rgb(34, 81, 255)",
+          "hex": "#2251ff"
+        },
+        "border": {
+          "selector": "#skipToMain>div:nth-of-type(2)>div>div>div:nth-of-type(11)>div:nth-of-type(2)>div>div>div:nth-of-type(3)",
+          "property": "border-top-color",
+          "computed": "rgb(208, 208, 208)",
+          "hex": "#d0d0d0"
+        },
+        "radius": {
+          "selector": "#skipToMain",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "buttonRadius": {
+          "selector": "#skipToMain>div:nth-of-type(2)>div>div>div:nth-of-type(11)>div:nth-of-type(2)>div>div>div:nth-of-type(2)>div>div>a",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "onAccent": {
+          "selector": "#skipToMain>div:nth-of-type(2)>div>div>div:nth-of-type(11)>div:nth-of-type(2)>div>div>div:nth-of-type(2)>div>div>a",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#skipToMain>div:nth-of-type(1)>div>div>div:nth-of-type(3)>div>div>div>div>div>div>div>h1",
+          "property": "font-family",
+          "computed": "Bower, Georgia, \"Times New Roman\", serif"
+        }
+      }
+    },
+    "midjourney": {
+      "url": "https://mag.midjourney.com/",
+      "section": "官方杂志",
+      "capturedAt": "2026-12-22T02:02:34+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "html>body>section:nth-of-type(2)",
+          "property": "background-color",
+          "computed": "rgb(246, 246, 246)",
+          "hex": "#f6f6f6"
+        },
+        "text": {
+          "selector": "html>body>section:nth-of-type(2)>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "muted": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(51, 51, 51)",
+          "hex": "#333333"
+        },
+        "accent": {
+          "selector": "html>body>section:nth-of-type(2)>div:nth-of-type(1)>div>a:nth-of-type(1)>div:nth-of-type(2)",
+          "property": "color",
+          "computed": "rgb(236, 51, 29)",
+          "hex": "#ec331d"
+        },
+        "border": {
+          "selector": "html>body>section:nth-of-type(1)>div>div:nth-of-type(1)>a",
+          "property": "border-top-color",
+          "computed": "rgb(219, 219, 219)",
+          "hex": "#dbdbdb"
+        },
+        "radius": {
+          "selector": "html>body>section:nth-of-type(2)",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "html>body>section:nth-of-type(6)>div:nth-of-type(2)>a",
+          "property": "border-top-left-radius",
+          "computed": "9999px"
+        },
+        "onAccent": {
+          "selector": "html>body>section:nth-of-type(6)>div:nth-of-type(2)>a",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "font": {
+          "selector": "html>body>section:nth-of-type(2)>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "Apris, sans-serif"
+        }
+      }
+    },
+    "mixpanel": {
+      "url": "https://mixpanel.com/home/",
+      "section": "产品首页",
+      "capturedAt": "2026-12-22T02:01:58+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(250, 250, 250)",
+          "hex": "#fafafa"
+        },
+        "surface": {
+          "selector": "#product-story-inner>div:nth-of-type(1)>div>a:nth-of-type(1)>div>div",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "text": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(4)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div>h1",
+          "property": "color",
+          "computed": "rgb(31, 32, 35)",
+          "hex": "#1f2023"
+        },
+        "muted": {
+          "selector": "#product-scroll-container>div:nth-of-type(1)>div>div>div:nth-of-type(2)>div:nth-of-type(2)>div>div>div>div>div>div:nth-of-type(2)>div>span:nth-of-type(2)",
+          "property": "border-top-color",
+          "computed": "rgb(98, 98, 102)",
+          "hex": "#626266"
+        },
+        "accent": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(9)>div>div>div:nth-of-type(2)>div>div:nth-of-type(1)>div>div:nth-of-type(1)>div",
+          "property": "background-color",
+          "computed": "rgb(120, 86, 255)",
+          "hex": "#7856ff"
+        },
+        "border": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(7)>div:nth-of-type(1)>div:nth-of-type(1)>div>div>div:nth-of-type(2)>div:nth-of-type(2)>div",
+          "property": "background-color",
+          "computed": "rgb(244, 244, 244)",
+          "hex": "#f4f4f4"
+        },
+        "radius": {
+          "selector": "#product-scroll-container>div:nth-of-type(1)>div>div>div:nth-of-type(1)>div>div:nth-of-type(2)",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "buttonRadius": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(3)>div:nth-of-type(1)>div>a",
+          "property": "border-top-left-radius",
+          "computed": "100px"
+        },
+        "onAccent": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(3)>div:nth-of-type(1)>div>a>div:nth-of-type(1)>p",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#main>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(4)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div>h1",
+          "property": "font-family",
+          "computed": "\"Garnett Medium\", \"Garnett Medium Placeholder\", sans-serif"
+        }
+      }
+    },
+    "monday": {
+      "url": "https://monday.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:57+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#main>section:nth-of-type(9)",
+          "property": "background-color",
+          "computed": "rgb(243, 244, 245)",
+          "hex": "#f3f4f5"
+        },
+        "text": {
+          "selector": "#main>section:nth-of-type(1)>div:nth-of-type(1)>div>div>div>div:nth-of-type(1)>div>div:nth-of-type(1)>button:nth-of-type(2)",
+          "property": "color",
+          "computed": "rgb(50, 51, 56)",
+          "hex": "#323338"
+        },
+        "muted": {
+          "selector": "#footer>div:nth-of-type(1)>div:nth-of-type(1)>nav>div:nth-of-type(1)>a:nth-of-type(2)",
+          "property": "color",
+          "computed": "rgb(88, 89, 101)",
+          "hex": "#585965"
+        },
+        "accent": {
+          "selector": "#main>section:nth-of-type(16)>div:nth-of-type(1)>div:nth-of-type(2)>a:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(97, 97, 255)",
+          "hex": "#6161ff"
+        },
+        "border": {
+          "selector": "#main>section:nth-of-type(5)>div>div>div>div>div:nth-of-type(2)>div>div:nth-of-type(1)>div>button:nth-of-type(2)",
+          "property": "border-top-color",
+          "computed": "rgb(182, 185, 206)",
+          "hex": "#b6b9ce"
+        },
+        "radius": {
+          "selector": "#main>section:nth-of-type(4)>div:nth-of-type(1)>div>div>div:nth-of-type(3)>div>div:nth-of-type(2)>div:nth-of-type(1)>div>div:nth-of-type(2)",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "buttonRadius": {
+          "selector": "#main>section:nth-of-type(8)>div:nth-of-type(1)>div>div>div>a",
+          "property": "border-top-left-radius",
+          "computed": "160px"
+        },
+        "onAccent": {
+          "selector": "#main>section:nth-of-type(8)>div:nth-of-type(1)>div>div>div>a",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#main>section:nth-of-type(1)>div:nth-of-type(1)>div>div>div>div:nth-of-type(1)>div>h1",
+          "property": "font-family",
+          "computed": "Poppins, Arial, sans-serif"
+        }
+      }
+    },
+    "netlify": {
+      "url": "https://www.netlify.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:57+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(247, 246, 244)",
+          "hex": "#f7f6f4"
+        },
+        "surface": {
+          "selector": "#main>section:nth-of-type(3)>div",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "text": {
+          "selector": "#main>section:nth-of-type(1)>div>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(19, 22, 25)",
+          "hex": "#131619"
+        },
+        "muted": {
+          "selector": "#cta-footer-git-hub",
+          "property": "color",
+          "computed": "rgb(86, 83, 76)",
+          "hex": "#56534c"
+        },
+        "accent": {
+          "selector": "#cta-nav-sign-up",
+          "property": "background-color",
+          "computed": "rgb(1, 212, 229)",
+          "hex": "#01d4e5"
+        },
+        "border": {
+          "selector": "html>body>footer>div:nth-of-type(1)>div>div",
+          "property": "border-top-color",
+          "computed": "rgb(231, 229, 224)",
+          "hex": "#e7e5e0"
+        },
+        "radius": {
+          "selector": "#main>section:nth-of-type(8)>ul>li:nth-of-type(1)>div:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "16px"
+        },
+        "buttonRadius": {
+          "selector": "#cta-nav-pricing",
+          "property": "border-top-left-radius",
+          "computed": "360px"
+        },
+        "onAccent": {
+          "selector": "#cta-nav-log-in",
+          "property": "color",
+          "computed": "rgb(19, 22, 25)",
+          "hex": "#131619"
+        },
+        "font": {
+          "selector": "#main>section:nth-of-type(1)>div>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "Systemia, system-ui, Helvetica, sans-serif"
+        }
+      }
+    },
+    "nuxt": {
+      "url": "https://nuxt.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:58+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#reka-tabs-v-0-13-0-content-0>div>div>div>div>pre",
+          "property": "background-color",
+          "computed": "oklch(0.985 0 none)",
+          "hex": "#fafafa"
+        },
+        "text": {
+          "selector": "html>body>div:nth-of-type(1)>div>div>div>main>div>div:nth-of-type(1)>div>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "oklch(0.205 0 none)",
+          "hex": "#171717"
+        },
+        "muted": {
+          "selector": "#reka-tabs-v-0-13-0-content-0>div>div>div>div>div>span:nth-of-type(2)",
+          "property": "color",
+          "computed": "oklch(0.371 0 none)",
+          "hex": "#404040"
+        },
+        "accent": {
+          "selector": "html>body>div:nth-of-type(1)>div>div>div>main>div>div:nth-of-type(1)>div>div:nth-of-type(1)>div:nth-of-type(2)>div>div>div>a",
+          "property": "background-color",
+          "computed": "rgb(0, 193, 106)",
+          "hex": "#00c16a"
+        },
+        "border": {
+          "selector": "#showcaseData",
+          "property": "border-top-color",
+          "computed": "oklch(0.922 0 none)",
+          "hex": "#e5e5e5"
+        },
+        "radius": {
+          "selector": "#showcaseData>div>div:nth-of-type(3)>div:nth-of-type(1)>div>div:nth-of-type(1)>div",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "buttonRadius": {
+          "selector": "#v-0-14-0-1",
+          "property": "border-top-left-radius",
+          "computed": "6px"
+        },
+        "onAccent": {
+          "selector": "#v-0-14-0-1",
+          "property": "color",
+          "computed": "oklch(0.205 0 none)",
+          "hex": "#171717"
+        },
+        "font": {
+          "selector": "html>body>div:nth-of-type(1)>div>div>div>main>div>div:nth-of-type(1)>div>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "Outfit, \"Outfit Fallback: Segoe UI\", \"Outfit Fallback: Helvetica Neue\", \"Outfit Fallback: Arial\", \"Outfit Fallback: Noto Sans\", \"Outfit Fallback: Liberation Sans\", Inter, \"Inter Fallback: Segoe UI\", \"Inter Fallback: Helvetica Neue\", \"Inter Fallback: Arial\", \"Inter Fallback: Noto Sans\", \"Inter Fallback: Liberation Sans\", ui-sans-serif, system-ui, sans-serif"
+        }
+      }
+    },
+    "openai": {
+      "url": "https://openai.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:33+00:00",
+      "mode": "public-html",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#radix-_R_1famdhnknpfivb_",
+          "property": "background-color",
+          "computed": "rgb(241, 241, 241)",
+          "hex": "#f1f1f1"
+        },
+        "text": {
+          "selector": "#main",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "muted": {
+          "selector": "#GjJnQnb1JAddAvnyBIEK8",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "accent": {
+          "selector": "html>body>div:nth-of-type(2)>header>div:nth-of-type(1)>div:nth-of-type(1)>div>div>div:nth-of-type(3)>div>a:nth-of-type(2)",
+          "property": "background-color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "border": {
+          "selector": "html>body>div:nth-of-type(2)>div>footer>div>div:nth-of-type(2)>div:nth-of-type(2)>button",
+          "property": "text-decoration-color",
+          "computed": "rgb(205, 205, 205)",
+          "hex": "#cdcdcd"
+        },
+        "radius": {
+          "selector": "#main>article>div:nth-of-type(7)>div",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "buttonRadius": {
+          "selector": "#main>article>div:nth-of-type(7)>div>div>div>div>a",
+          "property": "border-top-left-radius",
+          "computed": "40px"
+        },
+        "onAccent": {
+          "selector": "html>body>div:nth-of-type(2)>header>div:nth-of-type(1)>div:nth-of-type(1)>div>div>div:nth-of-type(3)>div>a:nth-of-type(2)",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#main>article>div:nth-of-type(3)>div:nth-of-type(1)>div>h2",
+          "property": "font-family",
+          "computed": "\"OpenAI Sans\", \"OpenAI Sans Variable Scripts\", sans-serif"
+        }
+      }
+    },
+    "palantir": {
+      "url": "https://www.palantir.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:36+00:00",
+      "mode": "rendered",
+      "tokens": {
+        "bg": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#main>div:nth-of-type(4)>div>div:nth-of-type(2)>div>div:nth-of-type(1)>div:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(243, 243, 243)",
+          "hex": "#f3f3f3"
+        },
+        "text": {
+          "selector": "#main",
+          "property": "color",
+          "computed": "rgb(30, 31, 43)",
+          "hex": "#1e1f2b"
+        },
+        "muted": {
+          "selector": "#main>div:nth-of-type(2)>div:nth-of-type(2)>div>ul>li:nth-of-type(1)>div>span:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(102, 102, 102)",
+          "hex": "#666666"
+        },
+        "accent": {
+          "selector": "#navBtn",
+          "property": "border-top-color",
+          "computed": "rgb(30, 33, 36)",
+          "hex": "#1e2124"
+        },
+        "border": {
+          "selector": "#ot-sdk-btn",
+          "property": "border-top-color",
+          "computed": "rgb(170, 170, 170)",
+          "hex": "#aaaaaa"
+        },
+        "radius": {
+          "selector": "#main>div:nth-of-type(3)>div>div>div:nth-of-type(2)",
+          "property": "border-top-left-radius",
+          "computed": "4px"
+        },
+        "buttonRadius": {
+          "selector": "#logo",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "onAccent": {
+          "selector": "#main>div:nth-of-type(4)>div>div:nth-of-type(4)>a:nth-of-type(2)",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#main>div:nth-of-type(3)>div>div>div:nth-of-type(2)>h2",
+          "property": "font-family",
+          "computed": "\"Alliance No.1\", system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "paypal": {
+      "url": "https://www.paypal.com/us/home",
+      "section": "美国官网",
+      "capturedAt": "2026-12-22T02:02:34+00:00",
+      "mode": "public-html",
+      "tokens": {
+        "bg": {
+          "selector": "#root>div>div:nth-of-type(3)",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#root>div>div:nth-of-type(3)>section:nth-of-type(4)>div:nth-of-type(2)>div>div>div:nth-of-type(5)>div>div>div",
+          "property": "background-color",
+          "computed": "rgb(237, 240, 242)",
+          "hex": "#edf0f2"
+        },
+        "text": {
+          "selector": "#root>div>div:nth-of-type(3)>section:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "muted": {
+          "selector": "#root>div>div:nth-of-type(3)>section:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(2)>p",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "accent": {
+          "selector": "#root>div>div:nth-of-type(3)>section:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(3)>div>div>a",
+          "property": "background-color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "border": {
+          "selector": "#root>div>div:nth-of-type(3)>section:nth-of-type(4)>div:nth-of-type(2)>div>div>div:nth-of-type(3)>div>div>div",
+          "property": "background-color",
+          "computed": "rgb(204, 204, 204)",
+          "hex": "#cccccc"
+        },
+        "radius": {
+          "selector": "#animated-featured-split-section>div:nth-of-type(3)>div>div",
+          "property": "border-top-left-radius",
+          "computed": "24px"
+        },
+        "buttonRadius": {
+          "selector": "#root>div>div:nth-of-type(3)>section:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(3)>div>div>a",
+          "property": "border-top-left-radius",
+          "computed": "1000px"
+        },
+        "onAccent": {
+          "selector": "#shadow-host-footer>div:nth-of-type(2)>div>div:nth-of-type(3)>div>a",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#root>div>div:nth-of-type(3)>section:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "\"PayPal Pro\", \"Century Gothic\", Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "perplexity": {
+      "url": "https://docs.perplexity.ai/docs/getting-started/overview",
+      "section": "开发者文档",
+      "capturedAt": "2026-12-22T02:04:28+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(9, 9, 11)",
+          "hex": "#09090b"
+        },
+        "surface": {
+          "selector": "#content-container",
+          "property": "background-color",
+          "computed": "rgb(18, 21, 22)",
+          "hex": "#121516"
+        },
+        "text": {
+          "selector": "#topbar-cta-button>a",
+          "property": "color",
+          "computed": "rgb(247, 247, 248)",
+          "hex": "#f7f7f8"
+        },
+        "muted": {
+          "selector": "#search-bar-entry>span",
+          "property": "color",
+          "computed": "rgb(171, 176, 179)",
+          "hex": "#abb0b3"
+        },
+        "accent": {
+          "selector": "#topbar-cta-button>a",
+          "property": "background-color",
+          "computed": "rgb(26, 104, 114)",
+          "hex": "#1a6872"
+        },
+        "border": {
+          "selector": "body",
+          "property": "--twoslash-border-color",
+          "computed": "#222526",
+          "hex": "#222526"
+        },
+        "radius": {
+          "selector": "#content>div>div:nth-of-type(2)",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "#topbar-cta-button>a",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "onAccent": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#content>div>div:nth-of-type(3)>div:nth-of-type(1)>h2",
+          "property": "font-family",
+          "computed": "\"GT Standard\", sans-serif"
+        }
+      }
+    },
+    "planetscale": {
+      "url": "https://planetscale.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:01:59+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(250, 250, 250)",
+          "hex": "#fafafa"
+        },
+        "surface": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(250, 250, 250)",
+          "hex": "#fafafa"
+        },
+        "text": {
+          "selector": "html>body>div>span:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(17, 17, 17)",
+          "hex": "#111111"
+        },
+        "muted": {
+          "selector": "html>body>footer>p",
+          "property": "color",
+          "computed": "rgb(65, 65, 65)",
+          "hex": "#414141"
+        },
+        "accent": {
+          "selector": "html>body>header>div>div>div:nth-of-type(1)>div>div:nth-of-type(2)>a",
+          "property": "background-color",
+          "computed": "rgb(243, 88, 21)",
+          "hex": "#f35815"
+        },
+        "border": {
+          "selector": "#headlessui-tabs-panel-_R_3a355_>blockquote",
+          "property": "border-left-color",
+          "computed": "rgb(193, 193, 193)",
+          "hex": "#c1c1c1"
+        },
+        "radius": {
+          "selector": "html>body>main",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "buttonRadius": {
+          "selector": "#headlessui-tabs-tab-_R_2q355_",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "onAccent": {
+          "selector": "html>body>div>span:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(17, 17, 17)",
+          "hex": "#111111"
+        },
+        "font": {
+          "selector": "html>body>main>section>div>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace"
+        }
+      }
+    },
+    "prisma": {
+      "url": "https://www.prisma.io/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:00+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "lab(100 0 0)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#content>section:nth-of-type(4)>div>ol>li:nth-of-type(1)>div>div>p>code",
+          "property": "background-color",
+          "computed": "lab(96.52 -0.0000298023 0.0000119209)",
+          "hex": "#f5f5f5"
+        },
+        "text": {
+          "selector": "#content>section:nth-of-type(1)>div>div:nth-of-type(4)>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(21, 21, 21)",
+          "hex": "#151515"
+        },
+        "muted": {
+          "selector": "html>body>header>div>nav>a:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(100, 101, 103)",
+          "hex": "#646567"
+        },
+        "accent": {
+          "selector": "#content>section:nth-of-type(5)>div>div:nth-of-type(4)>div:nth-of-type(2)>div:nth-of-type(1)>div>div:nth-of-type(2)>p:nth-of-type(1)>span",
+          "property": "background-color",
+          "computed": "rgb(1, 215, 228)",
+          "hex": "#01d7e4"
+        },
+        "border": {
+          "selector": "#content>section:nth-of-type(10)>div>div>div",
+          "property": "border-top-color",
+          "computed": "lab(90.952 0 -0.0000119209)",
+          "hex": "#e5e5e5"
+        },
+        "radius": {
+          "selector": "#content>section:nth-of-type(10)>div>div>div",
+          "property": "border-top-left-radius",
+          "computed": "14px"
+        },
+        "buttonRadius": {
+          "selector": "#content>section:nth-of-type(4)>div>div>a",
+          "property": "border-top-left-radius",
+          "computed": "3.35544e+07px"
+        },
+        "onAccent": {
+          "selector": "#radix-_R_6klfilb_",
+          "property": "color",
+          "computed": "rgb(21, 21, 21)",
+          "hex": "#151515"
+        },
+        "font": {
+          "selector": "#content>section:nth-of-type(1)>div>div:nth-of-type(4)>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "Sora, \"Sora Fallback\""
+        }
+      }
+    },
+    "ramp": {
+      "url": "https://ramp.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:00+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "lab(100 0 0)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "html>body>main>div:nth-of-type(2)>div:nth-of-type(1)>section>div>div>div:nth-of-type(3)",
+          "property": "background-color",
+          "computed": "lab(95.604 0.426412 1.20401)",
+          "hex": "#f4f2f0"
+        },
+        "text": {
+          "selector": "html>body>main>div:nth-of-type(1)>section>div:nth-of-type(3)>div>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "lab(2.83994 0.367254 0.969091)",
+          "hex": "#0c0a08"
+        },
+        "muted": {
+          "selector": "#personalization-legal",
+          "property": "color",
+          "computed": "lab(2.83994 0.367254 0.969091)",
+          "hex": "#0c0a08"
+        },
+        "accent": {
+          "selector": "html>body>main>div:nth-of-type(2)>div:nth-of-type(5)>section>div>div>div:nth-of-type(1)>a",
+          "property": "background-color",
+          "computed": "lab(92.1406 -20.4979 84.7726)",
+          "hex": "#e4f222"
+        },
+        "border": {
+          "selector": "#personalization-website",
+          "property": "border-top-color",
+          "computed": "lab(83.0178 1.03405 2.01975)",
+          "hex": "#d2cecb"
+        },
+        "radius": {
+          "selector": "html>body>main>div:nth-of-type(2)>div:nth-of-type(3)>section",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "html>body>main>div:nth-of-type(1)>section>div:nth-of-type(3)>div>div:nth-of-type(2)>form>div>div:nth-of-type(2)>button",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "onAccent": {
+          "selector": "#personalization-website",
+          "property": "color",
+          "computed": "lab(2.83994 0.367254 0.969091)",
+          "hex": "#0c0a08"
+        },
+        "font": {
+          "selector": "html>body>main>div:nth-of-type(1)>section>div:nth-of-type(3)>div>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "Lausanne, Arial, sans-serif"
+        }
+      }
+    },
+    "replit": {
+      "url": "https://replit.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:33+00:00",
+      "mode": "public-html",
+      "tokens": {
+        "bg": {
+          "selector": "html>body>div>div>div:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(250, 246, 241)",
+          "hex": "#faf6f1"
+        },
+        "surface": {
+          "selector": "html>body>div>div>div:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(2)>div",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "text": {
+          "selector": "html>body>div>div>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(58, 58, 58)",
+          "hex": "#3a3a3a"
+        },
+        "muted": {
+          "selector": "html>body>div>div>div:nth-of-type(1)>div:nth-of-type(9)>footer>div:nth-of-type(2)>div:nth-of-type(2)>p",
+          "property": "color",
+          "computed": "rgb(75, 85, 99)",
+          "hex": "#4b5563"
+        },
+        "accent": {
+          "selector": "html>body>div>div>div:nth-of-type(1)>div:nth-of-type(8)>div>a",
+          "property": "background-color",
+          "computed": "rgb(255, 60, 0)",
+          "hex": "#ff3c00"
+        },
+        "border": {
+          "selector": "html>body>div>div>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div>div>div>div>div:nth-of-type(1)>button>div:nth-of-type(1)",
+          "property": "border-top-color",
+          "computed": "oklab(0.894216 0.0000406206 0.000017941)",
+          "hex": "#dcdcdc"
+        },
+        "radius": {
+          "selector": "html>body>div>div>div:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(3)>div:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "16px"
+        },
+        "buttonRadius": {
+          "selector": "html>body>div>div>div:nth-of-type(1)>div:nth-of-type(8)>div>a",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "onAccent": {
+          "selector": "html>body>div>div>div:nth-of-type(1)>div:nth-of-type(8)>div>div>h2",
+          "property": "color",
+          "computed": "rgb(25, 24, 24)",
+          "hex": "#191818"
+        },
+        "font": {
+          "selector": "html>body>div>div>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "\"Replit Diatype\", sans-serif"
+        }
+      }
+    },
+    "retool": {
+      "url": "https://retool.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:01+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(21, 21, 21)",
+          "hex": "#151515"
+        },
+        "surface": {
+          "selector": "#main-content>div>div:nth-of-type(3)>section>div:nth-of-type(2)>div:nth-of-type(2)>a:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(36, 36, 36)",
+          "hex": "#242424"
+        },
+        "text": {
+          "selector": "#main-content>div>section:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div>h1",
+          "property": "color",
+          "computed": "rgb(233, 235, 223)",
+          "hex": "#e9ebdf"
+        },
+        "muted": {
+          "selector": "#global-footer>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(182, 184, 175)",
+          "hex": "#b6b8af"
+        },
+        "accent": {
+          "selector": "#viewport>div>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div>div>a:nth-of-type(3)",
+          "property": "background-color",
+          "computed": "rgb(233, 235, 223)",
+          "hex": "#e9ebdf"
+        },
+        "border": {
+          "selector": "#main-content>div>div:nth-of-type(4)>section>div>div:nth-of-type(1)>div>a>div:nth-of-type(1)>figure",
+          "property": "border-top-color",
+          "computed": "rgb(67, 62, 56)",
+          "hex": "#433e38"
+        },
+        "radius": {
+          "selector": "#main-content>div>div:nth-of-type(3)>section>div:nth-of-type(2)>div:nth-of-type(2)>a:nth-of-type(3)>div:nth-of-type(2)>div",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "buttonRadius": {
+          "selector": "#main-content>div>section:nth-of-type(2)>div:nth-of-type(3)>a",
+          "property": "border-top-left-radius",
+          "computed": "3.35544e+07px"
+        },
+        "onAccent": {
+          "selector": "#viewport>div>header>div:nth-of-type(2)>div>div:nth-of-type(2)>div>div>a:nth-of-type(3)",
+          "property": "color",
+          "computed": "rgb(21, 21, 21)",
+          "hex": "#151515"
+        },
+        "font": {
+          "selector": "#main-content>div>section:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div>h1",
+          "property": "font-family",
+          "computed": "saansFont, \"saansFont Fallback\", sans-serif"
+        }
+      }
+    },
+    "sketch": {
+      "url": "https://www.sketch.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:02+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(245, 245, 245)",
+          "hex": "#f5f5f5"
+        },
+        "surface": {
+          "selector": "#prototype>div>div>div:nth-of-type(1)>div:nth-of-type(1)>div",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "text": {
+          "selector": "#content>div:nth-of-type(2)>section:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(33, 33, 35)",
+          "hex": "#212123"
+        },
+        "muted": {
+          "selector": "#content>div:nth-of-type(2)>section:nth-of-type(3)>ul>li:nth-of-type(1)>a>blockquote>p",
+          "property": "color",
+          "computed": "rgb(92, 92, 92)",
+          "hex": "#5c5c5c"
+        },
+        "accent": {
+          "selector": "#design>div>header>a",
+          "property": "background-color",
+          "computed": "rgb(21, 21, 21)",
+          "hex": "#151515"
+        },
+        "border": {
+          "selector": "#main-footer-nl-email",
+          "property": "background-color",
+          "computed": "rgb(249, 249, 249)",
+          "hex": "#f9f9f9"
+        },
+        "radius": {
+          "selector": "#about>div",
+          "property": "border-top-left-radius",
+          "computed": "20px"
+        },
+        "buttonRadius": {
+          "selector": "#design>div>header>a",
+          "property": "border-top-left-radius",
+          "computed": "24px"
+        },
+        "onAccent": {
+          "selector": "#design>div>header>a",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#content>div:nth-of-type(2)>section:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "Reckless, \"serif\""
+        }
+      }
+    },
+    "snowflake": {
+      "url": "https://docs.snowflake.com/en/",
+      "section": "产品文档",
+      "capturedAt": "2026-12-22T02:02:36+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "html>body>div>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(241, 247, 255)",
+          "hex": "#f1f7ff"
+        },
+        "text": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(44, 47, 52)",
+          "hex": "#2c2f34"
+        },
+        "muted": {
+          "selector": "#masthead>div:nth-of-type(1)>div>div:nth-of-type(2)>span",
+          "property": "color",
+          "computed": "rgb(93, 106, 133)",
+          "hex": "#5d6a85"
+        },
+        "accent": {
+          "selector": "html>body>div>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(3)>div:nth-of-type(1)>div>a",
+          "property": "color",
+          "computed": "rgb(26, 108, 231)",
+          "hex": "#1a6ce7"
+        },
+        "border": {
+          "selector": "html>body>div>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-top-color",
+          "computed": "oklch(0.92 0.004 286.32)",
+          "hex": "#e4e4e7"
+        },
+        "radius": {
+          "selector": "html>body>div>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(2)>div:nth-of-type(1)",
+          "property": "border-top-left-radius",
+          "computed": "10px"
+        },
+        "buttonRadius": {
+          "selector": "#masthead>div:nth-of-type(2)>div:nth-of-type(1)>a",
+          "property": "border-top-left-radius",
+          "computed": "6px"
+        },
+        "onAccent": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "html>body>div>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "Inter, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, sans-serif"
+        }
+      }
+    },
+    "squareup": {
+      "url": "https://squareup.com/us/en",
+      "section": "美国官网",
+      "capturedAt": "2026-12-22T02:02:02+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#page>div:nth-of-type(4)",
+          "property": "background-color",
+          "computed": "rgb(247, 246, 245)",
+          "hex": "#f7f6f5"
+        },
+        "text": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "muted": {
+          "selector": "#footer>div>div:nth-of-type(1)>div>p",
+          "property": "color",
+          "computed": "rgb(112, 112, 112)",
+          "hex": "#707070"
+        },
+        "accent": {
+          "selector": "#pricing-plan-card-free>div:nth-of-type(3)>a>span>span",
+          "property": "color",
+          "computed": "rgb(0, 106, 255)",
+          "hex": "#006aff"
+        },
+        "border": {
+          "selector": "#pricing-plan-card-free>div:nth-of-type(1)",
+          "property": "border-bottom-color",
+          "computed": "rgb(204, 204, 204)",
+          "hex": "#cccccc"
+        },
+        "radius": {
+          "selector": "#page>div:nth-of-type(4)",
+          "property": "border-top-left-radius",
+          "computed": "24px"
+        },
+        "buttonRadius": {
+          "selector": "#pricing-plan-card-free>div:nth-of-type(3)>a",
+          "property": "border-top-left-radius",
+          "computed": "50px"
+        },
+        "onAccent": {
+          "selector": "#locale-selector-trigger",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#page>div:nth-of-type(3)>div>div>div>div:nth-of-type(2)>svelte-css-wrapper>section>div>div>header>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "\"Square Sans Display VF\", \"Square Sans Display\", Helvetica, Arial, \"Hiragino Sans\", \"ヒラギノ角ゴ Pro W3\", メイリオ, Meiryo, \"ＭＳ Ｐゴシック\", sans-serif"
+        }
+      }
+    },
+    "storybook": {
+      "url": "https://storybook.js.org/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:03+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#page-top",
+          "property": "background-color",
+          "computed": "rgb(13, 16, 38)",
+          "hex": "#0d1026"
+        },
+        "surface": {
+          "selector": "#context>section>div:nth-of-type(2)>figure>div>div:nth-of-type(5)",
+          "property": "background-color",
+          "computed": "rgb(35, 42, 53)",
+          "hex": "#232a35"
+        },
+        "text": {
+          "selector": "#page-top>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "muted": {
+          "selector": "#page-top>div:nth-of-type(1)>footer>div>div:nth-of-type(2)>div:nth-of-type(1)>a:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(148, 163, 184)",
+          "hex": "#94a3b8"
+        },
+        "accent": {
+          "selector": "#verify>div>div:nth-of-type(1)>div>p:nth-of-type(1)>a",
+          "property": "color",
+          "computed": "rgb(2, 156, 253)",
+          "hex": "#029cfd"
+        },
+        "border": {
+          "selector": "#context>section",
+          "property": "border-bottom-color",
+          "computed": "rgb(63, 63, 70)",
+          "hex": "#3f3f46"
+        },
+        "radius": {
+          "selector": "#agents>section>div:nth-of-type(2)>div",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "buttonRadius": {
+          "selector": "#automate>div>div>a",
+          "property": "border-top-left-radius",
+          "computed": "9999px"
+        },
+        "onAccent": {
+          "selector": "#who>section>div:nth-of-type(3)>a:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "font": {
+          "selector": "#page-top>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "__Nunito_Sans_5c797e"
+        }
+      }
+    },
+    "suno": {
+      "url": "https://suno.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:02+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(16, 16, 18)",
+          "hex": "#101012"
+        },
+        "surface": {
+          "selector": "html>body>div:nth-of-type(2)>div:nth-of-type(2)>main>div>div:nth-of-type(3)>section>ul>li:nth-of-type(1)>div",
+          "property": "background-color",
+          "computed": "rgb(37, 37, 41)",
+          "hex": "#252529"
+        },
+        "text": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(247, 244, 239)",
+          "hex": "#f7f4ef"
+        },
+        "muted": {
+          "selector": "#pricing-section>div:nth-of-type(1)>p",
+          "property": "color",
+          "computed": "rgb(194, 194, 193)",
+          "hex": "#c2c2c1"
+        },
+        "accent": {
+          "selector": "html>body>div:nth-of-type(2)>div:nth-of-type(2)>main>div>div:nth-of-type(8)>section>a",
+          "property": "background-color",
+          "computed": "rgb(247, 244, 239)",
+          "hex": "#f7f4ef"
+        },
+        "border": {
+          "selector": "html>body>div:nth-of-type(2)>div:nth-of-type(2)>main>div>div:nth-of-type(2)>section>div>div>div:nth-of-type(2)>div>button:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(28, 28, 31)",
+          "hex": "#1c1c1f"
+        },
+        "radius": {
+          "selector": "#app>div>div:nth-of-type(2)>div>ul>li:nth-of-type(1)>div",
+          "property": "border-top-left-radius",
+          "computed": "20px"
+        },
+        "buttonRadius": {
+          "selector": "#app>div>div:nth-of-type(2)>div>ul>li:nth-of-type(1)>div>button",
+          "property": "border-top-left-radius",
+          "computed": "9999.01px"
+        },
+        "onAccent": {
+          "selector": "html>body>div:nth-of-type(2)>div:nth-of-type(2)>main>div>div:nth-of-type(8)>section>a",
+          "property": "color",
+          "computed": "rgb(16, 16, 18)",
+          "hex": "#101012"
+        },
+        "font": {
+          "selector": "html>body>div:nth-of-type(2)>div:nth-of-type(2)>main>div>div:nth-of-type(1)>section>div:nth-of-type(2)>div:nth-of-type(3)>div>div:nth-of-type(1)>div>div>h1",
+          "property": "font-family",
+          "computed": "\"Neue Montreal\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+        }
+      }
+    },
+    "svelte": {
+      "url": "https://svelte.dev/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:03+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "html>body>div>nav>div:nth-of-type(1)>div:nth-of-type(2)>form>input",
+          "property": "background-color",
+          "computed": "rgb(242, 242, 242)",
+          "hex": "#f2f2f2"
+        },
+        "text": {
+          "selector": "#main>div>div:nth-of-type(1)>div>h1",
+          "property": "color",
+          "computed": "rgb(20, 20, 20)",
+          "hex": "#141414"
+        },
+        "muted": {
+          "selector": "#main>div>svelte-css-wrapper>section>div>figure>figcaption>a",
+          "property": "color",
+          "computed": "rgb(102, 102, 102)",
+          "hex": "#666666"
+        },
+        "accent": {
+          "selector": "#main>div>p>a",
+          "property": "color",
+          "computed": "rgb(212, 48, 8)",
+          "hex": "#d43008"
+        },
+        "border": {
+          "selector": "html>body>div>nav>div:nth-of-type(1)>div:nth-of-type(2)>button:nth-of-type(1)",
+          "property": "border-bottom-color",
+          "computed": "rgb(235, 235, 235)",
+          "hex": "#ebebeb"
+        },
+        "radius": {
+          "selector": "#main>div>section:nth-of-type(1)>div>figure>div",
+          "property": "border-top-left-radius",
+          "computed": "4px"
+        },
+        "buttonRadius": {
+          "selector": "html>body>div>nav>div:nth-of-type(1)>div:nth-of-type(2)>form>input",
+          "property": "border-top-left-radius",
+          "computed": "56px"
+        },
+        "onAccent": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#main>div>div:nth-of-type(1)>div>h1",
+          "property": "font-family",
+          "computed": "\"DM Serif Display\", Georgia, serif"
+        }
+      }
+    },
+    "tailwindcss": {
+      "url": "https://tailwindcss.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:04:26+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(4)>footer",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "body",
+          "property": "--color-gray-50",
+          "computed": "lab(98.2596% -.247031 -.706708)",
+          "hex": "#f9fafb"
+        },
+        "text": {
+          "selector": "html>body>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(2)>h1",
+          "property": "color",
+          "computed": "lab(1.90334 0.278696 -5.48866)",
+          "hex": "#030712"
+        },
+        "muted": {
+          "selector": "html>body>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(4)>p",
+          "property": "color",
+          "computed": "lab(35.6337 -1.58697 -10.8425)",
+          "hex": "#4a5565"
+        },
+        "accent": {
+          "selector": "html>body>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(2)>p",
+          "property": "color",
+          "computed": "lab(63.3038 -18.433 -51.0407)",
+          "hex": "#00a6f4"
+        },
+        "border": {
+          "selector": "body",
+          "property": "--color-gray-200",
+          "computed": "lab(91.6229% -.159115 -2.26791)",
+          "hex": "#e5e7eb"
+        },
+        "radius": {
+          "selector": "html>body>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(4)>div:nth-of-type(6)>div>div>div",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "html>body>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(6)>div>a",
+          "property": "border-top-left-radius",
+          "computed": "32px"
+        },
+        "onAccent": {
+          "selector": "#headlessui-menu-button-_R_ualudb_",
+          "property": "color",
+          "computed": "lab(1.90334 0.278696 -5.48866)",
+          "hex": "#030712"
+        },
+        "font": {
+          "selector": "html>body>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(2)>h1",
+          "property": "font-family",
+          "computed": "inter, \"inter Fallback\", system-ui"
+        }
+      }
+    },
+    "threads": {
+      "url": "https://www.threads.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:05+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "#barcelona-page-layout>div>div:nth-of-type(3)>div:nth-of-type(1)",
+          "property": "background-color",
+          "computed": "rgb(245, 245, 245)",
+          "hex": "#f5f5f5"
+        },
+        "text": {
+          "selector": "#barcelona-page-layout>div>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(4)>div:nth-of-type(1)>div>div>div>a>h1",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "muted": {
+          "selector": "#barcelona-page-layout>div>div:nth-of-type(3)>div:nth-of-type(1)>span:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "accent": {
+          "selector": "#mount_0_0_pU>div>div>div:nth-of-type(2)>div>div:nth-of-type(2)>a",
+          "property": "background-color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "border": {
+          "selector": "#barcelona-page-layout>div>div:nth-of-type(2)>div:nth-of-type(2)>div",
+          "property": "border-bottom-color",
+          "computed": "rgb(213, 213, 213)",
+          "hex": "#d5d5d5"
+        },
+        "radius": {
+          "selector": "#barcelona-page-layout>div>div:nth-of-type(3)>div:nth-of-type(1)>div",
+          "property": "border-top-left-radius",
+          "computed": "16px"
+        },
+        "buttonRadius": {
+          "selector": "#mount_0_0_pU>div>div>div:nth-of-type(2)>div>div:nth-of-type(2)>a",
+          "property": "border-top-left-radius",
+          "computed": "10px"
+        },
+        "onAccent": {
+          "selector": "#mount_0_0_pU>div>div>div:nth-of-type(2)>div>div:nth-of-type(2)>a",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#barcelona-page-layout>div>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(4)>div:nth-of-type(1)>div>div>div>a>h1",
+          "property": "font-family",
+          "computed": "system-ui, -apple-system, \"system-ui\", Roboto, Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "todoist": {
+      "url": "https://www.todoist.com/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:04:28+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html>body",
+          "property": "background-color",
+          "computed": "oklch(0.9945 0.0017 67.8)",
+          "hex": "#fefdfc"
+        },
+        "surface": {
+          "selector": "#home-work-flow>section>div>div:nth-of-type(1)>div>div>feature-radio-tile-group>ul>li:nth-of-type(2)>label",
+          "property": "background-color",
+          "computed": "rgb(249, 247, 246)",
+          "hex": "#f9f7f6"
+        },
+        "text": {
+          "selector": "html>body>div:nth-of-type(2)>main>div>section:nth-of-type(1)>div>div:nth-of-type(1)>div>header>div>h1",
+          "property": "color",
+          "computed": "rgb(37, 34, 30)",
+          "hex": "#25221e"
+        },
+        "muted": {
+          "selector": "body",
+          "property": "--grey-800",
+          "computed": "oklch(40.12% .0107 67.52)",
+          "hex": "#4c4742"
+        },
+        "accent": {
+          "selector": "html>body>div:nth-of-type(2)>main>div>section:nth-of-type(6)>div>div>div>a",
+          "property": "background-color",
+          "computed": "oklch(0.6147 0.1986 30.12)",
+          "hex": "#e34432"
+        },
+        "border": {
+          "selector": "body",
+          "property": "--product-ui-inputs-border-idle",
+          "computed": "#e6e6e6",
+          "hex": "#e6e6e6"
+        },
+        "radius": {
+          "selector": "#home-prefooter>div>div>header>div>div>div>div>div:nth-of-type(1)>div>div",
+          "property": "border-top-left-radius",
+          "computed": "10px"
+        },
+        "buttonRadius": {
+          "selector": "#navbar-submenu-trigger-00bd0cf2-36d0-4336-a118-d768c76d7c69",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "onAccent": {
+          "selector": "html>body>div:nth-of-type(2)>main>div>section:nth-of-type(6)>div>div>div>a",
+          "property": "color",
+          "computed": "oklch(1 0 0)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "html>body>div:nth-of-type(2)>main>div>section:nth-of-type(1)>div>div:nth-of-type(1)>div>header>div>h1",
+          "property": "font-family",
+          "computed": "Graphik-1bbd4a4c7a2fb472, \"Graphik-1bbd4a4c7a2fb472 fallback: Arial\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+        }
+      }
+    },
+    "v0": {
+      "url": "https://v0.app/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:04:28+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "body",
+          "property": "--geist-marketing-gray",
+          "computed": "#fafbfc",
+          "hex": "#fafbfc"
+        },
+        "text": {
+          "selector": "html>body>div:nth-of-type(2)>div>div>div>div>div>main>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(23, 23, 23)",
+          "hex": "#171717"
+        },
+        "muted": {
+          "selector": "body",
+          "property": "--ds-gray-900",
+          "computed": "hsla(0, 0%, 30%, 1)",
+          "hex": "#4d4d4d"
+        },
+        "accent": {
+          "selector": "#nd-nav>div>div:nth-of-type(1)>a",
+          "property": "color",
+          "computed": "rgb(23, 23, 23)",
+          "hex": "#171717"
+        },
+        "border": {
+          "selector": "body",
+          "property": "--ds-gray-200",
+          "computed": "hsla(0, 0%, 92%, 1)",
+          "hex": "#ebebeb"
+        },
+        "radius": {
+          "selector": "#prompt-form>div>form",
+          "property": "border-top-left-radius",
+          "computed": "12px"
+        },
+        "buttonRadius": {
+          "selector": "#nd-nav>div>div:nth-of-type(2)>div>div>a:nth-of-type(2)",
+          "property": "border-top-left-radius",
+          "computed": "6px"
+        },
+        "onAccent": {
+          "selector": "body",
+          "property": "--dropdown-triangle-stroke",
+          "computed": "#fff",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "html>body>div:nth-of-type(2)>div>div>div>div>div>main>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "GeistSans, \"GeistSans Fallback\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+        }
+      }
+    },
+    "vite": {
+      "url": "https://vite.dev/",
+      "section": "官网首页",
+      "capturedAt": "2026-12-22T02:02:05+00:00",
+      "mode": "static",
+      "tokens": {
+        "bg": {
+          "selector": "#app>div",
+          "property": "background-color",
+          "computed": "rgb(22, 23, 29)",
+          "hex": "#16171d"
+        },
+        "surface": {
+          "selector": "#app>div>div:nth-of-type(1)>header>div:nth-of-type(2)>div:nth-of-type(1)>div>button",
+          "property": "background-color",
+          "computed": "rgb(20, 18, 26)",
+          "hex": "#14121a"
+        },
+        "text": {
+          "selector": "#app>div>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "muted": {
+          "selector": "#app>div>div:nth-of-type(2)>div>footer>div>section:nth-of-type(1)>div>div:nth-of-type(2)>p",
+          "property": "color",
+          "computed": "rgb(152, 152, 159)",
+          "hex": "#98989f"
+        },
+        "accent": {
+          "selector": "#app>div>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(2)>div>div:nth-of-type(2)>pre>code>span:nth-of-type(1)",
+          "property": "color",
+          "computed": "rgb(108, 59, 255)",
+          "hex": "#6c3bff"
+        },
+        "border": {
+          "selector": "#app>div>div:nth-of-type(1)>header",
+          "property": "border-bottom-color",
+          "computed": "rgb(59, 52, 64)",
+          "hex": "#3b3440"
+        },
+        "radius": {
+          "selector": "#app>div>div:nth-of-type(2)>div>div:nth-of-type(3)>div:nth-of-type(2)>div>div:nth-of-type(1)>div",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "buttonRadius": {
+          "selector": "#app>div>div:nth-of-type(2)>div>footer>section>div>div>a",
+          "property": "border-top-left-radius",
+          "computed": "8px"
+        },
+        "onAccent": {
+          "selector": "#app>div>div:nth-of-type(2)>div>div:nth-of-type(4)>div>div>a",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "#app>div>div:nth-of-type(2)>div>div:nth-of-type(2)>div:nth-of-type(1)>div:nth-of-type(1)>h1",
+          "property": "font-family",
+          "computed": "\"APK Protocol\", sans-serif"
+        }
+      }
+    },
+    "ysl": {
+      "url": "https://www.ysl.cn/",
+      "section": "中国官网",
+      "capturedAt": "2026-12-22T02:02:52+00:00",
+      "mode": "rendered",
+      "tokens": {
+        "bg": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "surface": {
+          "selector": "html",
+          "property": "background-color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "text": {
+          "selector": "html>body",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "muted": {
+          "selector": "html>body>div:nth-of-type(6)>div:nth-of-type(1)>div>a",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "accent": {
+          "selector": "html>body>div:nth-of-type(6)>div:nth-of-type(1)>div>a",
+          "property": "color",
+          "computed": "rgb(0, 0, 0)",
+          "hex": "#000000"
+        },
+        "border": {
+          "selector": "html>body>div:nth-of-type(6)",
+          "property": "border-top-color",
+          "computed": "rgb(242, 242, 242)",
+          "hex": "#f2f2f2"
+        },
+        "radius": {
+          "selector": "html>body>div:nth-of-type(1)>main",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "buttonRadius": {
+          "selector": "html>body>div:nth-of-type(6)>div:nth-of-type(1)>div>a",
+          "property": "border-top-left-radius",
+          "computed": "0px"
+        },
+        "onAccent": {
+          "selector": "html>body>div:nth-of-type(1)>main>div:nth-of-type(2)>header>div:nth-of-type(2)>ul>li:nth-of-type(5)>div>a",
+          "property": "color",
+          "computed": "rgb(255, 255, 255)",
+          "hex": "#ffffff"
+        },
+        "font": {
+          "selector": "html>body",
+          "property": "font-family",
+          "computed": "Helvetica, Arial, Verdana, \"Microsoft Yahei\", \"PingFang SC\", sans-serif"
+        }
+      }
+    }
+  }
+}

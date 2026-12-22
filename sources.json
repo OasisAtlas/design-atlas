@@ -439,5 +439,265 @@
       "sha256": "9aee43ba8ece1b4fd0753b4cad0a29f3497331882fa376f0dd4fea8a018c32fc",
       "category": "Productivity & SaaS"
     }
+  },
+  "remote": {
+    "algolia": {
+      "name": "Algolia",
+      "sha256": "a18f43e4a0f64829e2643fde44f819410a65ea7a20340f600cf4015c5a2d4108",
+      "category": "Backend, Database & DevOps"
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "sha256": "4dc13ad8ce02ba5d4c19492fb68371945fec7d7ea1b25b6aa4a392b18b2890b1",
+      "category": "AI & LLM Platforms",
+      "sceneOverride": "内容展示"
+    },
+    "arc": {
+      "name": "Arc",
+      "sha256": "110a3ea874a631ec18ff415634f3494d1c7b02bcfaa6bb491bbd030d4a4c5287",
+      "category": "Productivity & SaaS",
+      "sceneOverride": "内容展示"
+    },
+    "basecamp": {
+      "name": "Basecamp",
+      "sha256": "5f3dd3f563e05a6994dd1dd1d896b3dc60becea926e404e6167976dc16cba97b",
+      "category": "Productivity & SaaS"
+    },
+    "bitbucket": {
+      "name": "Bitbucket",
+      "sha256": "a33c1ac43f3c4cd38788003933130c93d3a9c9691e44975dfc568fc4027432e8",
+      "category": "Developer Tools & IDEs"
+    },
+    "character": {
+      "name": "Character.AI",
+      "sha256": "eed55fd768502058846e32f7ba25423393d62bb09f26bb1929debb024f9c5b6d",
+      "category": "AI & LLM Platforms",
+      "sceneOverride": "生活消费"
+    },
+    "chase": {
+      "name": "Chase",
+      "sha256": "39714c3cf7a9eee76d997a0dc04cdd75c8e17367ea0ce4bc0da623947532f0b5",
+      "category": "Fintech & Crypto"
+    },
+    "circleci": {
+      "name": "CircleCI",
+      "sha256": "3143afd66184ebb15089ab63f280ab5ef94aac314c04817b4d67f1444a8f1b8a",
+      "category": "Backend, Database & DevOps"
+    },
+    "databricks": {
+      "name": "Databricks",
+      "sha256": "a2dbd34d69b113df580bac3b5a35991905ca6d68ffeaf71f56c2abea7edf95ed",
+      "category": "Backend, Database & DevOps"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "sha256": "b82600e89950e0bdca21cefce5f5c997bdb749bc2055ed3532b78800ddc0c880",
+      "category": "AI & LLM Platforms"
+    },
+    "deloitte": {
+      "name": "Deloitte",
+      "sha256": "08252e901a83ff66a75540f566f7736483a3982225e4e4c88088ab8bf2104827",
+      "category": "Enterprise & Consulting"
+    },
+    "docker": {
+      "name": "Docker",
+      "sha256": "2b773b97a21436f50873139865348541f2a9bcba001544ac0a09070b8d8df01b",
+      "category": "Backend, Database & DevOps"
+    },
+    "dribbble": {
+      "name": "Dribbble",
+      "sha256": "694910453ace5c1a8f1445bdfec5654d874a9dd9db8769031ee90dcb8b527adc",
+      "category": "Design & Creative Tools",
+      "sceneOverride": "生活消费"
+    },
+    "gamma": {
+      "name": "Gamma",
+      "sha256": "a14988b87351f8176f51bb3684b9557b88ebb3dc2ffa1816090a07239647a139",
+      "category": "Productivity & SaaS",
+      "sceneOverride": "内容展示"
+    },
+    "gemini": {
+      "name": "Gemini",
+      "sha256": "7643bf46e1286786fc133481d05f501fc1515180b1b72cd73c3585e204c8c74f",
+      "category": "AI & LLM Platforms"
+    },
+    "ghost": {
+      "name": "Ghost",
+      "sha256": "a38e0be87f38c296247a0bd0459406c7026b2fde7d74a5ba7e4a9e24a342f400",
+      "category": "Media & Consumer Tech"
+    },
+    "gitbook": {
+      "name": "GitBook",
+      "sha256": "7c6e34b935470065efdda5b0299896755ef529ed212b0917c684954757e98df0",
+      "category": "Productivity & SaaS",
+      "sceneOverride": "内容展示"
+    },
+    "github": {
+      "name": "GitHub",
+      "sha256": "13b1a4816cb5ccedf4003238ddd1049fd8764ba7b9941bf6ca1a9fb10c52c358",
+      "category": "Developer Tools & IDEs"
+    },
+    "gitlab": {
+      "name": "GitLab",
+      "sha256": "d70969ae8affad227f678ee7a5959ed22e7166b876354ff682e2f73aac8d5a97",
+      "category": "Developer Tools & IDEs"
+    },
+    "huggingface": {
+      "name": "Hugging Face",
+      "sha256": "37c836fa1a62045253c5450600a803b3bfd7746f37d34727ed1c23072088f176",
+      "category": "AI & LLM Platforms"
+    },
+    "jenkins": {
+      "name": "Jenkins",
+      "sha256": "2095cd5e7652741f6d71a027288b7132c5e11e73fd2d70d0a6017bec6a89f1e3",
+      "category": "Developer Tools & IDEs"
+    },
+    "langchain": {
+      "name": "LangChain",
+      "sha256": "32d5bf2dbaa2374e338227ef063950e8c93ee21e70ba2449855d408c1de96050",
+      "category": "AI & LLM Platforms"
+    },
+    "loom": {
+      "name": "Loom",
+      "sha256": "fd7db1b91ac78b49ac19502ad2bc2eb0e424a21fea927fbbca40969e7d447e8f",
+      "category": "Productivity & SaaS"
+    },
+    "mckinsey": {
+      "name": "McKinsey",
+      "sha256": "d7052c09ccbf64a001cc1dd18c428bcf8c6761393370851f328b37a4263824a4",
+      "category": "Enterprise & Consulting"
+    },
+    "midjourney": {
+      "name": "Midjourney",
+      "sha256": "54a20b3c30d41502b1e2b4f15b17f0d30fc8e67ffe3dc31bff6ebe307c55609e",
+      "category": "AI & LLM Platforms",
+      "sceneOverride": "内容展示"
+    },
+    "mixpanel": {
+      "name": "Mixpanel",
+      "sha256": "b6794899dc9abaf659021c18249039e8a6600d8b9baff3e6acca5d06f77ebd3a",
+      "category": "Backend, Database & DevOps"
+    },
+    "monday": {
+      "name": "monday.com",
+      "sha256": "cd4032a3d605c1776a08cbdd733cd60dd463e1e29c9f88fc38e7d2cbf73733f9",
+      "category": "Productivity & SaaS"
+    },
+    "netlify": {
+      "name": "Netlify",
+      "sha256": "8cabce6204145e2ec9ab9a358532c7b0ed2fabd22af078e14388ad8fb13538c4",
+      "category": "Backend, Database & DevOps"
+    },
+    "nuxt": {
+      "name": "Nuxt",
+      "sha256": "534c612c7a4db88aee3b6c1263d92c5a8ad800fd350509ab0a894e7ccca7a813",
+      "category": "Developer Tools & IDEs"
+    },
+    "openai": {
+      "name": "OpenAI",
+      "sha256": "9f758c5bcf24f7bbb226a164b659c828f076d6b8b7edca49ca6a5ddd7245192e",
+      "category": "AI & LLM Platforms",
+      "sceneOverride": "内容展示"
+    },
+    "palantir": {
+      "name": "Palantir",
+      "sha256": "e204a1203ce06d17fcccb9f2d8d5709ad3866beab84ad80023ac10d462119eb5",
+      "category": "Enterprise & Consulting"
+    },
+    "paypal": {
+      "name": "PayPal",
+      "sha256": "e25883279aa0d17fa9fc638020ac8ed26e470670fc8edcac02e4552692ea8da3",
+      "category": "Fintech & Crypto"
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "sha256": "b38558853e1d0a9674a92a929125d1102a4a1d83d7be99c107304fd1183e83b5",
+      "category": "AI & LLM Platforms"
+    },
+    "planetscale": {
+      "name": "PlanetScale",
+      "sha256": "8650bd2ae5ceaca24b0d2d23c3b995d34e832122f12edc8625ff4b3ba4a6516f",
+      "category": "Backend, Database & DevOps"
+    },
+    "prisma": {
+      "name": "Prisma",
+      "sha256": "63dfc91e799dc987a15af825c1b7a615d51d5a4b70dea40974795e35e8a6b666",
+      "category": "Backend, Database & DevOps"
+    },
+    "ramp": {
+      "name": "Ramp",
+      "sha256": "ccad6e0129e50f0a339e22224670e84a4d7835a3033931372cbef990b9022579",
+      "category": "Fintech & Crypto"
+    },
+    "replit": {
+      "name": "Replit",
+      "sha256": "a6a30dcdd66f2b50480404eb9cc8030802b8c38674e6eebf60627e0336c1a76a",
+      "category": "Developer Tools & IDEs"
+    },
+    "retool": {
+      "name": "Retool",
+      "sha256": "d4e0efba9e26856c61e423d734994d0897d20f9b2ed3eef276e3475c2284b1a4",
+      "category": "Developer Tools & IDEs"
+    },
+    "sketch": {
+      "name": "Sketch",
+      "sha256": "7bf9a0b1cbc73d7fc2c92114f2dceed8102ab649743796f6219d70257684e83b",
+      "category": "Design & Creative Tools"
+    },
+    "snowflake": {
+      "name": "Snowflake",
+      "sha256": "7c4500f04df3476e6490976cdc1248d02025b01a76af192ac814653a0b5c3302",
+      "category": "Backend, Database & DevOps"
+    },
+    "squareup": {
+      "name": "Square",
+      "sha256": "3d63019d59f2e6f17b5244a4eb4c8ed55cc511e7e53a54019ecb3a57b3753fee",
+      "category": "Fintech & Crypto"
+    },
+    "storybook": {
+      "name": "Storybook",
+      "sha256": "0615ee0b5048745215b8a42fee63edfa740b6a4caf626b1735ef79596c38d9d9",
+      "category": "Developer Tools & IDEs"
+    },
+    "suno": {
+      "name": "Suno",
+      "sha256": "e38b83820c80b8036a3cd71b03e4915c7ab47bb23b37a736f504cc366b972c17",
+      "category": "Media & Consumer Tech"
+    },
+    "svelte": {
+      "name": "Svelte",
+      "sha256": "63fc3efd1c5823941527dae84024c10999c783862bcce0c84dd6c7f4a344cf42",
+      "category": "Developer Tools & IDEs"
+    },
+    "tailwindcss": {
+      "name": "Tailwind CSS",
+      "sha256": "c3e9249e4aaa277a28085079c23d36dbf3b12a96ca962b51e059076823e081b4",
+      "category": "Developer Tools & IDEs"
+    },
+    "threads": {
+      "name": "Threads",
+      "sha256": "4a00346edc664fd0e2cfd54e2e85774a1a2cd30da04f9b184e9c0756dcba5413",
+      "category": "Media & Consumer Tech"
+    },
+    "todoist": {
+      "name": "Todoist",
+      "sha256": "0be6ff3182724ff0fc805c9d8cab5bcf224daa2de1fb23e7f6dd00f4091f2f41",
+      "category": "Productivity & SaaS"
+    },
+    "v0": {
+      "name": "v0",
+      "sha256": "24b4072237e43242667cf2f04102fc36488bd0bc55355552666c6598213b1632",
+      "category": "AI & LLM Platforms"
+    },
+    "vite": {
+      "name": "Vite",
+      "sha256": "ddec49468d57259da41b3d11bff8518f13d0f2c33f4a849b1f1e20c522ab964d",
+      "category": "Developer Tools & IDEs"
+    },
+    "ysl": {
+      "name": "Saint Laurent",
+      "sha256": "61ec5add8245f1500ffed10c27a3b1266b422af1d3a59e2ee96c524067050e75",
+      "category": "E-commerce & Retail"
+    }
   }
 }

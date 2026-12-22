@@ -1,6 +1,6 @@
 // This cache is scoped to this Pages project, even on shared github.io hosts.
 const prefix = "design-atlas:" + self.registration.scope + ":";
-const cacheName = prefix + "342d80f4f4fd64f2";
+const cacheName = prefix + "39caa345045697c3";
 const files = [
   "./",
   "./index.html",
@@ -35,7 +35,10 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || !url.href.startsWith(self.registration.scope)) return;
-  const path = url.href.slice(self.registration.scope.length).split("?")[0];
+  // Navigations can include the active preview route, e.g. #preview/arc.
+  url.hash = "";
+  url.search = "";
+  const path = url.href.slice(self.registration.scope.length);
   const key = "./" + path;
   if (!files.includes(key)) return;
   event.respondWith(
