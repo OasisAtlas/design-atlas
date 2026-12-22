@@ -1,0 +1,22 @@
+{
+  "url": "https://www.uber.com/us/en/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "UberMove",
+    "fontSize": "52px",
+    "fontWeight": "700",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#ffffff",
+    "textColor": "#000000",
+    "rounded": "8px",
+    "fontFamily": "UberMoveText",
+    "fontSize": "16px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  }
+}

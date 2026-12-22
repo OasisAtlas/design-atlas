@@ -1,0 +1,22 @@
+{
+  "url": "https://composio.dev/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "geistSans",
+    "fontSize": "64px",
+    "fontWeight": "400",
+    "letterSpacing": "-1.6px"
+  },
+  "button": {
+    "backgroundColor": "#ffffff",
+    "textColor": "#000000",
+    "rounded": "0px",
+    "fontFamily": "JetBrains Mono",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "letterSpacing": "-0.154px"
+  }
+}

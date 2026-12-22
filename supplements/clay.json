@@ -1,0 +1,22 @@
+{
+  "url": "https://www.clay.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Roobertvf",
+    "fontSize": "88px",
+    "fontWeight": "575",
+    "letterSpacing": "-3.52px"
+  },
+  "button": {
+    "backgroundColor": "#000000",
+    "textColor": "#ffffff",
+    "rounded": "12px",
+    "fontFamily": "Roobertvf",
+    "fontSize": "13.92px",
+    "fontWeight": "500",
+    "letterSpacing": "-0.1392px"
+  }
+}

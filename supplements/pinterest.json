@@ -1,0 +1,16 @@
+{
+  "url": "https://www.pinterest.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "button": {
+    "backgroundColor": "#e5e5e0",
+    "textColor": "#000000",
+    "rounded": "16px",
+    "fontFamily": "Pin Sans",
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  }
+}

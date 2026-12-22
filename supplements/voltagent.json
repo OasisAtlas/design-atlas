@@ -1,0 +1,22 @@
+{
+  "url": "https://voltagent.dev/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Host Grotesk",
+    "fontSize": "51px",
+    "fontWeight": "400",
+    "letterSpacing": "-1.02px"
+  },
+  "button": {
+    "backgroundColor": "#0aeb9d",
+    "textColor": "#0d110f",
+    "rounded": "0px",
+    "fontFamily": "Host Grotesk",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  }
+}

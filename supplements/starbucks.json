@@ -1,0 +1,16 @@
+{
+  "url": "https://www.starbucks.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "button": {
+    "backgroundColor": "#006242",
+    "textColor": "#ffffff",
+    "rounded": "50px",
+    "fontFamily": "SoDoSans",
+    "fontSize": "19px",
+    "fontWeight": "300",
+    "letterSpacing": "-0.19px"
+  }
+}

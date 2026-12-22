@@ -1,0 +1,13 @@
+{
+  "url": "https://www.playstation.com/en-us/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "SST",
+    "fontSize": "39px",
+    "fontWeight": "300",
+    "letterSpacing": "-0.2px"
+  }
+}

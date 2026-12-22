@@ -1,0 +1,22 @@
+{
+  "url": "https://claude.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "anthropicSerif",
+    "fontSize": "56px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#141413",
+    "textColor": "#faf9f5",
+    "rounded": "9.6px",
+    "fontFamily": "anthropicSans",
+    "fontSize": "17px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  }
+}

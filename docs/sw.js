@@ -1,12 +1,30 @@
 // This cache is scoped to this Pages project, even on shared github.io hosts.
 const prefix = "design-atlas:" + self.registration.scope + ":";
-const cacheName = prefix + "ceaa6ac62d7d11c6";
+const cacheName = prefix + "82186124107305cb";
 const files = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./covers.js",
+  "./edition.css",
+  "./edition.js",
+  "./art-album.webp",
+  "./art-culture.webp",
+  "./art-desk.webp",
+  "./art-editorial.webp",
+  "./art-kit.webp",
+  "./art-land.webp",
+  "./art-material.webp",
+  "./art-merch.webp",
+  "./art-motors.webp",
+  "./art-motors2.webp",
+  "./art-objects.webp",
+  "./art-people.webp",
+  "./art-showcase.webp",
+  "./art-sound.webp",
+  "./art-stay.webp",
+  "./art-studio.webp",
   "./guides.js",
   "./guides.css",
   "./specs.js",

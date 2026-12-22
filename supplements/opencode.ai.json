@@ -1,0 +1,22 @@
+{
+  "url": "https://opencode.ai/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "OpenMono",
+    "fontSize": "56.1968px",
+    "fontWeight": "400",
+    "letterSpacing": "-1.6859px"
+  },
+  "button": {
+    "backgroundColor": "#161616",
+    "textColor": "#ffffff",
+    "rounded": "0px",
+    "fontFamily": "Inter",
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "url": "https://about.gitlab.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "GitLab Sans",
+    "fontSize": "93.8px",
+    "fontWeight": "660",
+    "letterSpacing": "-2.814px"
+  }
+}

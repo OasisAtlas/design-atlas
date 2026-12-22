@@ -1,0 +1,22 @@
+{
+  "url": "https://webflow.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "WF Visual Sans Variable",
+    "fontSize": "78.7143px",
+    "fontWeight": "600",
+    "letterSpacing": "-0.787143px"
+  },
+  "button": {
+    "backgroundColor": "#146ef5",
+    "textColor": "#ffffff",
+    "rounded": "4px",
+    "fontFamily": "WF Visual Sans Variable",
+    "fontSize": "16px",
+    "fontWeight": "500",
+    "letterSpacing": "-0.16px"
+  }
+}

@@ -482,6 +482,9 @@ def main():
             "style.css",
             "app.js",
             "covers.js",
+            "edition.css",
+            "edition.js",
+            *sorted(f.name for f in out.glob("art-*.webp")),
             "guides.js",
             "guides.css",
             "specs.js",
@@ -496,6 +499,15 @@ def main():
             r"""const cacheName\s*=\s*prefix\s*\+\s*['"][\w-]+['"];""",
             'const cacheName = prefix + "' + version + '";',
             worker.read_text(encoding="utf8"),
+        )
+        precache_files = ["./", *("./" + k for k in assets)]
+        precache = (
+            "const files = [\n"
+            + "".join(f"  {json.dumps(k)},\n" for k in precache_files)
+            + "];"
+        )
+        content = re.sub(
+            r"const files = \[.*?\];", lambda _: precache, content, flags=re.DOTALL
         )
         worker.write_text(content, encoding="utf8")
     themes = Counter(row["theme"] for row in rows)

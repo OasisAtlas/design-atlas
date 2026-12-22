@@ -1,0 +1,16 @@
+{
+  "url": "https://www.gitbook.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "button": {
+    "backgroundColor": "#1c1917",
+    "textColor": "#ffffff",
+    "rounded": "99px",
+    "fontFamily": "General Sans",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "letterSpacing": "-0.065px"
+  }
+}

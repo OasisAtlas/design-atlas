@@ -1,0 +1,13 @@
+{
+  "url": "https://www.mintlify.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "arizonaFlare",
+    "fontSize": "50px",
+    "fontWeight": "400",
+    "letterSpacing": "-2px"
+  }
+}

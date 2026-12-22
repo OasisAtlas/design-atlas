@@ -1,0 +1,22 @@
+{
+  "url": "https://linear.app/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Inter Variable",
+    "fontSize": "44px",
+    "fontWeight": "590",
+    "letterSpacing": "-0.44px"
+  },
+  "button": {
+    "backgroundColor": "#e5e5e6",
+    "textColor": "#08090a",
+    "rounded": "9999px",
+    "fontFamily": "Inter Variable",
+    "fontSize": "15px",
+    "fontWeight": "510",
+    "letterSpacing": "normal"
+  }
+}

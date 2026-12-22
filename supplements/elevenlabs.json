@@ -1,0 +1,22 @@
+{
+  "url": "https://elevenlabs.io/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Waldenburg",
+    "fontSize": "44px",
+    "fontWeight": "300",
+    "letterSpacing": "-0.88px"
+  },
+  "button": {
+    "backgroundColor": "#000000",
+    "textColor": "#ffffff",
+    "rounded": "9999px",
+    "fontFamily": "Inter",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  }
+}

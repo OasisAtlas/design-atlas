@@ -302,6 +302,48 @@ def observed(b, record):
     }
 
 
+def add_supplement(path, spec):
+    """Keep the original type and component variants, including their indexes."""
+    record = json.loads(path.read_text(encoding="utf8"))
+    if set(record) - {"url", "heading", "viewport", "button"} or not record[
+        "url"
+    ].startswith("https://"):
+        raise ValueError(path)
+    fields = {
+        "fontFamily": r"[\w .-]+",
+        "fontSize": PX,
+        "fontWeight": r"[1-9]\d{0,2}|1000",
+        "letterSpacing": rf"normal|-?{PX}",
+    }
+    for role in ("heading", "button"):
+        if role not in record:
+            continue
+        style = record[role]
+        allowed = (
+            fields
+            if role == "heading"
+            else {**fields, "rounded": PX, "textColor": HEX, "backgroundColor": HEX}
+        )
+        if set(style) != set(allowed) or any(
+            not re.fullmatch(pattern, style[key]) for key, pattern in allowed.items()
+        ):
+            raise ValueError(f"Unexpected CSS in {path}: {role}")
+        if role == "heading":
+            spec["types"].append(
+                [
+                    "page-title",
+                    style["fontFamily"],
+                    style["fontSize"],
+                    style["fontWeight"],
+                    "",
+                    style["letterSpacing"],
+                    "",
+                ]
+            )
+        else:
+            spec["components"].append(["page-button", style])
+
+
 def compile_specs(rows, read_colors):
     css = json.loads((ROOT / "css-details.json").read_text(encoding="utf8"))
     if set(css) != {r["id"] for r in rows if r["source"] == "measured"}:
@@ -326,6 +368,9 @@ def compile_specs(rows, read_colors):
         covers[key] = (template, tip, refs.split(","))
     if set(covers) != set(examples):
         raise ValueError("Cover inventory mismatch")
+    extras = {f.stem: f for f in (ROOT / "supplements").glob("*.json")}
+    if extras.keys() - examples.keys():
+        raise ValueError("Unknown supplemental brand")
     specs = {}
     for b in rows:
         key = b["id"]
@@ -333,13 +378,16 @@ def compile_specs(rows, read_colors):
             spec = observed(b, css[key])
         else:
             spec = grammar(b, read_colors(b["markdown"].split("\n---", 1)[0]))
-        spec["types"].sort(key=lambda t: -float(t[2][:-2]))
+
         # Resolve references at build time. A changed source must never silently lose a component.
         layout, tip, refs = covers[key]
         names = [n for n, _ in spec["components"]]
         ids = [int(n) - 1 if key in css else names.index(n) for n in refs]
         if not ids or any(i < 0 or i >= len(names) for i in ids):
             raise ValueError(key)
+        if key in extras:
+            add_supplement(extras[key], spec)
+        spec["types"].sort(key=lambda t: -float(t[2][:-2]))
         b["cover"] = [layout, tip, ids]
         b["example"] = examples[key]
         b["counts"] = [len(spec[x]) for x in ("types", "colors", "components")]

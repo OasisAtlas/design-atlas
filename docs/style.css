@@ -192,46 +192,12 @@ footer {
   position: relative;
   z-index: 1;
 }
-.edition {
-  font: 550 11px/1.4 var(--mono);
-  letter-spacing: 1.5px;
-  color: #62635f;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.edition b {
-  width: 7px;
-  height: 7px;
-  background: var(--hot);
-}
 h1 {
   font-size: clamp(36px, 3.5vw, 49px);
   line-height: 1.22;
   font-weight: 700;
   letter-spacing: -0.05em;
   margin: 12px 0 10px;
-}
-.intro p {
-  color: var(--dim);
-  font-size: 15px;
-  letter-spacing: 0.1px;
-}
-.intro p strong {
-  color: var(--black);
-  font-weight: 650;
-}
-#fan {
-  width: min(43%, 476px);
-  align-self: stretch;
-  position: relative;
-}
-#fan svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
 }
 .toolbar {
   gap: 24px;
@@ -1143,30 +1109,9 @@ footer a {
   .intro-copy {
     width: 100%;
   }
-  .edition {
-    font-size: 9px;
-    letter-spacing: 1px;
-    gap: 6px;
-  }
-  .edition b {
-    width: 6px;
-    height: 6px;
-  }
   h1 {
     font-size: clamp(25px, 7.3vw, 35px);
     margin: 9px 0 12px;
-  }
-  .intro p {
-    font-size: 13px;
-    line-height: 1.7;
-    letter-spacing: 0;
-  }
-  #fan {
-    position: absolute;
-    right: 0;
-    top: -5px;
-    width: 40%;
-    height: 62%;
   }
   .toolbar {
     margin-bottom: 16px;
@@ -1326,9 +1271,6 @@ footer a {
   .actions .upstream,
   .actions button {
     gap: 3px;
-  }
-  .intro p {
-    font-size: 12px;
   }
   .worktop {
     flex-wrap: wrap;

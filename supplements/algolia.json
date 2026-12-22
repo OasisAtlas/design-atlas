@@ -1,0 +1,13 @@
+{
+  "url": "https://www.algolia.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Sora",
+    "fontSize": "70px",
+    "fontWeight": "700",
+    "letterSpacing": "-4px"
+  }
+}

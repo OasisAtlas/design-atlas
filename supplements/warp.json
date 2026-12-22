@@ -1,0 +1,16 @@
+{
+  "url": "https://www.warp.dev/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "button": {
+    "backgroundColor": "#edf872",
+    "textColor": "#070707",
+    "rounded": "999px",
+    "fontFamily": "azeretSemiMono",
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "letterSpacing": "0.42px"
+  }
+}

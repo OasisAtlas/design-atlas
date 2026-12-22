@@ -1,0 +1,22 @@
+{
+  "url": "https://www.bmw-m.com/en/index.html",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "BMWTypeNextLatin Light",
+    "fontSize": "40px",
+    "fontWeight": "300",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#1c69d4",
+    "textColor": "#ffffff",
+    "rounded": "0px",
+    "fontFamily": "BMWTypeNextLatin",
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "letterSpacing": "normal"
+  }
+}

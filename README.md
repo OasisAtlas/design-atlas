@@ -2,9 +2,9 @@
 
 [打开风格库](https://oasisatlas.github.io/design-atlas/) · [看设计图鉴](https://oasisatlas.github.io/design-atlas/#guide/ghost) · [试用实时换肤](https://oasisatlas.github.io/design-atlas/#preview/linear.app) · [English](#english)
 
-从 **134 套品牌设计图鉴** 找到适合自己项目的风格。先在封面比较任务列表、预订栏、订阅表单等具体界面。点开卡片，试用交互页面，核对组件来源。还可以给同一张网页换肤，选好后用 Skill 让 AI 只读一份 DESIGN.md。三种视图均可离线使用。
+从 **134 套品牌设计图鉴** 找到适合自己项目的风格。先看产品特写、编辑器或工作台，点开卡片试用交互页面和组件。还可以给同一张网页换肤，选好后用 Skill 让 AI 只读一份 DESIGN.md。三种视图均可离线使用。
 
-![Design Atlas 站点实拍，含六种原创参数化界面](preview.png)
+![Design Atlas 风格库的杂志视图](preview.png)
 
 ## 中文
 
@@ -16,7 +16,7 @@
 npx skills add OasisAtlas/design-atlas --skill design-atlas
 ```
 
-手动安装时，把 [SKILL.md](SKILL.md)、[brands/](brands/)、[sources.json](sources.json)、[scripts/read_brand.py](scripts/read_brand.py) 和 [docs/LICENSE-VoltAgent.txt](docs/LICENSE-VoltAgent.txt) 按相同相对路径放进项目的 `.agents/skills/design-atlas/`。Claude Code 可使用 `.claude/skills/design-atlas/`。网站文件无需安装。
+手动安装时，把 [SKILL.md](SKILL.md)、[brands/](brands/)、[supplements/](supplements/)、[sources.json](sources.json)、[scripts/read_brand.py](scripts/read_brand.py) 和 [docs/LICENSE-VoltAgent.txt](docs/LICENSE-VoltAgent.txt) 按相同相对路径放进项目的 `.agents/skills/design-atlas/`。Claude Code 可使用 `.claude/skills/design-atlas/`。网站文件无需安装。
 
 | 来源 | 站点预览 | Skill 在选定品牌后读取 |
 | --- | --- | --- |
@@ -27,28 +27,30 @@ npx skills add OasisAtlas/design-atlas --skill design-atlas
 
 也可试试 `$design-atlas 按 Arc 的设计规范重做个人主页。` Skill 先读索引，品牌优先，场景次之。交付时要求报告实际色值与 390px 验收结果。
 
+默认按原文执行。想用首页的另一种做法，可以说 `$design-atlas 用 Stripe 的首屏样式重做付费页`。仅在明确要求时才加载同一品牌的补充文件，未覆盖的字段仍按原文。
+
 上游模式需要联网。运行 `python3 scripts/read_brand.py arc` 可测试单品牌读取。脚本只接受一个清单 ID，校验固定版本的 SHA-256，保留来源、署名和许可，把内容输出到标准输出。没有脚本执行能力时，具有网页读取权限的客户端可按 Skill 内的固定地址读取。这种模式没有脚本的哈希校验。无法访问或校验失败时请向客户端提供这份原文。
 
 ### 从实例到自己的页面
 
 可以先试试 [Ghost 的刊物与订阅](https://oasisatlas.github.io/design-atlas/#guide/ghost)、[Stripe 的趋势图与定价](https://oasisatlas.github.io/design-atlas/#guide/stripe)、[Arc 的可展开公开信](https://oasisatlas.github.io/design-atlas/#guide/arc)、[Linear 的任务进度](https://oasisatlas.github.io/design-atlas/#guide/linear.app) 和 [Figma 的协作画板](https://oasisatlas.github.io/design-atlas/#guide/figma)。
 
-![Stripe 封面和组件参数来源对照](guide.png)
+![Stripe 两种按钮与组件库](guide.png)
 
-1. 点卡片进入「设计图鉴」。用「看标注」定位标题、正文、控件和留白，切换到 390px 查看示例如何重排。标注显示示例的当前计算值，字体名为样式中声明的首选字体。
-2. 点「查看封面设计依据」，对照界面与同一品牌的组件或实测元素。点相应行可以核对原始参数。在「组件库」切换导航和卡片，试用按钮状态，输入关键词筛选控件。
+1. 桌面端可选「杂志」或「等宽」，点放大图标逐张浏览，左右方向键切换。「组件视图」可直接比较不同品牌的控件。点卡片进入「设计图鉴」。用「看标注」定位标题、正文、控件和留白，切换到 390px 查看示例如何重排。标注显示示例的当前计算值，字体名为样式中声明的首选字体。
+2. 点「相关组件」，对照界面与同一品牌的组件或实测元素。点相应行可以核对原始参数。在「组件库」切换导航和卡片，试用按钮状态，输入关键词筛选控件。
 3. 在「配色」核对对比度或复制 HEX。「页面布局」展示内容分区与容器信息，60 份内置文档还有可解析的断点表。「间距与圆角」提供标尺、圆角和可提取的投影。
 4. 「字体层级」默认精简显示，展开可试排自己的文案，复制某一级的 CSS。去「实际使用」写下目标页面，复制专用指令或导出 CSS 变量和文字样式。
 
-134 个原创实例采用 25 种版式，内容和交互是演示用途。示例按容器适配，参数区保留来源值。共提取 2,147 条文字样式、2,747 个色彩角色、1,806 条间距、916 条圆角和 3,035 条组件、状态及元素样本。同一组件的多个状态会分别计数。
+134 个原创实例采用 25 种版式，内容和交互是演示用途。示例按容器适配，参数区保留来源值。共提取 2,192 条文字样式、2,747 个色彩角色、1,806 条间距、916 条圆角和 3,072 条组件、状态及元素样本。同一组件的多个状态会分别计数。
 
 ### 浏览和对比
 
 - 按 `/` 搜索品牌、用途、品类、字体或 HEX。场景、参数来源、亮暗条件可以叠加，移动端点「筛选」展开。
 - 「规范」复制内置原文，「原文 ↗」打开上游文件，「指令」复制重做要求，「Skill」复制安装命令和调用示例。可直接试用 [Arc](https://oasisatlas.github.io/design-atlas/#preview/arc) 和 [GitHub](https://oasisatlas.github.io/design-atlas/#preview/github)。
 - 点「实时换肤」进入同一个样板页。切换品牌会保留页面内容和表单状态。点色块复制 HEX。蓝紫对比模式只用于演示，不属于任何品牌数据。
-- 实测风格在换肤台标出取样日期、官网取样页与上游原文。预览是独立采样，和 Skill 读取的第三方分析可能有差异。
-- 所有图形都由 HTML、CSS 和内联 SVG 构成。没有官网截图、品牌标志、远程字体、统计脚本或表单上报。缺少专有字体时按字体类别使用系统替代字体。
+- 选择「内置规范」筛选可离线复制的原文，或选「在线原文」查看需要联网读取的品牌。
+- 界面由 HTML、CSS 与内联 SVG 渲染，原创图片由 ImageGen 生成，以本地 WebP 提供。没有官网截图、品牌标志、远程字体、统计脚本或表单上报。缺少专有字体时按字体类别使用系统替代字体。
 
 ### 本地运行与校验
 
@@ -94,7 +96,9 @@ python3 scripts/measure_css.py
 - 取样页可能是品牌产品、地区站或官方栏目。例如 [Dribbble 设计博客](https://dribbble.com/stories)、[Midjourney 杂志](https://mag.midjourney.com/)、[Gamma 开发者文档](https://developers.gamma.app/)、[McKinsey.org](https://www.mckinsey.org/home) 和 [Saint Laurent 中国官网](https://www.ysl.cn/)。不同页面、版本和主题会影响呈现。站点展示选定元素的样式，不保证代表全站。
 - [构建器](scripts/build_site.py) 离线处理 84 份 Markdown 及 50 组 CSS 记录。将实测样式映射到演示组件，缺少独立边框色或次要文字色时可复用同页实测值。五组文字与背景组合逐一要求 4.5∶1，调整仅从同一来源选色，记录在 `fallback`。`buttonBg` 和 `onAccent` 指示按钮配色，`palette.accent` 保留强调色。`python3 scripts/measure_css.py` 离线检查 500 个样式值。可选的 `python3 scripts/measure_css.py --live arc` 仅复测该官网当前页面，若样式或选择器已变动则报告差异，不自动覆写。
 - [图鉴提取器](scripts/specimens.py) 从 74 份结构化规范、10 份旧格式 Markdown 和 [50 组扩展 CSS 样本](css-details.json) 生成 `docs/specs.js`。封面和详情共用这些数据。补采的 3,014 个元素仅记录路径、样式和测量信息。35 页使用保存的公开 HTML 配合原站样式表，12 页为在线静态页面，3 页执行页面脚本。`python3 scripts/capture_details.py arc` 可输出单次采样结果，不覆盖已提交值。`python3 scripts/measure_css.py` 也会核对扩展样本中的 2,154 个色值转换。
-- [封面配置](scripts/covers.txt) 为每个品牌指定界面构图、设计提示、相关组件名或从 1 开始的实测元素编号。构建时将它们解析为同一图鉴中的组件索引。[封面渲染器](docs/covers.js) 用 SVG 排列文字与控件，颜色、字重和圆角取自该品牌。版式和用途是独立的演示选择，部分品牌使用相同类型的控件。封面按比例缩放，对比度不足时优先使用同源可读色。
+- [封面](docs/edition.js) 逐个品牌编排构图和交互场景。封面文案、人物、产品、金额和摄影均为演示创作。未能完整打开的页面沿用库内规范或已有的公开 CSS 记录。Dell 1996 和 Nintendo 2001 保留历史版本。
+- [首屏样式](supplements/) 为 57 家品牌补充 45 组标题与 37 组按钮。按 1400 × 900 视口下的计算样式比对字体、字重、字距、背景、文字色和圆角。仅保留有差异且可复用的组合，不能由差异推断官网改版时间。按钮使用不透明色并校验文字对比度。示例和组件库支持这些变体，原文与换肤基准保留。
+- [组件视图配置](scripts/covers.txt) 为每个品牌指定界面构图、设计提示、相关组件名或从 1 开始的实测元素编号。构建时将它们解析为同一图鉴中的组件索引。[组件视图渲染器](docs/covers.js) 用 SVG 排列文字与控件，颜色、字重和圆角取自该品牌。版式和用途是独立的演示选择，部分品牌使用相同类型的控件。封面按比例缩放，对比度不足时优先使用同源可读色。
 - [应用示例](scripts/examples.txt) 按品牌 ID 指定版式、用途、标题、说明、三个可切换条目与操作文案。`docs/guides.js` 和 `docs/guides.css` 实现交互和自适应样张。
 - [docs/data.json](docs/data.json) 包含全部预览。`bundled` 记录有 `markdown`，`measured` 记录有 `sample` 和 `upstream`。`atlas-data.js` 为轻量索引，`markdown.js` 仅含 84 份内置原文。在更新网站代码或数据后重新构建以刷新离线缓存版本，提交 `docs/`。
 
@@ -104,13 +108,13 @@ python3 scripts/measure_css.py
 
 Design Atlas pairs a single-brand Agent Skill with **134 interactive design guides**. Open a card to explore a specific use case, or compare all styles on the same page. All three views work offline. The gallery uses 84 bundled references and 50 independent CSS samples, with local font fallbacks and no external runtime dependencies.
 
-Explore a [Ghost newsletter](https://oasisatlas.github.io/design-atlas/#guide/ghost), [Stripe dashboard](https://oasisatlas.github.io/design-atlas/#guide/stripe), [Arc letter](https://oasisatlas.github.io/design-atlas/#guide/arc) or [Linear task list](https://oasisatlas.github.io/design-atlas/#guide/linear.app). Select **查看封面设计依据** to compare the miniature interface with its source components and inspect their original properties. The component gallery comes first, followed by colors, layout, spacing and compact type samples. Select **看标注** to inspect the rendered title, body text, controls and padding. Switch to a 390px frame, try custom text, copy swatches or component properties, and review layout notes and available breakpoint tables. Under **实际使用**, enter your goal to generate a prompt or copy CSS.
+Explore a [Ghost newsletter](https://oasisatlas.github.io/design-atlas/#guide/ghost), [Stripe dashboard](https://oasisatlas.github.io/design-atlas/#guide/stripe), [Arc letter](https://oasisatlas.github.io/design-atlas/#guide/arc) or [Linear task list](https://oasisatlas.github.io/design-atlas/#guide/linear.app). Choose **杂志** for an editorial layout or **等宽** for a regular grid. Enlarge a cover to browse with the arrow keys. Use **组件视图** to compare controls or **相关组件** inside a guide to inspect their properties. The component gallery comes first, followed by colors, layout, spacing and compact type samples. Select **看标注** to inspect the rendered title, body text, controls and padding. Switch to a 390px frame, try custom text, copy swatches or component properties, and review layout notes and available breakpoint tables. Under **实际使用**, enter your goal to generate a prompt or copy CSS.
 
-The 134 original examples use 25 layouts. Their content, interactions and responsive adjustments are illustrative. Source panels retain measured or documented values. The 3,035 samples include elements and individual states of the same component. A site measurement covers a specific public page and may differ from the analysis used by the Skill.
+The 134 original examples use 25 layouts. Their content, interactions and responsive adjustments are illustrative. Source panels retain measured or documented values. The 3,072 samples include elements and individual states of the same component. A site measurement covers a specific public page and may differ from the analysis used by the Skill.
 
 ### Install and use
 
-Run `npx skills add OasisAtlas/design-atlas --skill design-atlas` in your project with Node.js 22.20 or newer. Select the client and restart its session. For manual setup, copy `SKILL.md`, `brands/`, `sources.json`, `scripts/read_brand.py` and `docs/LICENSE-VoltAgent.txt` with their relative paths intact into `.agents/skills/design-atlas/` or `.claude/skills/design-atlas/`.
+Run `npx skills add OasisAtlas/design-atlas --skill design-atlas` in your project with Node.js 22.20 or newer. Select the client and restart its session. For manual setup, copy `SKILL.md`, `brands/`, `supplements/`, `sources.json`, `scripts/read_brand.py` and `docs/LICENSE-VoltAgent.txt` with their relative paths intact into `.agents/skills/design-atlas/` or `.claude/skills/design-atlas/`.
 
 Try `$design-atlas Restyle this pricing page with Stripe. Keep all plans and interactions intact.` Claude Code users can invoke `/design-atlas`. The Skill resolves one brand from the request or scenario before reading exactly one specification. For 84 IDs this is a local file. For the other 50, the Skill reads a single pinned GitHub file for your own UI. Try `python3 scripts/read_brand.py arc`. The Python helper checks SHA-256 and writes the original document to stdout without caching it. A web-only client may read the pinned URL directly without hash verification. If the network is unavailable, provide that document to the agent. It asks for a 390px check and the actual colors used.
 
@@ -127,7 +131,11 @@ Run `python3 scripts/build_site.py` and `python3 scripts/verify.py` using Python
 
 The [upstream snapshot](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md) contains 134 analyses. The 50 documents with separate [getdesign.md terms](https://getdesign.md/license) are linked only. Their previews come from [independent measurements](measurements.json) of the brands’ own sites, including product, regional, editorial and documentation pages. A preview and its upstream analysis may differ. The page never fetches remote documents in the background.
 
-The [cover map](scripts/covers.txt) links each brand to a miniature UI, a short design note and relevant component names or one-based sample numbers. The [renderer](docs/covers.js) draws scalable interface examples using the same data as the guides. Compositions are illustrative and can share component patterns.
+The [gallery](docs/edition.js) uses individually composed HTML, CSS, SVG and original ImageGen artwork served as local WebP files. It contains no brand logos or official screenshots. Unavailable sites use existing design records. The two dated sites keep their historical layouts.
+
+[Optional variants](supplements/) include 45 headings and 37 buttons across 57 brands. These computed properties at a 1400 × 900 viewport differ from existing samples. A difference may reflect a specific viewport or page. Explicitly ask the Skill for the brand’s “首屏样式” to apply these fields to the hero. The default still reads a single specification.
+
+The [component view map](scripts/covers.txt) links each brand to a miniature UI, a short design note and relevant component names or one-based sample numbers. The [renderer](docs/covers.js) draws scalable interface examples using the same data as the guides. Compositions are illustrative and can share component patterns.
 
 [Extended samples](css-details.json) store computed styles for 3,014 public elements, including selectors and capture metadata. The [guide builder](scripts/specimens.py) combines these observations and 84 local files with [original example content](scripts/examples.txt) to generate `docs/specs.js`. Run `python3 scripts/capture_details.py arc` to print a fresh single-site sample. No website text, images or fonts are included in these samples.
 

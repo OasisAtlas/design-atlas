@@ -1,0 +1,22 @@
+{
+  "url": "https://www.notion.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Die Grotesk",
+    "fontSize": "80px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#000000",
+    "textColor": "#ffffff",
+    "rounded": "9999.01px",
+    "fontFamily": "Die Grotesk",
+    "fontSize": "16px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  }
+}

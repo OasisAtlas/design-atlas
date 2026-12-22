@@ -1,0 +1,13 @@
+{
+  "url": "https://www.raycast.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Inter",
+    "fontSize": "64px",
+    "fontWeight": "600",
+    "letterSpacing": "-1.28px"
+  }
+}

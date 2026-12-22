@@ -1,0 +1,22 @@
+{
+  "url": "https://mercury.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "arcadiaDisplay",
+    "fontSize": "120px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#5266eb",
+    "textColor": "#ffffff",
+    "rounded": "32px",
+    "fontFamily": "arcadia",
+    "fontSize": "16px",
+    "fontWeight": "420",
+    "letterSpacing": "normal"
+  }
+}

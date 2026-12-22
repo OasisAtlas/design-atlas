@@ -1,0 +1,22 @@
+{
+  "url": "https://jobright.ai/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Titillium Web",
+    "fontSize": "38px",
+    "fontWeight": "600",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#000000",
+    "textColor": "#ffffff",
+    "rounded": "22px",
+    "fontFamily": "inter",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "letterSpacing": "normal"
+  }
+}

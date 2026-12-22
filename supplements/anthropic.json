@@ -1,0 +1,16 @@
+{
+  "url": "https://www.anthropic.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "button": {
+    "backgroundColor": "#30302e",
+    "textColor": "#faf9f5",
+    "rounded": "10px",
+    "fontFamily": "anthropicSans",
+    "fontSize": "16.6601px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  }
+}

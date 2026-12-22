@@ -1,0 +1,22 @@
+{
+  "url": "https://www.shopify.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Shopify-Inter",
+    "fontSize": "96px",
+    "fontWeight": "300",
+    "letterSpacing": "-1.92px"
+  },
+  "button": {
+    "backgroundColor": "#ffffff",
+    "textColor": "#000000",
+    "rounded": "9999px",
+    "fontFamily": "Shopify-Inter",
+    "fontSize": "18px",
+    "fontWeight": "550",
+    "letterSpacing": "normal"
+  }
+}

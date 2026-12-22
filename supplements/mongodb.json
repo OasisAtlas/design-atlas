@@ -1,0 +1,13 @@
+{
+  "url": "https://www.mongodb.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Sohne Condensed",
+    "fontSize": "64px",
+    "fontWeight": "700",
+    "letterSpacing": "0.64px"
+  }
+}

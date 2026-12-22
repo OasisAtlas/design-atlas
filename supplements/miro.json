@@ -1,0 +1,13 @@
+{
+  "url": "https://miro.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Apris Regular",
+    "fontSize": "56px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  }
+}

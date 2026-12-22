@@ -132,6 +132,7 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
   const outline = (id, heading, sub, body) =>
     `<section class="module" id="chapter${id}"><div class="modTitle"><span>0${id}</span><h3>${heading}</h3><small>${sub}</small></div>${body}</section>`;
   const sampleTitle = (s) =>
+    s.types.find((t) => t[0] === "page-title") ||
     s.types.find((t) =>
       /^(?:h1|hero[- ]?display|display(-xl|-xxl)?|display-hero|hero-title|hero-heading)$/i.test(t[0]),
     ) ||
@@ -209,9 +210,12 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
   };
   function example(b, s) {
     const [k, usage, title, lead, items, cta] = b.example;
+    const visual =
+      window.atlasSceneImage(b) ||
+      `<div class="uiInset">${window.atlasCover(b, s).replaceAll("wash-" + b.id, "inset-" + b.id)}</div>`;
     const viz = ["money", "metric", "voice"].includes(k)
       ? `<div class="viz" data-art>${drawing(k)}</div>`
-      : `<div class="uiInset">${window.atlasCover(b, s).replaceAll("wash-" + b.id, "inset-" + b.id)}</div>`;
+      : visual;
     const byline = `<div class="byline">FORMA　/　${e(usage)}</div>`;
     const nav = `<div class="exnav"><b>Forma</b><span>${e(usage)}</span><span>01 — 03</span></div>`;
     const heading = `<h3 class="xtitle">${b.id === "stripe" ? "让项目进展<br>一目了然。" : e(title)}</h3>`;
@@ -238,7 +242,7 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
         html = `${nav}<div class="boardBody"><div>${intro}<div class="progress"><i></i></div><small data-completed>已完成 1 / 3</small></div><div class="taskList">${items.map((item, i) => `<button data-task aria-pressed="${i === 0}"><i></i><small>F–0${i + 1}</small>${e(item)}<span>${i === 0 ? "完成" : "待办"}</span></button>`).join("")}</div></div>`;
         break;
       case "voice":
-        html = `${nav}<div class="xsplit"><div class="uiInset">${window.atlasCover(b, s).replaceAll("wash-" + b.id, "inset-" + b.id)}</div><div>${byline}${heading}<span data-choice-title>${items[0]}</span>${viz}${change}</div></div>`;
+        html = `${nav}<div class="xsplit">${visual}<div>${byline}${heading}<span data-choice-title>${items[0]}</span>${viz}${change}</div></div>`;
         break;
       case "object":
         html = `${nav}<div class="xsplit"><div>${intro}${change}<p class="xlead" data-choice-title></p></div>${viz}</div>`;
@@ -409,6 +413,7 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
 
   const cell = (k, v) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`;
   function typeRole(n) {
+    if (n === "page-title") return "首屏标题";
     if (/^h[1-6]$/i.test(n)) return n.slice(1) + " 级标题";
     if (/hero|display/i.test(n)) return "展示标题";
     if (/heading|title/i.test(n)) return "标题";
@@ -429,7 +434,7 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
         (
           t,
           i,
-        ) => `<div class="face ${summary.has(i) ? "keySize" : ""}" data-face="${i}"><div><b>${typeRole(t[0])} ${e(t[0])}</b><strong>${e(t[2])} · ${e(t[3])}</strong>
+        ) => `<div class="face ${summary.has(i) ? "keySize" : ""}" data-face="${i}"><div><b>${typeRole(t[0])} ${t[0] === "page-title" ? "" : e(t[0])}</b><strong>${e(t[2])} · ${e(t[3])}</strong>
    <span>${e(t[1].split(",")[0].replaceAll('"', ""))}</span><small>行高 ${e(t[4] || "默认")}　字距 ${e(t[5] || "默认")}</small></div>
    <div class="letters"><span></span></div><button class="plainCopy" data-type="${i}" title="复制文字 CSS" aria-label="复制 ${e(t[0])} 样式">${icon("copy")}</button></div>`,
       )
@@ -551,9 +556,7 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
     $("#pieceValues").innerHTML = Object.entries(props)
       .map(([k, v]) => cell(k, v))
       .join("");
-    $("#pieceNote").textContent =
-      (changed ? "样张文字对比度不足时已从同源色中改选可读组合。" : "") +
-      "样张为示意，内容和尺寸适配展示区。参数栏保留来源数值。";
+    $("#pieceNote").textContent = changed ? "已调整文字对比度" : "";
     $("#parts").value = String(i);
   }
   function applyState(b, s, i) {
@@ -562,6 +565,8 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
       i
     ];
     let found = s.components.findIndex(([n]) => /button|cta/i.test(n) && type.test(n));
+    if (i === 0 && s.components[s.components.length - 1][0] === "page-button")
+      found = s.components.length - 1;
     if (i === 0 && found === -1) {
       found = s.components.findIndex(
         ([n, p]) =>
@@ -577,8 +582,10 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
     button.dataset.state = String(i);
     button.disabled = i === 3;
     $("#stateNote").textContent = actual
-      ? `${b.source === "measured" ? "官网实测" : "规范"} · ${x.name}`
-      : `${states[i]}效果为交互示意，使用本页配色。`;
+      ? x.name === "page-button"
+        ? "首屏按钮"
+        : x.name
+      : `${states[i]}示意`;
     root
       .querySelectorAll("[data-state-index]")
       .forEach((node, j) => node.setAttribute("aria-pressed", j === i));
@@ -650,9 +657,9 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
     const [k] = b.example;
     const structure = scheme[k];
     return `<p class="useCase">${suggestions[k]}</p><div class="wire" data-wire="${k}">${structure.map((v, i) => `<div><small>0${i + 1}</small> ${v}</div>`).join("")}</div>
-    <p class="guideNote">上图是本例的内容分区。下列数据来自${b.source === "bundled" ? "规范中的布局说明。" : "官网的不同容器，宽度基于 1440px 视口。"}</p>
+
     <ul class="layoutNotes">${s.layout.map((t) => `<li>${layoutNote(t)}</li>`).join("")}</ul>
-    ${s.breakpoints?.length ? `<h4 class="ruleHeading">响应式断点 · 规范原文</h4><div class="ruleGrid">${s.breakpoints.map(([name, width, hint]) => `<div><b>${e(name)}</b><code>${e(width)}</code><span>${e(hint)}</span></div>`).join("")}</div>` : ""}`;
+    ${s.breakpoints?.length ? `<h4 class="ruleHeading">响应式断点</h4><div class="ruleGrid">${s.breakpoints.map(([name, width, hint]) => `<div><b>${e(name)}</b><code>${e(width)}</code><span>${e(hint)}</span></div>`).join("")}</div>` : ""}`;
   }
   // Bind each reference to the same component index as the inspector.
   function sourceRow(s, i) {
@@ -663,36 +670,37 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
     if (p.rounded) details.push(parseFloat(p.rounded) > 9999 ? "全圆角" : "圆角 " + p.rounded);
     else if (p.padding) details.push("内边距 " + p.padding);
     else if (p.fontSize) details.push("字号 " + p.fontSize);
-    return `<button data-source-part="${i}"><span>${color ? `<i style="background:${color}"></i>` : ""}${e(name)}</span><small>${e(details.join(" · "))}</small>${icon("right")}</button>`;
+    return `<button data-source-part="${i}"><span>${color ? `<i style="background:${color}"></i>` : ""}${name === "page-button" ? "首屏按钮" : e(name)}</span><small>${e(details.join(" · "))}</small>${icon("right")}</button>`;
+  }
+  function related(b, s) {
+    const last = s.components.length - 1;
+    return s.components[last][0] === "page-button" ? [last, ...b.cover[2]] : b.cover[2];
   }
   function build(b, s) {
     const measured = b.source === "measured",
       [kind, usageName] = b.example;
     const groups = [...new Set(s.components.map(([n]) => category(n)))];
-    const source = measured
-      ? `<a target="_blank" rel="noopener noreferrer" href="${e(b.sample.url)}">官网实测 · ${e(b.sample.section)} ${icon("out")}</a>`
-      : "内置 DESIGN.md";
     const action = measured
-      ? `<a href="${e(b.upstream)}" target="_blank" rel="noopener noreferrer">上游原文 ${icon("out")}</a>`
+      ? `<a href="${e(b.upstream)}" target="_blank" rel="noopener noreferrer">查看原文 ${icon("out")}</a>`
       : `<button data-copy="markdown">${icon("copy")}复制原文</button>`;
     const pairs = [
       ["正文", b.palette.text, b.palette.bg],
       ["辅助文字", b.palette.muted, b.palette.surface],
       ["按钮", b.onAccent, b.buttonBg],
     ];
-    return `<header class="guideHeading"><div><div class="guideSource">${source}<span> / </span>${e(usageName)}</div>
+    return `<header class="guideHeading"><div><div class="guideSource">${e(usageName)}</div>
     <h2>${e(b.name)}<small>设计图鉴</small></h2></div><div class="gActions">${action}<button class="black" data-copy="prompt">${icon("copy")}复制重做指令</button></div></header>
     <nav class="localNav" aria-label="图鉴章节">${slots.map((v, i) => `<button data-chapter="${i}" aria-pressed="${i === 0}" aria-label="${v}"><span>${v}</span><span>${shortSlots[i]}</span></button>`).join("")}</nav>
     <div class="guideBody">
-     <section id="chapter0"><div class="exTools"><strong>${labelMap[kind]}</strong><span>原创交互示例</span><button class="annotate" aria-controls="annotations" data-ex="inspect" aria-expanded="false">${icon("sliders")}看标注</button><div><button data-screen="wide" aria-pressed="true">自适应</button><button data-screen="phone" aria-pressed="false">390px</button></div></div>
+     <section id="chapter0"><div class="exTools"><strong>${labelMap[kind]}</strong><button class="annotate" aria-controls="annotations" data-ex="inspect" aria-expanded="false">${icon("sliders")}看标注</button><div><button data-screen="wide" aria-pressed="true">自适应</button><button data-screen="phone" aria-pressed="false">390px</button></div></div>
       <div id="annotations" hidden><div role="group" aria-label="标注对象">${["标题", "正文", "控件", "留白"].map((label, i) => `<button data-mark="${i}">${label}</button>`).join("")}</div><output id="observation"></output></div>
       ${example(b, s)}
-      <div class="demoCaption"><button data-ex="evidence">查看封面设计依据 ${icon("down")}</button><button data-chapter="6">用这个风格做页面 ${icon("right")}</button></div>
+      <div class="demoCaption"><button data-ex="evidence">相关组件 ${icon("down")}</button><button data-chapter="6">用这个风格做页面 ${icon("right")}</button></div>
      </section>
      ${outline(
        1,
        "组件库",
-       s.components.length + (measured ? " 个实测样本" : " 个组件与状态"),
+       s.components.length + (measured ? " 个组件" : " 个组件与状态"),
        `<div class="liveKit skin">
           <div class="kitNav"><b>Forma</b>${b.example[4].map((it, i) => `<button data-kit="${i}" aria-pressed="${!i}">${e(it)}</button>`).join("")}</div>
           <div class="kitMain">
@@ -706,13 +714,14 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
           </div>
         </div>
         <div id="coverEvidence">
-          <div class="skin uiInset">${window.atlasCover(b, s).replaceAll("wash-" + b.id, "detail-" + b.id)}</div>
-          <div class="sourceParts"><b>封面设计依据</b><p>${e(b.cover[1])}</p>
-          ${b.cover[2].map((i) => sourceRow(s, i)).join("")}</div>
+          <div class="skin edFrame" lang="en" aria-hidden="true">${window.atlasEdition(b, "guide")}</div>
+          <div class="sourceParts"><b>相关组件</b>
+          ${related(b, s)
+            .map((i) => sourceRow(s, i))
+            .join("")}</div>
         </div>
-        <p class="guideNote">${measured ? "点选元素，核对官网实测的 CSS。" : "点选组件，核对 DESIGN.md 中的参数。"} 封面与示例按容器缩放，必要时选用同源高对比文字色。未定义的控件和状态仅作示意。</p>
        <div class="partTypes" role="group" aria-label="组件分类">${["全部", ...groups].map((name, i) => `<button data-group="${name}" aria-pressed="${!i}">${name}</button>`).join("")}</div>
-<div class="componentShelf">${s.components.map(([name], i) => `<button data-piece="${i}"><div class="pieceThumb skin"><span></span></div><small title="${e(name)}">${category(name)} · ${e(name)}</small></button>`).join("")}</div><button class="unfold" data-ex="moreParts" aria-expanded="false">展开全部组件 ${icon("down")}</button><details id="partDetails"><summary>查看组件参数与来源</summary>       <div class="partBar"><button data-ex="prev" aria-label="上个组件">${icon("back")}</button><select id="parts" aria-label="选择组件"></select><button data-ex="next" aria-label="下个组件">${icon("right")}</button></div>
+<div class="componentShelf">${s.components.map(([name], i) => `<button data-piece="${i}"><div class="pieceThumb skin"><span></span></div><small title="${e(name)}">${name === "page-button" ? "首屏按钮" : category(name) + " · " + e(name)}</small></button>`).join("")}</div><button class="unfold" data-ex="moreParts" aria-expanded="false">展开全部组件 ${icon("down")}</button><details id="partDetails"><summary>查看组件参数</summary>       <div class="partBar"><button data-ex="prev" aria-label="上个组件">${icon("back")}</button><select id="parts" aria-label="选择组件"></select><button data-ex="next" aria-label="下个组件">${icon("right")}</button></div>
        <div class="pieceInspect"><div class="pieceDemo skin"><div id="piece"></div></div><div id="propInfo"><b id="pieceName"></b><dl id="pieceValues"></dl><button class="copyProps" data-ex="props">${icon("copy")}复制该组件参数</button></div></div>
        <p class="guideNote" id="pieceNote"></p></details>`,
      )}
@@ -722,7 +731,7 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
        Object.keys(s.colors).length + " 个色彩角色 · 点击复制 HEX",
        `<div class="pairs">${pairs.map(([l, f, g]) => `<div style="color:${f};background:${g}"><strong>Aa</strong>${l}<b>${contrast(f, g).toFixed(2)}∶1</b></div>`).join("")}</div>
       <div class="chipGrid">${colors(s)}</div>
-      <p class="guideNote">上方为预览使用的文字配对。${b.fallback.length ? "为保证可读性或补足角色，同源改选了 " + b.fallback.join("、") + "。" : ""}色块保留来源中的数值。</p>`,
+      `,
      )}
      ${outline(3, "页面布局", labelMap[kind], layout(b, s) + `<button class="unfold" data-chapter="0">回到交互实例 ${icon("right")}</button>`)}
      ${outline(
@@ -741,22 +750,22 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
              `<div><i style="border-top-left-radius:${value(v)}"></i><span>${e(k)}</span><code>${e(v)}</code></div>`,
          )
          .join("")}</div>
-       <h4>投影</h4><div class="depths">${s.shadows.length ? s.shadows.map((v, i) => `<div><i data-shadow="${i}"></i><code>${e(v)}</code></div>`).join("") : '<p class="guideNote">未提取到独立投影值，示例保留平面呈现。</p>'}</div></div></div>
-       <p class="guideNote">窄屏标尺最大显示到容器宽度，参数按原值标注。极大圆角在小控件上会呈现为胶囊。</p>`,
+       <h4>投影</h4><div class="depths">${s.shadows.length ? s.shadows.map((v, i) => `<div><i data-shadow="${i}"></i><code>${e(v)}</code></div>`).join("") : '<p class="guideNote">无独立投影</p>'}</div></div></div>
+       `,
      )}
      ${outline(
        5,
        "字体层级",
        s.types.length + " 种样式",
        `<div class="typeControl"><input id="phrase" maxlength="50" aria-label="自定义样张文字" placeholder="输入文字，试排全部层级" value="Aa 设计 0123"><button data-ex="reset">恢复默认</button></div>
-      <p class="guideNote">可试排自己的文案。展开查看原始字号，缺少的字体由系统替代。</p><div class="faces">${typeRows(s)}</div><button class="unfold" data-ex="expand" aria-expanded="false">按原字号展开 ${s.types.length} 种样式 ${icon("down")}</button>`,
+      <div class="faces">${typeRows(s)}</div><button class="unfold" data-ex="expand" aria-expanded="false">按原字号展开 ${s.types.length} 种样式 ${icon("down")}</button>`,
      )}
      ${outline(
        6,
        "实际使用",
        "一份任务只选一个品牌",
        `<label class="goalLabel">想做什么页面？<input id="goal" value="按 ${e(b.name)} 的设计规范重做${e(usageName)}" maxlength="200"></label><p class="usage" id="promptView"></p><div class="gActions"><button class="black" data-ex="custom">${icon("copy")}复制专用指令</button><button data-ex="css">复制 CSS 变量与排版</button><button data-copy="skill">复制 Skill 命令</button></div>
-      <div class="originInfo"><b>参数来源</b><p>${measured ? `${e(s.sampled.slice(0, 10))} 在品牌公开页面测得 ${s.elements} 个元素的样式，字号、间距、组件和布局为该页面的样本。未收录上游文档内容。<a target="_blank" rel="noopener noreferrer" href="https://github.com/OasisAtlas/design-atlas/blob/main/css-details.json">查看采样记录 ↗</a>` : "从随库 DESIGN.md 提取。可展开原文查阅布局细节、响应规则、组件使用限制等说明。"} 这套应用示例为独立创作，间距和字号会适配容器，交互只在本机演示，不会发出请求。</p>
+      <div class="originInfo">
       ${measured ? action : `<details id="readSpec"><summary>阅读完整 DESIGN.md</summary><pre></pre></details>`}</div>`,
      )}
     </div>`;
@@ -817,6 +826,16 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
     const paletteValues = palette(b, s);
     paletteValues.slice(0, 4).forEach((v, i) => root.style.setProperty("--pig" + i, v));
     const t = sampleTitle(s);
+    const [kind, cta] = s.components[s.components.length - 1];
+    if (kind === "page-button") {
+      scene.querySelectorAll(".xcta").forEach((btn) => {
+        btn.style.backgroundColor = cta.backgroundColor;
+        btn.style.color = cta.textColor;
+        btn.style.borderRadius = cta.rounded;
+        btn.style.fontWeight = cta.fontWeight;
+        btn.style.letterSpacing = cta.letterSpacing;
+      });
+    }
     const body = s.types.find(
       (row) =>
         /^(?:p|body|body-md|body-lg|body text|body-regular)$/i.test(row[0]) &&
@@ -989,7 +1008,7 @@ window.createGuide = ({ $, icon, skin, esc, copy, invoke }) => {
         (firsts.has(cat) ? rest : ordered).push(i);
         firsts.add(cat);
       }
-      const featured = b.cover[2].filter((i) => matches.includes(i));
+      const featured = related(b, s).filter((i) => matches.includes(i));
       const preferred = new Set([...featured, ...ordered, ...rest]);
       ordered.splice(0, ordered.length, ...preferred);
       const open = more.getAttribute("aria-expanded") === "true";

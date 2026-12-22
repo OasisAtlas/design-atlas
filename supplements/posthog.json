@@ -1,0 +1,22 @@
+{
+  "url": "https://posthog.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "RoundHog",
+    "fontSize": "36px",
+    "fontWeight": "800",
+    "letterSpacing": "-0.9px"
+  },
+  "button": {
+    "backgroundColor": "#eb9d2a",
+    "textColor": "#111111",
+    "rounded": "8px",
+    "fontFamily": "RoundHog",
+    "fontSize": "18px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  }
+}

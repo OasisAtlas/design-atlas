@@ -1,0 +1,13 @@
+{
+  "url": "https://resend.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "domaine",
+    "fontSize": "96px",
+    "fontWeight": "400",
+    "letterSpacing": "-0.96px"
+  }
+}

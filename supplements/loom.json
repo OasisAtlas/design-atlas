@@ -1,0 +1,13 @@
+{
+  "url": "https://www.loom.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Charlie Display",
+    "fontSize": "61.5865px",
+    "fontWeight": "700",
+    "letterSpacing": "normal"
+  }
+}

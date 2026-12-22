@@ -1,0 +1,22 @@
+{
+  "url": "https://www.airtable.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Archivo",
+    "fontSize": "40px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#181d26",
+    "textColor": "#ffffff",
+    "rounded": "12px",
+    "fontFamily": "Archivo",
+    "fontSize": "16px",
+    "fontWeight": "500",
+    "letterSpacing": "0.16px"
+  }
+}

@@ -96,7 +96,11 @@ def check_guides(browser, width, url):
         expect($('#kitName').textContent===b.example[4][1],'kit navigation');
         $('#kitAction').click();
         expect($('#kitName').textContent===b.example[4][2],'kit action');
-        expect(qa('[data-source-part]').length===b.cover[2].length,'cover references');
+        const extra=s.components[s.components.length-1];
+        if(extra[0]==='page-button')expect($('#demobutton').style.borderRadius===extra[1].rounded,'page radius');
+        expect($('#coverEvidence .art')?.innerText.trim(),"cover");
+        expect(!/参数来源|查看采样记录|官网实测/.test($('.guideHeading').innerText+$('.originInfo').innerText),'notes');
+        expect(qa('[data-source-part]').length===b.cover[2].length+Number(s.components[s.components.length-1][0]==='page-button'),'cover references');
         for(const link of qa('[data-source-part]')){
           link.click();
           expect($('#partDetails').open && $('#pieceName').textContent===s.components[+link.dataset.sourcePart][0],'linked source');

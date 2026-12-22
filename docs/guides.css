@@ -2039,14 +2039,6 @@
   overflow: hidden;
   white-space: nowrap;
 }
-.coverTip {
-  font-size: 13px;
-  line-height: 1.65;
-  margin: 9px 19px 0;
-  color: #4c4c49;
-  min-height: 3.3em;
-  text-wrap: pretty;
-}
 .card {
   display: flex;
   flex-direction: column;
@@ -2061,14 +2053,8 @@
   margin-top: auto;
 }
 @media (max-width: 1160px) {
-  .coverTip {
-    margin-inline: 14px;
-  }
 }
 @media (max-width: 680px) {
-  .coverTip {
-    min-height: 0;
-  }
 }
 
 @media (min-width: 801px) {
@@ -2076,19 +2062,9 @@
     margin: 22px 0;
     min-height: 126px;
   }
-  #fan {
-    width: min(39%, 406px);
-  }
   .toolbar {
     margin-bottom: 18px;
   }
-}
-.card .coverTip {
-  min-height: 0;
-}
-.wall .discover {
-  margin-bottom: 10px;
-  padding-bottom: 12px;
 }
 .card .metadata {
   padding-top: 13px;

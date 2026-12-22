@@ -1,0 +1,16 @@
+{
+  "url": "https://developers.gamma.app/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "button": {
+    "backgroundColor": "#ffffff",
+    "textColor": "#5e646c",
+    "rounded": "24px",
+    "fontFamily": "CustomFont_content",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  }
+}

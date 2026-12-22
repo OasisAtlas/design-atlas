@@ -1,0 +1,22 @@
+{
+  "url": "https://wise.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Wise Sans",
+    "fontSize": "87.875px",
+    "fontWeight": "800",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#163300",
+    "textColor": "#9fe870",
+    "rounded": "9999px",
+    "fontFamily": "Inter",
+    "fontSize": "18px",
+    "fontWeight": "600",
+    "letterSpacing": "-0.108px"
+  }
+}

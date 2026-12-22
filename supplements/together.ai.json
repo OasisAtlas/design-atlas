@@ -1,0 +1,22 @@
+{
+  "url": "https://www.together.ai/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "The Future",
+    "fontSize": "62.2222px",
+    "fontWeight": "500",
+    "letterSpacing": "-1.86667px"
+  },
+  "button": {
+    "backgroundColor": "#000000",
+    "textColor": "#ffffff",
+    "rounded": "3.88889px",
+    "fontFamily": "PP Neue Montreal Mono",
+    "fontSize": "15.5556px",
+    "fontWeight": "500",
+    "letterSpacing": "0.0777778px"
+  }
+}

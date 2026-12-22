@@ -1,0 +1,13 @@
+{
+  "url": "https://supabase.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Manrope",
+    "fontSize": "46px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  }
+}

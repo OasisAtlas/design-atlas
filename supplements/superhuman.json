@@ -1,0 +1,13 @@
+{
+  "url": "https://superhuman.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Super Sans VF",
+    "fontSize": "64px",
+    "fontWeight": "440",
+    "letterSpacing": "normal"
+  }
+}

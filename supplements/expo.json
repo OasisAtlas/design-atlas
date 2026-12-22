@@ -1,0 +1,22 @@
+{
+  "url": "https://expo.dev/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Inter",
+    "fontSize": "48px",
+    "fontWeight": "600",
+    "letterSpacing": "-1.2px"
+  },
+  "button": {
+    "backgroundColor": "#f0f0f3",
+    "textColor": "#1c2024",
+    "rounded": "9999px",
+    "fontFamily": "Inter",
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "letterSpacing": "normal"
+  }
+}

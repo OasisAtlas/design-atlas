@@ -1,0 +1,22 @@
+{
+  "url": "https://runwayml.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "abcNormal",
+    "fontSize": "55.2384px",
+    "fontWeight": "400",
+    "letterSpacing": "-0.828576px"
+  },
+  "button": {
+    "backgroundColor": "#f7f7f7",
+    "textColor": "#0c0c0c",
+    "rounded": "8px",
+    "fontFamily": "abcNormal",
+    "fontSize": "16px",
+    "fontWeight": "600",
+    "letterSpacing": "normal"
+  }
+}

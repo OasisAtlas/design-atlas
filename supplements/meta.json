@@ -1,0 +1,22 @@
+{
+  "url": "https://www.meta.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Optimistic AI VF",
+    "fontSize": "61px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#0040dc",
+    "textColor": "#ffffff",
+    "rounded": "100px",
+    "fontFamily": "Helvetica",
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  }
+}

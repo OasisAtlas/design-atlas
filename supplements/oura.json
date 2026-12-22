@@ -1,0 +1,13 @@
+{
+  "url": "https://ouraring.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Editorial New",
+    "fontSize": "80px",
+    "fontWeight": "300",
+    "letterSpacing": "-4px"
+  }
+}

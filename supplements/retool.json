@@ -1,0 +1,13 @@
+{
+  "url": "https://retool.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "saansFont",
+    "fontSize": "71.2308px",
+    "fontWeight": "300",
+    "letterSpacing": "-1.56708px"
+  }
+}

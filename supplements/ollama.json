@@ -1,0 +1,13 @@
+{
+  "url": "https://ollama.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "-apple-system",
+    "fontSize": "72px",
+    "fontWeight": "700",
+    "letterSpacing": "-3.6px"
+  }
+}

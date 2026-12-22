@@ -1,0 +1,22 @@
+{
+  "url": "https://www.kraken.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Kraken-Brand",
+    "fontSize": "40px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#7132f5",
+    "textColor": "#ffffff",
+    "rounded": "12px",
+    "fontFamily": "Kraken-Brand",
+    "fontSize": "16px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  }
+}

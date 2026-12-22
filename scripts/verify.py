@@ -79,6 +79,25 @@ def check_guides(rows, remote):
         ), key
         assert all(name and a for name, a in s["components"]), key
         assert all(re.fullmatch(r"#[\da-f]{6}", v) for v in s["colors"].values()), key
+        path = ROOT / "supplements" / f"{key}.json"
+        extra = json.loads(path.read_text(encoding="utf8")) if path.is_file() else {}
+        primary = s["components"]
+        if "button" in extra:
+            button = extra["button"]
+            assert primary[-1] == ["page-button", button]
+            assert contrast(button["backgroundColor"], button["textColor"]) >= 4.5, key
+            primary = primary[:-1]
+        if "heading" in extra:
+            head = extra["heading"]
+            assert [
+                "page-title",
+                head["fontFamily"],
+                head["fontSize"],
+                head["fontWeight"],
+                "",
+                head["letterSpacing"],
+                "",
+            ] in s["types"], key
         if key in remote:
             record = details[key]
             assert record["url"] == row["sample"]["url"]
@@ -89,7 +108,7 @@ def check_guides(rows, remote):
             assert set(record) == {"url", "mode", "browser", "time", "elements"}
             assert len(record["elements"]) == s["elements"]
             assert "markdown" not in s and "breakpoints" not in s
-            assert all(a["selector"] in record["elements"] for _, a in s["components"])
+            assert all(a["selector"] in record["elements"] for _, a in primary)
             evidence = (
                 json.dumps(record["elements"])
                 + json.dumps(row["palette"])

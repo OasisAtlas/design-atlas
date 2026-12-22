@@ -12,6 +12,35 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "docs/data.json").read_text(encoding="utf8"))
 
 
+def check_covers(page):
+    issues = page.evaluate("""async () => {
+        const errors=[], ids=new Set();
+        const imgs=[...document.querySelectorAll('.mini img')];
+        await Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()}));
+        for (const card of document.querySelectorAll(".card")) {
+            const key=card.dataset.brand;
+            const art=card.querySelector(".mini .art");
+            if (!art || !art.innerText.trim() || /NaN|undefined/.test(art.outerHTML)) {
+                errors.push([key,"missing"]);continue;
+            }
+            ids.add(art.innerText);
+            const frame=art.getBoundingClientRect();
+            if(frame.width<200 || frame.height<100 || card.scrollWidth>card.clientWidth+1)errors.push([key,"frame"]);
+            for(const img of art.querySelectorAll('img')) {
+                if(!img.naturalWidth || !img.clientHeight || !img.getAttribute("src").startsWith("./art-"))errors.push([key,"image"]);
+            }
+            for(const node of art.querySelectorAll(".board div>span")) {
+                const r=node.getBoundingClientRect();
+                if(r.left<frame.left-1||r.right>frame.right+1||r.top<frame.top-1||r.bottom>frame.bottom+1)
+                   errors.push([key,"cropped",node.innerText]);
+            }
+        }
+        if (ids.size!==134 || imgs.length===0 || document.documentElement.scrollWidth>innerWidth)errors.push(["gallery",ids.size]);
+        return errors;
+    }""")
+    assert not issues, issues[:12]
+
+
 def run(browser, width):
     page = browser.new_page(viewport={"width": width, "height": 860})
     errors = []
@@ -62,6 +91,21 @@ def run(browser, width):
     while page.is_visible("#more button"):
         page.click("#more button")
     assert page.locator(".card").count() == len(DATA)
+    check_covers(page)
+    page.locator('[data-brand="stripe"] .zoom').focus()
+    page.keyboard.press("Enter")
+    page.wait_for_selector("#reader[open]")
+    page.keyboard.press("ArrowRight")
+    assert page.get_attribute("#openGuide", "href") == "#guide/linear.app"
+    page.click('[data-step="-1"]')
+    assert page.get_attribute("#openSkin", "href") == "#preview/stripe"
+    page.keyboard.press("Escape")
+    assert not page.is_visible("#reader")
+    if width > 800:
+        page.click("button[data-layout=even]")
+        check_covers(page)
+        page.click("button[data-layout=edit]")
+    page.click("#componentMode")
     issues = page.evaluate("""async () => {
       const issues=[];
       for (const card of document.querySelectorAll('.card')) {
@@ -121,6 +165,8 @@ def run(browser, width):
       return issues;
     }""")
     assert not issues, issues[:10]
+    page.click("#componentMode")
+    assert page.locator(".mini .art").count() == len(DATA)
     page.locator('[data-brand="stripe"] .try').click()
     page.wait_for_selector("#sample")
     if width <= 800:
@@ -156,8 +202,7 @@ def run(browser, width):
            document.querySelector('#fullDoc').hidden===isRemote ||
            document.querySelector('#preview [data-copy=markdown]').hidden!==isRemote ||
            (isRemote && (document.querySelector('#reference').href!==b.upstream ||
-               document.querySelector('#fullDoc').href!==b.upstream ||
-               document.querySelector('#official').href!==b.sample.url))) problems.push(['source switch',b.id]);
+               document.querySelector('#fullDoc').href!==b.upstream))) problems.push(['source switch',b.id]);
         if(!stage.querySelector('.primary').getBoundingClientRect().width ||
             getComputedStyle(stage.querySelector('.primary')).color===getComputedStyle(stage.querySelector('.primary')).backgroundColor)
              problems.push(['button',b.id]);
@@ -225,6 +270,12 @@ def offline_preview(browser):
             assert page.evaluate(
                 "ATLAS.length===134 && Object.keys(ATLAS_MD).length===84"
             )
+            page.click(".back")
+            page.wait_for_selector("#library")
+            while page.is_visible("#more button"):
+                page.click("#more button")
+            check_covers(page)
+            page.click('[data-brand="arc"] .try')
             page.click("#explore")
             page.wait_for_selector(".scene-letter")
             assert page.url.endswith("#guide/arc")

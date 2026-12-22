@@ -1,0 +1,13 @@
+{
+  "url": "https://www.ibm.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "IBM Plex Sans",
+    "fontSize": "42px",
+    "fontWeight": "300",
+    "letterSpacing": "normal"
+  }
+}

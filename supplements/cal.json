@@ -1,0 +1,22 @@
+{
+  "url": "https://cal.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "calSans",
+    "fontSize": "80px",
+    "fontWeight": "700",
+    "letterSpacing": "-0.8px"
+  },
+  "button": {
+    "backgroundColor": "#242424",
+    "textColor": "#ffffff",
+    "rounded": "14px",
+    "fontFamily": "calSans",
+    "fontSize": "20px",
+    "fontWeight": "500",
+    "letterSpacing": "normal"
+  }
+}

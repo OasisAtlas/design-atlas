@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="./guides.css" />
     <script defer src="./specs.js"></script>
     <script defer src="./covers.js"></script>
+    <link rel="stylesheet" href="./edition.css" />
+    <script defer src="./edition.js"></script>
     <script defer src="./guides.js"></script>
     <script defer src="./app.js"></script>
   </head>
@@ -49,11 +51,16 @@
       <section id="library" aria-labelledby="headline">
         <div class="intro">
           <div class="intro-copy">
-            <div class="edition"><b></b> DESIGN.MD COLLECTION</div>
             <h1 id="headline">品牌设计风格库</h1>
-            <p>探索 <strong class="total"></strong> 套设计图鉴，先看组件和配色，再深入布局、间距与字体。</p>
+            <strong class="total"></strong>
           </div>
-          <div id="fan" aria-hidden="true"></div>
+          <div class="edFormats">
+            <div role="group" aria-label="排列方式">
+              <button data-layout="edit" aria-pressed="true"><i data-icon="layers"></i>杂志</button>
+              <button data-layout="even" aria-pressed="false"><i data-icon="grid"></i>等宽</button>
+            </div>
+            <button id="componentMode" aria-pressed="false"><i data-icon="contrast"></i>组件视图</button>
+          </div>
         </div>
         <section class="toolbar" aria-label="筛选风格">
           <label class="search"
@@ -79,9 +86,9 @@
             <div class="dropdowns">
               <label class="select source-filter">
                 <i data-icon="layers"></i>
-                <select id="source" aria-label="预览参数来源">
-                  <option value="">全部来源</option>
-                  <option value="measured">官网实测</option>
+                <select id="source" aria-label="规范读取方式">
+                  <option value="">全部规范</option>
+                  <option value="measured">在线原文</option>
                   <option value="bundled">内置规范</option>
                 </select>
                 <i data-icon="down"></i>
@@ -143,10 +150,8 @@
                 <button class="copyRule" data-copy="prompt"><i data-icon="copy"></i>复制指令</button>
               </div>
               <div id="origin" hidden>
-                <span id="measuredNote"></span>
-                <a id="official" rel="noopener noreferrer" target="_blank"></a>
                 <a id="reference" rel="noopener noreferrer" target="_blank"
-                  >上游原文 <i data-icon="out"></i
+                  >查看原文 <i data-icon="out"></i
                 ></a>
               </div>
               <article id="sample" class="skin">
@@ -223,7 +228,7 @@
               </article>
               <div class="bottom-actions">
                 <a class="upstream" id="fullDoc" hidden target="_blank" rel="noopener noreferrer"
-                  ><i data-icon="out"></i>上游 DESIGN.md</a
+                  ><i data-icon="out"></i>DESIGN.md</a
                 >
                 <button data-copy="markdown"><i data-icon="copy"></i>复制 DESIGN.md</button
                 ><button data-copy="skill"><i data-icon="terminal"></i>复制 Skill 命令</button>
@@ -234,11 +239,21 @@
       </section>
     </main>
     <footer class="wrap">
-      <span>本页仅作设计体系学习与参数化样式参考，各品牌名称及商标归原权利人所有</span
-      ><a href="https://github.com/OasisAtlas/design-atlas#sources" target="_blank" rel="noopener"
-        >来源与许可 ↗</a
-      >
+      <span>本页仅作设计体系学习与参数化样式参考，各品牌名称及商标归原权利人所有</span>
     </footer>
+    <dialog id="reader" aria-labelledby="readerTitle">
+      <header>
+        <h2 id="readerTitle"></h2>
+        <button aria-label="上一张" data-step="-1"><i data-icon="back"></i></button
+        ><button aria-label="下一张" data-step="1"><i data-icon="right"></i></button
+        ><button id="exitReader" aria-label="关闭预览"><i data-icon="close"></i></button>
+      </header>
+      <div class="edFrame" aria-hidden="true" lang="en"></div>
+      <footer>
+        <a id="openGuide">设计图鉴 <i data-icon="right"></i></a
+        ><a id="openSkin">实时换肤 <i data-icon="out"></i></a>
+      </footer>
+    </dialog>
     <div id="overlay" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
         <button id="close" aria-label="关闭"><i data-icon="close"></i></button>
@@ -254,10 +269,6 @@
             <code id="usage"></code
             ><button data-copy="invoke" aria-label="复制示例"><i data-icon="copy"></i></button>
           </div>
-          <p>
-            84 份规范可离线使用。另 50 份仅在选中后读取 GitHub 原文。手动安装请保留
-            SKILL.md、brands、sources.json、scripts 和来源许可。
-          </p>
         </div>
         <div id="manual" hidden>
           <p>当前浏览器限制了剪贴板访问，请长按或全选复制。</p>

@@ -1,0 +1,13 @@
+{
+  "url": "https://basecamp.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Graphik",
+    "fontSize": "48.4052px",
+    "fontWeight": "800",
+    "letterSpacing": "-1.27064px"
+  }
+}

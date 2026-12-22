@@ -1,0 +1,22 @@
+{
+  "url": "https://www.intercom.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "Saans",
+    "fontSize": "64px",
+    "fontWeight": "400",
+    "letterSpacing": "-2.4px"
+  },
+  "button": {
+    "backgroundColor": "#111111",
+    "textColor": "#ffffff",
+    "rounded": "4px",
+    "fontFamily": "Saans",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "letterSpacing": "normal"
+  }
+}

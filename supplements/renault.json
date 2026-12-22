@@ -1,0 +1,22 @@
+{
+  "url": "https://www.renault.fr/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "heading": {
+    "fontFamily": "NouvelR",
+    "fontSize": "56px",
+    "fontWeight": "700",
+    "letterSpacing": "normal"
+  },
+  "button": {
+    "backgroundColor": "#ffffff",
+    "textColor": "#000000",
+    "rounded": "4px",
+    "fontFamily": "NouvelR",
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "letterSpacing": "normal"
+  }
+}

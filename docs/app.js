@@ -33,62 +33,10 @@
   }
   all("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon)));
   const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("");
-  // An original paper swatch deck for the gallery masthead, separate from the brand palettes.
-  function deck() {
-    const colors = [
-      "#ffcc44",
-      "#ff9d23",
-      "#ff682f",
-      "#f54442",
-      "#ef688f",
-      "#e99cda",
-      "#ad90f3",
-      "#8467ed",
-      "#5255d9",
-      "#3878eb",
-      "#58aeef",
-      "#5acbbd",
-      "#22ac86",
-    ];
-    return `<svg viewBox="0 0 480 160" aria-hidden="true">
-    <defs><linearGradient id="paper"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".11"/></linearGradient>
-    <filter id="paper-shadow" x="-40%" y="-30%" width="180%" height="170%"><feDropShadow dx="-1" dy="3" stdDeviation="3.4" flood-opacity=".14"/></filter></defs>
-    <path stroke="#bdbeb9" fill="none" d="M4 18h10m-5-5v10M466 18h10m-5-5v10M4 144h10m-5-5v10M466 144h10m-5-5v10"/>
-    ${colors
-      .map((col, i) => {
-        const t = (i - 6) / 6;
-        return `<g transform="translate(${242 + 28 * t * 6} ${70 + 22 * t * t - 4 * t}) rotate(${t * 30 + 3})">
-       <rect x="-36" y="-54" width="72" height="108" fill="#fff" rx="5" filter="url(#paper-shadow)"/>
-       <path fill="${col}" d="M-36 30v-79q0-5 5-5h62q5 0 5 5v79Z"/>
-       <path fill="url(#paper)" d="M-36 30v-79q0-5 5-5h62q5 0 5 5v79Z"/>
-       <path stroke="#242522" stroke-width="2.8" d="M-29 39h14"/><path stroke="#a1a19d" d="M-29 45h19"/><circle cx="26" cy="42" r="3.4" fill="#e6e6e3" stroke="#c6c6c1" stroke-width=".7"/>
-      </g>`;
-      })
-      .join("")}</svg>`;
-  }
-  $("#fan").innerHTML = deck();
-
-  const order = [
-    "stripe",
-    "linear.app",
-    "claude",
-    "figma",
-    "spotify",
-    "airbnb",
-    "github",
-    "arc",
-    "ghost",
-    "dribbble",
-    "apple",
-    "cursor",
-    "framer",
-    "notion",
-    "mistral.ai",
-    "wise",
-    "vercel",
-    "tesla",
-    "sentry",
-  ];
+  const order =
+    "stripe linear.app claude figma apple spotify airbnb ghost arc nike wise cursor mistral.ai notion tesla sentry github dribbble dji miro resend clay vercel shopify superhuman raycast starbucks framer cal mercury".split(
+      " ",
+    );
   const rank = (item) => (order.includes(item.id) ? order.indexOf(item.id) : order.length);
   const data = window.ATLAS.slice().sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "en"));
   const byId = new Map(data.map((b) => [b.id, b]));
@@ -159,20 +107,95 @@
       .join("");
   }
 
+  const wall = $("#wall"),
+    reader = $("#reader");
+  let components = false,
+    gallery = [],
+    index = 0;
+  function cover(b, place = "wall") {
+    return components
+      ? window.atlasCover(b, window.ATLAS_SPECS[b.id]).replaceAll("wash-" + b.id, place + "-wash-" + b.id)
+      : window.atlasEdition(b, place);
+  }
+  function arrange() {
+    const plan = [
+      [13, 11],
+      [9, 8, 7],
+      [12, 12],
+      [11, 13],
+      [8, 8, 8],
+      [8, 8, 8],
+      [8, 8, 8],
+    ];
+    const cards = [...wall.children];
+    let i = 0,
+      row = 0;
+    while (i < cards.length) {
+      let spans = plan[row++ % plan.length];
+      const n = cards.length - i;
+      if (n === 1) spans = [12];
+      else if (n === 2 || n === 4) spans = [12, 12];
+      else if (n === 3) spans = [8, 8, 8];
+      for (const span of spans) {
+        const el = cards[i++];
+        el.style.setProperty("--span", span);
+        el.style.setProperty(
+          "--ht",
+          spans.length === 3 ? (span === 8 && spans[0] === 8 ? "21.95cqw" : "23.8cqw") : "30cqw",
+        );
+      }
+    }
+  }
+  function focusCover(step) {
+    index = (index + step + gallery.length) % gallery.length;
+    const b = gallery[index],
+      frame = $("#reader .edFrame");
+    $("#readerTitle").textContent = b.name;
+    $("#openGuide").href = "#guide/" + b.id;
+    $("#openSkin").href = "#preview/" + b.id;
+    for (const button of all("[data-step]")) button.hidden = gallery.length < 2;
+    skin(frame, b);
+    frame.innerHTML = cover(b, "reader");
+    reader.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+    if (!reader.open) reader.showModal();
+  }
+  reader.onclick = (e) => {
+    const step = e.target.closest("[data-step]");
+    if (step) focusCover(+step.dataset.step);
+    if (e.target.closest("a,#exitReader") || e.target === reader) reader.close();
+  };
+  reader.onkeydown = (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") focusCover(e.key === "ArrowLeft" ? -1 : 1);
+    e.stopPropagation();
+  };
+  window.addEventListener("hashchange", () => {
+    if (reader.open) reader.close();
+  });
+  for (const btn of all(".edFormats [data-layout]"))
+    btn.onclick = () => {
+      wall.dataset.layout = btn.dataset.layout;
+      for (const b of all(".edFormats [data-layout]")) b.setAttribute("aria-pressed", b === btn);
+    };
+  if (!CSS.supports("width", "1cqw")) $("#componentMode").hidden = true;
+  wall.dataset.layout = "edit";
+  $("#componentMode").onclick = (e) => {
+    components = !components;
+    e.currentTarget.setAttribute("aria-pressed", components);
+    for (const el of wall.children) el.querySelector(".mini").innerHTML = cover(byId.get(el.dataset.brand));
+  };
   function card(b) {
-    const [, usage, title, lead] = b.example;
-    const [template, tip] = b.cover;
+    const [, usage] = b.example;
+    const [template] = b.cover;
     const el = document.createElement("article");
     el.dataset.brand = b.id;
     el.className = "card";
     const ref =
       b.source === "measured"
-        ? `<a class="upstream" href="${esc(b.upstream)}" target="_blank" rel="noopener noreferrer" aria-label="查看 ${esc(b.name)} 上游 DESIGN.md" title="官网 CSS 实测 · 查看上游原文">${icon("out")}原文</a>`
+        ? `<a class="upstream" href="${esc(b.upstream)}" target="_blank" rel="noopener noreferrer" aria-label="查看 ${esc(b.name)} 上游 DESIGN.md" title="查看 DESIGN.md">${icon("out")}原文</a>`
         : `<button data-copy="markdown" aria-label="复制 ${esc(b.name)} DESIGN.md 原文" title="复制 DESIGN.md 原文">${icon("copy")}规范</button>`;
-    el.innerHTML = `<a class="skin mini" data-cover="${template}" href="#guide/${b.id}" aria-label="打开 ${esc(b.name)} 设计图鉴" title="${esc(lead)}">
-    <span class="screenTitle">${esc(title)}</span>${window.atlasCover(b, window.ATLAS_SPECS[b.id])}</a>
+    el.innerHTML = `<a class="mini edFrame" lang="en" data-cover="${template}" href="#guide/${b.id}" aria-label="打开 ${esc(b.name)} 设计图鉴" >${cover(b)}</a><button class="zoom" aria-label="放大 ${esc(b.name)}" data-do="zoom">${icon("out")}</button>
     <a class="card-guide" href="#guide/${b.id}"><div class="metadata"><h2>${esc(b.name)}</h2>${icon(b.theme)}<span class="tag">${esc(usage)}</span><div class="pal">${swatches(b)}</div></div>
-    <p class="coverTip">${esc(tip)}</p><div class="discover"><span>${b.counts[2]} 个组件${b.source === "measured" ? "样本" : "与状态"} · ${b.counts[1]} 个色彩角色</span><b>设计图鉴 ${icon("right")}</b></div></a>
+</a>
     <div class="actions">
       ${ref}
       <button data-copy="prompt" aria-label="复制 ${esc(b.name)} 重做指令" title="复制重做页面指令">${icon("prompt")}指令</button>
@@ -218,6 +241,8 @@
     const fragment = document.createDocumentFragment();
     results.slice($("#wall").childElementCount, shown).forEach((b) => fragment.appendChild(card(b)));
     $("#wall").appendChild(fragment);
+    gallery = results;
+    arrange();
     $("#matches").hidden = !(q || theme || scene || source);
     $("#matches span").textContent = `匹配 ${results.length} 套风格`;
     $("#filters span").textContent = [scene, theme, source].filter(Boolean).length || "";
@@ -259,12 +284,9 @@
     const measured = target.source === "measured";
     $("#origin").hidden = $("#fullDoc").hidden = !measured;
     if (measured) {
-      $("#measuredNote").textContent = `官网 CSS 实测 · ${b.sample.capturedAt.slice(0, 10)}`;
-      $("#official").href = b.sample.url;
-      $("#official").innerHTML = esc(b.sample.section) + " " + icon("out");
       $("#reference").href = $("#fullDoc").href = b.upstream;
     } else {
-      for (const id of ["#official", "#reference", "#fullDoc"]) $(id).removeAttribute("href");
+      for (const id of ["#reference", "#fullDoc"]) $(id).removeAttribute("href");
     }
     $("#colors").innerHTML = swatches(target, true);
     $("#sample").classList.toggle("baseline", target === baseline);
@@ -438,6 +460,13 @@
     if (d.do === "more") {
       limit += 18;
       render(true);
+    }
+    if (d.do === "zoom") {
+      if (!reader.showModal) location.hash = "guide/" + b.id;
+      else {
+        index = gallery.indexOf(b);
+        focusCover(0);
+      }
     }
     if (d.do === "try") location.hash = "preview/" + b.id;
     if (d.do === "back") location.hash = "library";

@@ -1,0 +1,16 @@
+{
+  "url": "https://slack.com/",
+  "viewport": [
+    1400,
+    900
+  ],
+  "button": {
+    "backgroundColor": "#730394",
+    "textColor": "#ffffff",
+    "rounded": "4px",
+    "fontFamily": "Salesforce-Sans",
+    "fontSize": "14px",
+    "fontWeight": "700",
+    "letterSpacing": "0.798px"
+  }
+}
