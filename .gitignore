@@ -1,0 +1,7 @@
+.DS_Store
+.runtime/
+local/
+release/
+__pycache__/
+*.py[cod]
+.ruff_cache/

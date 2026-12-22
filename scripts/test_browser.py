@@ -1,0 +1,139 @@
+"""Optional end-to-end checks: python -m pip install playwright && python -m playwright install chromium webkit"""
+
+import argparse
+import json
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = json.loads((ROOT / "docs/data.json").read_text(encoding="utf8"))
+
+
+def run(browser, width):
+    page = browser.new_page(viewport={"width": width, "height": 860})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_default_timeout(5000)
+    # Clipboard spy avoids overwriting the operator's system clipboard.
+    page.add_init_script(
+        """Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.lastCopy=t}}})"""
+    )
+    page.goto((ROOT / "docs/index.html").as_uri())
+    page.wait_for_function("window.ATLAS_MD && document.querySelector('.card')")
+    page.click("#install")
+    page.click('[data-copy="install"]')
+    assert "skills add" in page.evaluate("lastCopy")
+    page.keyboard.press("Escape")
+    if width <= 800:
+        assert not page.is_visible("#options")
+        page.click("#filters")
+    page.click('[data-scene="工具软件"]')
+    page.select_option("#theme", "dark")
+    page.fill("#query", "LINEAR")
+    assert page.locator(".card").count() == 1
+    assert page.get_attribute(".card", "data-brand") == "linear.app"
+    page.fill("#query", "__missing__")
+    assert page.is_visible("#empty")
+    page.click('[data-do="reset"]')
+    page.fill("#query", "#533afd")
+    assert page.is_visible('[data-brand="stripe"]')
+    page.click('[data-do="reset"]')
+    if width <= 800:
+        page.click("#filters")
+    while page.is_visible("#more button"):
+        page.click("#more button")
+    assert page.locator(".card").count() == len(DATA)
+    issues = page.evaluate("""async () => {
+      const issues=[];
+      for (const card of document.querySelectorAll('.card')) {
+        const id=card.dataset.brand;
+        const b=ATLAS.find(b=>b.id===id);
+        const mini=card.querySelector('.mini');
+        if (!mini.innerText.trim() || mini.clientHeight<100 || mini.getBoundingClientRect().width<200 ||
+            mini.style.getPropertyValue('--accent')!==b.palette.accent ||
+            card.scrollWidth>card.clientWidth+1 || card.querySelector('.metadata h2').offsetHeight>55 ||
+            card.querySelectorAll('.pal b').length!==6) issues.push(['layout',id,card.scrollWidth,card.clientWidth]);
+        for (const btn of card.querySelectorAll('[data-copy]')){
+          window.lastCopy='';
+          btn.click();
+          await Promise.resolve();
+          const ok = btn.dataset.copy==='markdown' ? lastCopy===ATLAS_MD[id] :
+            btn.dataset.copy==='prompt' ? lastCopy.includes('brands/'+id+'/DESIGN.md') :
+            lastCopy.includes('skills add') && lastCopy.includes(b.name);
+          if(!ok||!document.querySelector('#toast').textContent.includes('已复制')) issues.push(['copy',id,btn.dataset.copy]);
+        }
+      }
+      if(document.documentElement.scrollWidth>innerWidth) issues.push(['wall',innerWidth,document.documentElement.scrollWidth]);
+      return issues;
+    }""")
+    assert not issues, issues[:10]
+    page.locator('[data-brand="stripe"] .try').click()
+    page.wait_for_selector("#sample")
+    if width <= 800:
+        page.click("#pickerBtn")
+    page.fill("#find", "claude")
+    page.click("#list button[data-id=claude]")
+    assert page.inner_text("#selected") == "Claude"
+    page.click(".switch")
+    assert page.is_visible("#sample.baseline")
+    page.click(".switch")
+    assert page.inner_text("#selected") == "Claude"
+    page.click("#colors button:last-child")
+    assert page.evaluate("lastCopy") == "#cc785c"
+    page.click('[data-plan="团队版"]')
+    page.fill("#join input", "demo@example.com")
+    page.click("#join button")
+    assert "未发送" in page.inner_text("#feedback")
+    if width <= 800:
+        page.click("#pickerBtn")
+    page.fill("#find", "")
+    assert page.locator("#list button").count() == len(DATA)
+    # Avoid history rate limits in WebKit during the synchronous 134-switch stress test.
+    issues = page.evaluate("""() => {
+      const problems=[], orig=history.replaceState;
+      history.replaceState=()=>{};
+      for(const btn of document.querySelectorAll('#list button')){
+        const b=ATLAS.find(x=>x.id===btn.dataset.id);
+        btn.click();
+        const stage=document.querySelector('#sample');
+        const style=getComputedStyle(stage);
+        if(document.querySelector('#selected').textContent!==b.name ||
+           document.querySelectorAll('#colors button').length!==6 ||
+           !Object.entries(b.palette).every(([k,v])=>style.getPropertyValue('--'+k).trim()===v) ||
+           style.getPropertyValue('--radius').trim()!==b.radius ||
+           document.documentElement.scrollWidth>innerWidth ||
+           stage.scrollWidth>stage.clientWidth+1) problems.push(['skin',b.id,stage.scrollWidth,stage.clientWidth]);
+        for(const el of stage.querySelectorAll('button,.hero-text,.surface,form,.sample-nav,.stat,.plans')) {
+          if(el.scrollWidth>el.clientWidth+1) problems.push([b.id,el.className,el.scrollWidth,el.clientWidth]);
+        }
+      }
+      history.replaceState=orig;
+      return problems;
+    }""")
+    assert not issues, issues[:12]
+    page.click(".back")
+    page.wait_for_selector("#library")
+    assert not errors, errors
+    page.close()
+    print(
+        f"{width}px · {len(DATA)} cards, {len(DATA) * 3} copy actions, {len(DATA)} skins OK",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--engine", choices=["chromium", "webkit", "both"], default="both"
+    )
+    engine_name = parser.parse_args().engine
+    with sync_playwright() as p:
+        for engine in (p.chromium, p.webkit):
+            if engine_name not in ("both", engine.name):
+                continue
+            print(engine.name, flush=True)
+            browser = engine.launch(headless=True)
+            for width in [390, 1440]:
+                run(browser, width)
+            browser.close()

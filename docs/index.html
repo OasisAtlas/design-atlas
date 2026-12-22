@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fafaf8" />
+    <title>Design Atlas · 品牌设计风格库</title>
+    <meta
+      name="description"
+      content="用真实 DESIGN.md 参数预览界面，在同一个页面上切换设计风格，一键复制给 AI。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./atlas-data.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap top">
+        <a class="wordmark" href="#library" aria-label="Design Atlas 首页">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 23l14-7 14 7-14 7z" />
+            <path fill="#fafaf8" d="M0 18l16-8 16 8-16 8z" />
+            <path d="M2 16l14-7 14 7-14 7z" />
+            <path fill="#fafaf8" d="M0 11l16-8 16 8-16 8z" />
+            <path fill="#fa5728" d="M2 9l14-7 14 7-14 7z" />
+          </svg>
+          Design Atlas
+        </a>
+        <nav class="views" aria-label="主导航">
+          <a href="#library" id="libraryLink" aria-current="page"><i data-icon="grid"></i>风格库</a>
+          <a href="#preview/stripe" id="previewLink"><i data-icon="layers"></i>实时换肤</a>
+        </nav>
+        <div class="top-actions">
+          <a class="git" href="https://github.com/OasisAtlas/design-atlas" target="_blank" rel="noopener"
+            >GitHub<i data-icon="out"></i
+          ></a>
+          <button class="black" id="install"><i data-icon="terminal"></i>安装 Skill</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>请启用 JavaScript 以渲染本地设计规范。</noscript>
+      <section id="library" aria-labelledby="headline">
+        <div class="intro">
+          <div class="intro-copy">
+            <div class="edition"><b></b> DESIGN.MD COLLECTION</div>
+            <h1 id="headline">品牌设计风格库</h1>
+            <p>探索 <strong class="total"></strong> 套品牌设计规范，实时预览，一键复制给 AI。</p>
+          </div>
+          <div id="fan" aria-hidden="true"></div>
+        </div>
+        <section class="toolbar" aria-label="筛选风格">
+          <label class="search"
+            ><i data-icon="search"></i
+            ><input
+              id="query"
+              type="search"
+              autocomplete="off"
+              placeholder="搜索品牌、字体或色值"
+              aria-label="搜索品牌、字体或色值"
+            /><kbd>/</kbd></label
+          >
+          <button id="filters" aria-expanded="false" aria-controls="options">
+            <i data-icon="sliders"></i>筛选<span></span>
+          </button>
+          <div id="options">
+            <div id="scenes" role="group" aria-label="应用场景">
+              <button data-scene="" aria-pressed="true">全部场景</button>
+              <button data-scene="工具软件" aria-pressed="false">工具软件</button>
+              <button data-scene="内容展示" aria-pressed="false">内容展示</button>
+              <button data-scene="生活消费" aria-pressed="false">生活消费</button>
+            </div>
+            <label class="select"
+              ><i data-icon="contrast"></i
+              ><select id="theme" aria-label="亮暗主题">
+                <option value="">全部主题</option>
+                <option value="light">亮色主题</option>
+                <option value="dark">暗色主题</option></select
+              ><i data-icon="down"></i
+            ></label>
+          </div>
+        </section>
+        <div id="matches" hidden>
+          <span role="status"></span><button data-do="reset">清除筛选</button>
+        </div>
+        <div class="wall" id="wall"></div>
+        <div id="empty" hidden>没有匹配的风格，请换个关键词或清除筛选。</div>
+        <div id="more">
+          <button data-do="more">加载更多<i data-icon="down"></i></button><span></span>
+        </div>
+      </section>
+      <section id="preview" hidden aria-label="实时换肤">
+        <div class="worktop">
+          <button class="back" data-do="back"><i data-icon="back"></i>返回风格库</button>
+          <label class="switch"
+            ><input type="checkbox" id="compare" /><span></span>对比基准：默认 AI 蓝紫模板脸</label
+          >
+        </div>
+        <div class="studio">
+          <aside id="picker">
+            <button id="pickerBtn" aria-controls="choices" aria-expanded="false">
+              <b></b>切换品牌<i data-icon="down"></i>
+            </button>
+            <div id="choices">
+              <label class="search"
+                ><i data-icon="search"></i
+                ><input
+                  type="search"
+                  autocomplete="off"
+                  id="find"
+                  placeholder="搜索品牌"
+                  aria-label="搜索切换品牌"
+              /></label>
+              <div id="list" role="group" aria-label="选择品牌"></div>
+            </div>
+          </aside>
+          <div class="stage">
+            <div class="params">
+              <div class="parameters" aria-live="polite">
+                <h2 id="selected"></h2>
+                <span id="metrics"></span>
+              </div>
+              <div id="colors"></div>
+              <button class="copyRule" data-copy="prompt"><i data-icon="copy"></i>复制指令</button>
+            </div>
+            <article id="sample" class="skin">
+              <div class="sample-nav">
+                <b>Forma<span>.</span></b>
+                <button data-jump="activity">工作概览</button><button data-jump="plans">价格</button>
+                <button class="secondary" data-jump="join">加入体验<i data-icon="out"></i></button>
+              </div>
+              <section class="hero">
+                <div class="hero-text">
+                  <small><em></em> FORMA STUDIO</small>
+                  <h2>让项目进展<br />一目了然。</h2>
+                  <p>
+                    把任务、反馈和交付节点放在一张时间表上，<br class="wide" />让团队知道下一步该做什么。
+                  </p>
+                  <div>
+                    <button class="primary" data-jump="join">创建工作区<i data-icon="right"></i></button
+                    ><button class="secondary" data-jump="plans">查看定价</button>
+                  </div>
+                </div>
+                <div class="dashboard surface">
+                  <div class="dash-top">项目进度<span>本周</span></div>
+                  <strong>76<small>%</small></strong>
+                  <div id="graph"></div>
+                  <div class="days">
+                    <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span
+                    ><span>六</span><span>日</span>
+                  </div>
+                </div>
+              </section>
+              <section class="activity" id="activity">
+                <div class="tasks surface">
+                  <h3>近期交付</h3>
+                  <div><i data-icon="done"></i>整理访谈笔记<small>周一</small></div>
+                  <div><i data-icon="done"></i>评审移动端原型<small>周三</small></div>
+                  <div><i data-icon="clock"></i>发布测试版本<small>周五</small></div>
+                </div>
+                <div class="stat">
+                  <span>本月完成</span><strong>128</strong>
+                  <p>比上个月多完成 21 项任务</p>
+                </div>
+              </section>
+              <section id="plans">
+                <h3>选择适合你的方案</h3>
+                <div class="plans">
+                  <section class="surface">
+                    <h4>个人版</h4>
+                    <strong>¥0</strong> / 月
+                    <p>1 个工作区，管理 3 个项目</p>
+                    <button class="secondary" data-plan="个人版">免费开始</button>
+                  </section>
+                  <section class="surface">
+                    <h4>团队版</h4>
+                    <strong>¥39</strong> / 月
+                    <p>不限项目数量，支持成员协作</p>
+                    <button class="primary" data-plan="团队版">
+                      试用团队版<i data-icon="right"></i>
+                    </button>
+                  </section>
+                </div>
+              </section>
+              <section id="join">
+                <h3>加入产品体验</h3>
+                <p id="planNote">仅作表单演示，不会提交或保存邮箱。</p>
+                <form>
+                  <input
+                    aria-label="邮箱"
+                    type="email"
+                    placeholder="name@example.com"
+                    required
+                    autocomplete="off"
+                  /><button class="primary">申请体验</button>
+                </form>
+                <p id="feedback" role="status"></p>
+              </section>
+            </article>
+            <div class="bottom-actions">
+              <button data-copy="markdown"><i data-icon="copy"></i>复制 DESIGN.md</button
+              ><button data-copy="skill"><i data-icon="terminal"></i>复制 Skill 命令</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>本页仅作设计体系学习与参数化样式参考，各品牌名称及商标归原权利人所有</span
+      ><a href="./LICENSE-VoltAgent.txt">来源与许可 ↗</a>
+    </footer>
+    <div id="overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <button id="close" aria-label="关闭"><i data-icon="close"></i></button>
+        <h2 id="dialogTitle">安装 Design Atlas</h2>
+        <div id="guide">
+          <p>在项目目录的终端中运行，按提示选择你的 AI 客户端。</p>
+          <div class="snippet">
+            <code id="command"></code
+            ><button data-copy="install" aria-label="复制安装命令"><i data-icon="copy"></i></button>
+          </div>
+          <p>安装后，在客户端输入品牌或场景。例如</p>
+          <div class="snippet">
+            <code id="usage"></code
+            ><button data-copy="invoke" aria-label="复制示例"><i data-icon="copy"></i></button>
+          </div>
+          <p>也可以把仓库的 SKILL.md 和 brands 文件夹一起放进客户端的技能目录。</p>
+        </div>
+        <div id="manual" hidden>
+          <p>当前浏览器限制了剪贴板访问，请长按或全选复制。</p>
+          <textarea readonly aria-label="待复制内容"></textarea>
+        </div>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
