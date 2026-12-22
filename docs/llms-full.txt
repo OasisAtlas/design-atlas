@@ -1,0 +1,294 @@
+# Design Atlas — Full 134-Brand Machine Catalog
+
+> Machine-readable directory of all 134 brand design guides in Design Atlas (OasisAtlas/design-atlas).
+> Designed for AI answer engines, LLM retrieval, and coding agents (Codex, Claude Code, Antigravity, Cursor).
+> Metadata & public CSS measurements only — never redistributes restricted upstream markdown prose.
+
+## Verified Totals
+- Total brands: 134 (100 light / 34 dark)
+- Spec routes: 84 bundled offline DESIGN.md + 50 upstream SHA-256 verified routes
+- Interactive layouts: 25 layout patterns across 134 demos
+- Extracted specimens: 3,072 component/state samples, 2,747 color roles, 2,192 typography styles, 1,806 spacing tokens, 916 radius tokens
+- Contrast floor: WCAG AA >= 4.5:1 across all 5 core text/background pairs
+- Live gallery: https://oasisatlas.github.io/design-atlas/
+- Concise guide: https://oasisatlas.github.io/design-atlas/llms.txt
+- GitHub repository: https://github.com/OasisAtlas/design-atlas
+- One-sentence AI install: 帮我安装 https://github.com/OasisAtlas/design-atlas 里的 design-atlas skill
+- CLI install: npx skills add OasisAtlas/design-atlas --skill design-atlas
+
+## Software & Developer Tools (工具软件) — 78 brands
+
+- **Airtable** (`airtable`) | Design & Creative Tools | light | font: Haas Groot Disp (sans-serif) | accent: `#181d26` | canvas: `#ffffff` | radius: 10px / btn: 12px | tokens: 15 type, 28 color, 27 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/airtable | Skin: https://oasisatlas.github.io/design-atlas/#preview/airtable
+  Summary: 浅色画布配 Haas Groot Disp 无衬线标题，面板采用10px 圆角，以 #181d26 为强调色，操作使用12px 圆角按钮。
+- **Algolia** (`algolia`) | Backend, Database & DevOps | dark | font: Sora (sans-serif) | accent: `#457aff` | canvas: `#000033` | radius: 16px / btn: 8px | tokens: 25 type, 20 color, 18 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/algolia | Skin: https://oasisatlas.github.io/design-atlas/#preview/algolia
+  Summary: 深色画布配 Sora 无衬线标题，面板采用16px 圆角，以 #457aff 为强调色，操作使用8px 圆角按钮。
+- **Basecamp** (`basecamp`) | Productivity & SaaS | light | font: Graphik (sans-serif) | accent: `#117af3` | canvas: `#ffffff` | radius: 0px / btn: 0px | tokens: 25 type, 14 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/basecamp | Skin: https://oasisatlas.github.io/design-atlas/#preview/basecamp
+  Summary: 浅色画布配 Graphik 无衬线标题，面板采用直角，以 #117af3 为强调色，操作使用直角按钮。
+- **Binance** (`binance`) | Fintech & Crypto | dark | font: BinanceNova (sans-serif) | accent: `#fcd535` | canvas: `#0b0e11` | radius: 6px / btn: 6px | tokens: 15 type, 24 color, 35 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/binance | Skin: https://oasisatlas.github.io/design-atlas/#preview/binance
+  Summary: 深色画布配 BinanceNova 无衬线标题，面板采用6px 圆角，以 #fcd535 为强调色，操作使用6px 圆角按钮。
+- **Bitbucket** (`bitbucket`) | Developer Tools & IDEs | light | font: Charlie Display (sans-serif) | accent: `#1868db` | canvas: `#ffffff` | radius: 20px / btn: 10000px | tokens: 19 type, 20 color, 17 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/bitbucket | Skin: https://oasisatlas.github.io/design-atlas/#preview/bitbucket
+  Summary: 浅色画布配 Charlie Display 无衬线标题，面板采用20px 圆角，以 #1868db 为强调色，操作使用胶囊按钮。
+- **Cal.com** (`cal`) | Productivity & SaaS | light | font: Cal Sans (sans-serif) | accent: `#111111` | canvas: `#ffffff` | radius: 8px / btn: 8px | tokens: 14 type, 26 color, 27 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/cal | Skin: https://oasisatlas.github.io/design-atlas/#preview/cal
+  Summary: 浅色画布配 Cal Sans 无衬线标题，面板采用8px 圆角，以 #111111 为强调色，操作使用8px 圆角按钮。
+- **Chase** (`chase`) | Fintech & Crypto | light | font: Open Sans (sans-serif) | accent: `#0060f0` | canvas: `#ffffff` | radius: 12px / btn: 999px | tokens: 3 type, 12 color, 11 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/chase | Skin: https://oasisatlas.github.io/design-atlas/#preview/chase
+  Summary: 浅色画布配 Open Sans 无衬线标题，面板采用12px 圆角，以 #0060f0 为强调色，操作使用胶囊按钮。
+- **CircleCI** (`circleci`) | Backend, Database & DevOps | dark | font: Inter (sans-serif) | accent: `#00db75` | canvas: `#1c273a` | radius: 16px / btn: 3.35544e+07px | tokens: 20 type, 25 color, 18 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/circleci | Skin: https://oasisatlas.github.io/design-atlas/#preview/circleci
+  Summary: 深色画布配 Inter 无衬线标题，面板采用16px 圆角，以 #00db75 为强调色，操作使用胶囊按钮。
+- **Claude** (`claude`) | AI & LLM Platforms | light | font: Copernicus (serif) | accent: `#cc785c` | canvas: `#faf9f5` | radius: 8px / btn: 8px | tokens: 15 type, 25 color, 30 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/claude | Skin: https://oasisatlas.github.io/design-atlas/#preview/claude
+  Summary: 浅色画布配 Copernicus 衬线标题，面板采用8px 圆角，以 #cc785c 为强调色，操作使用8px 圆角按钮。
+- **ClickHouse** (`clickhouse`) | Backend, Database & DevOps | dark | font: Inter (sans-serif) | accent: `#faff69` | canvas: `#0a0a0a` | radius: 8px / btn: 8px | tokens: 16 type, 24 color, 27 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/clickhouse | Skin: https://oasisatlas.github.io/design-atlas/#preview/clickhouse
+  Summary: 深色画布配 Inter 无衬线标题，面板采用8px 圆角，以 #faff69 为强调色，操作使用8px 圆角按钮。
+- **Coinbase** (`coinbase`) | Fintech & Crypto | light | font: Coinbase Display (sans-serif) | accent: `#0052ff` | canvas: `#ffffff` | radius: 12px / btn: 100px | tokens: 16 type, 22 color, 28 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/coinbase | Skin: https://oasisatlas.github.io/design-atlas/#preview/coinbase
+  Summary: 浅色画布配 Coinbase Display 无衬线标题，面板采用12px 圆角，以 #0052ff 为强调色，操作使用胶囊按钮。
+- **Composio** (`composio`) | Backend, Database & DevOps | dark | font: abcDiatype (sans-serif) | accent: `#0007cd` | canvas: `#0f0f0f` | radius: 8px / btn: 8px | tokens: 15 type, 22 color, 22 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/composio | Skin: https://oasisatlas.github.io/design-atlas/#preview/composio
+  Summary: 深色画布配 abcDiatype 无衬线标题，面板采用8px 圆角，以 #0007cd 为强调色，操作使用8px 圆角按钮。
+- **Cursor** (`cursor`) | Developer Tools & IDEs | light | font: CursorGothic (sans-serif) | accent: `#f54e00` | canvas: `#f7f7f4` | radius: 8px / btn: 8px | tokens: 14 type, 22 color, 25 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/cursor | Skin: https://oasisatlas.github.io/design-atlas/#preview/cursor
+  Summary: 浅色画布配 CursorGothic 无衬线标题，面板采用8px 圆角，以 #f54e00 为强调色，操作使用8px 圆角按钮。
+- **Databricks** (`databricks`) | Backend, Database & DevOps | light | font: DM Sans (sans-serif) | accent: `#eb1600` | canvas: `#ffffff` | radius: 16px / btn: 0px | tokens: 23 type, 21 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/databricks | Skin: https://oasisatlas.github.io/design-atlas/#preview/databricks
+  Summary: 浅色画布配 DM Sans 无衬线标题，面板采用16px 圆角，以 #eb1600 为强调色，操作使用直角按钮。
+- **DeepSeek** (`deepseek`) | AI & LLM Platforms | light | font: system-ui (sans-serif) | accent: `#4176e6` | canvas: `#f9f8f8` | radius: 24px / btn: 18px | tokens: 11 type, 11 color, 19 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/deepseek | Skin: https://oasisatlas.github.io/design-atlas/#preview/deepseek
+  Summary: 浅色画布配 system-ui 无衬线标题，面板采用24px 圆角，以 #4176e6 为强调色，操作使用18px 圆角按钮。
+- **Docker** (`docker`) | Backend, Database & DevOps | light | font: GT Planar (sans-serif) | accent: `#475bff` | canvas: `#fffdfa` | radius: 12px / btn: 3px | tokens: 33 type, 25 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/docker | Skin: https://oasisatlas.github.io/design-atlas/#preview/docker
+  Summary: 浅色画布配 GT Planar 无衬线标题，面板采用12px 圆角，以 #475bff 为强调色，操作使用3px 圆角按钮。
+- **ElevenLabs** (`elevenlabs`) | AI & LLM Platforms | light | font: Waldenburg (serif) | accent: `#292524` | canvas: `#f5f5f5` | radius: 8px / btn: 9999px | tokens: 15 type, 27 color, 21 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/elevenlabs | Skin: https://oasisatlas.github.io/design-atlas/#preview/elevenlabs
+  Summary: 浅色画布配 Waldenburg 衬线标题，面板采用8px 圆角，以 #292524 为强调色，操作使用胶囊按钮。
+- **Expo** (`expo`) | Developer Tools & IDEs | light | font: Inter (sans-serif) | accent: `#000000` | canvas: `#ffffff` | radius: 8px / btn: 8px | tokens: 15 type, 28 color, 23 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/expo | Skin: https://oasisatlas.github.io/design-atlas/#preview/expo
+  Summary: 浅色画布配 Inter 无衬线标题，面板采用8px 圆角，以 #000000 为强调色，操作使用8px 圆角按钮。
+- **Figma** (`figma`) | Design & Creative Tools | light | font: figmaSans (sans-serif) | accent: `#000000` | canvas: `#ffffff` | radius: 8px / btn: 50px | tokens: 12 type, 20 color, 24 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/figma | Skin: https://oasisatlas.github.io/design-atlas/#preview/figma
+  Summary: 浅色画布配 figmaSans 无衬线标题，面板采用8px 圆角，以 #000000 为强调色，操作使用胶囊按钮。
+- **Gemini** (`gemini`) | AI & LLM Platforms | light | font: Google Sans Flex (sans-serif) | accent: `#9dd2ff` | canvas: `#faf9f9` | radius: 0px / btn: 9999px | tokens: 7 type, 9 color, 16 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/gemini | Skin: https://oasisatlas.github.io/design-atlas/#preview/gemini
+  Summary: 浅色画布配 Google Sans Flex 无衬线标题，面板采用直角，以 #9dd2ff 为强调色，操作使用胶囊按钮。
+- **GitHub** (`github`) | Developer Tools & IDEs | light | font: Mona Sans (sans-serif) | accent: `#08872b` | canvas: `#ffffff` | radius: 8px / btn: 6px | tokens: 24 type, 24 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/github | Skin: https://oasisatlas.github.io/design-atlas/#preview/github
+  Summary: 浅色画布配 Mona Sans 无衬线标题，面板采用8px 圆角，以 #08872b 为强调色，操作使用6px 圆角按钮。
+- **GitLab** (`gitlab`) | Developer Tools & IDEs | dark | font: GitLab Sans (sans-serif) | accent: `#fcfbfc` | canvas: `#18171d` | radius: 4px / btn: 4px | tokens: 28 type, 21 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/gitlab | Skin: https://oasisatlas.github.io/design-atlas/#preview/gitlab
+  Summary: 深色画布配 GitLab Sans 无衬线标题，面板采用4px 圆角，以 #fcfbfc 为强调色，操作使用4px 圆角按钮。
+- **HashiCorp** (`hashicorp`) | Backend, Database & DevOps | dark | font: hashicorpSans (sans-serif) | accent: `#2b89ff` | canvas: `#000000` | radius: 8px / btn: 8px | tokens: 12 type, 30 color, 22 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/hashicorp | Skin: https://oasisatlas.github.io/design-atlas/#preview/hashicorp
+  Summary: 深色画布配 hashicorpSans 无衬线标题，面板采用8px 圆角，以 #2b89ff 为强调色，操作使用8px 圆角按钮。
+- **Hugging Face** (`huggingface`) | AI & LLM Platforms | dark | font: Source Sans Pro (sans-serif) | accent: `#ff6900` | canvas: `#0b0f19` | radius: 12px / btn: 3.35544e+07px | tokens: 26 type, 21 color, 15 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/huggingface | Skin: https://oasisatlas.github.io/design-atlas/#preview/huggingface
+  Summary: 深色画布配 Source Sans Pro 无衬线标题，面板采用12px 圆角，以 #ff6900 为强调色，操作使用胶囊按钮。
+- **Intercom** (`intercom`) | Productivity & SaaS | light | font: Saans (sans-serif) | accent: `#111111` | canvas: `#f5f1ec` | radius: 8px / btn: 8px | tokens: 14 type, 25 color, 21 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/intercom | Skin: https://oasisatlas.github.io/design-atlas/#preview/intercom
+  Summary: 浅色画布配 Saans 无衬线标题，面板采用8px 圆角，以 #111111 为强调色，操作使用8px 圆角按钮。
+- **Jenkins** (`jenkins`) | Developer Tools & IDEs | light | font: georgia (serif) | accent: `#006cf6` | canvas: `#ffffff` | radius: 10.56px / btn: 10.56px | tokens: 11 type, 9 color, 14 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/jenkins | Skin: https://oasisatlas.github.io/design-atlas/#preview/jenkins
+  Summary: 浅色画布配 georgia 衬线标题，面板采用10.56px 圆角，以 #006cf6 为强调色，操作使用10.56px 圆角按钮。
+- **Jobright** (`jobright`) | AI & LLM Platforms | light | font: Titillium Web (sans-serif) | accent: `#00f0a0` | canvas: `#ffffff` | radius: 40px / btn: 28px | tokens: 12 type, 9 color, 30 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/jobright | Skin: https://oasisatlas.github.io/design-atlas/#preview/jobright
+  Summary: 浅色画布配 Titillium Web 无衬线标题，面板采用40px 圆角，以 #00f0a0 为强调色，操作使用胶囊按钮。
+- **Kraken** (`kraken`) | Fintech & Crypto | light | font: Kraken-Brand (sans-serif) | accent: `#7132f5` | canvas: `#ffffff` | radius: 12px / btn: 12px | tokens: 11 type, 10 color, 7 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/kraken | Skin: https://oasisatlas.github.io/design-atlas/#preview/kraken
+  Summary: 浅色画布配 Kraken-Brand 无衬线标题，面板采用12px 圆角，以 #7132f5 为强调色，操作使用12px 圆角按钮。
+- **LangChain** (`langchain`) | AI & LLM Platforms | dark | font: Twklausanne (sans-serif) | accent: `#e5f4ff` | canvas: `#030710` | radius: 14px / btn: 6px | tokens: 17 type, 17 color, 16 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/langchain | Skin: https://oasisatlas.github.io/design-atlas/#preview/langchain
+  Summary: 深色画布配 Twklausanne 无衬线标题，面板采用14px 圆角，以 #e5f4ff 为强调色，操作使用6px 圆角按钮。
+- **Linear** (`linear.app`) | Productivity & SaaS | dark | font: Linear Display (sans-serif) | accent: `#5e6ad2` | canvas: `#010102` | radius: 8px / btn: 8px | tokens: 14 type, 23 color, 22 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/linear.app | Skin: https://oasisatlas.github.io/design-atlas/#preview/linear.app
+  Summary: 深色画布配 Linear Display 无衬线标题，面板采用8px 圆角，以 #5e6ad2 为强调色，操作使用8px 圆角按钮。
+- **Loom** (`loom`) | Productivity & SaaS | light | font: Charlie Display (sans-serif) | accent: `#1868db` | canvas: `#ffffff` | radius: 12px / btn: 9999px | tokens: 16 type, 19 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/loom | Skin: https://oasisatlas.github.io/design-atlas/#preview/loom
+  Summary: 浅色画布配 Charlie Display 无衬线标题，面板采用12px 圆角，以 #1868db 为强调色，操作使用胶囊按钮。
+- **Mastercard** (`mastercard`) | Fintech & Crypto | light | font: MarkForMC (sans-serif) | accent: `#141413` | canvas: `#f3f0ee` | radius: 40px / btn: 20px | tokens: 9 type, 15 color, 11 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/mastercard | Skin: https://oasisatlas.github.io/design-atlas/#preview/mastercard
+  Summary: 浅色画布配 MarkForMC 无衬线标题，面板采用40px 圆角，以 #141413 为强调色，操作使用20px 圆角按钮。
+- **Mercury** (`mercury`) | Fintech & Crypto | light | font: arcadiaDisplay (sans-serif) | accent: `#5266eb` | canvas: `#fbfcfd` | radius: 12px / btn: 32px | tokens: 12 type, 14 color, 33 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/mercury | Skin: https://oasisatlas.github.io/design-atlas/#preview/mercury
+  Summary: 浅色画布配 arcadiaDisplay 无衬线标题，面板采用12px 圆角，以 #5266eb 为强调色，操作使用胶囊按钮。
+- **Minimax** (`minimax`) | AI & LLM Platforms | light | font: DM Sans (sans-serif) | accent: `#0a0a0a` | canvas: `#ffffff` | radius: 8px / btn: 9999px | tokens: 15 type, 28 color, 44 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/minimax | Skin: https://oasisatlas.github.io/design-atlas/#preview/minimax
+  Summary: 浅色画布配 DM Sans 无衬线标题，面板采用8px 圆角，以 #0a0a0a 为强调色，操作使用胶囊按钮。
+- **Miro** (`miro`) | Design & Creative Tools | light | font: Roobert PRO (sans-serif) | accent: `#1c1c1e` | canvas: `#ffffff` | radius: 8px / btn: 9999px | tokens: 19 type, 40 color, 48 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/miro | Skin: https://oasisatlas.github.io/design-atlas/#preview/miro
+  Summary: 浅色画布配 Roobert PRO 无衬线标题，面板采用8px 圆角，以 #1c1c1e 为强调色，操作使用胶囊按钮。
+- **Mixpanel** (`mixpanel`) | Backend, Database & DevOps | light | font: Garnett Medium (sans-serif) | accent: `#7856ff` | canvas: `#fafafa` | radius: 8px / btn: 100px | tokens: 24 type, 17 color, 15 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/mixpanel | Skin: https://oasisatlas.github.io/design-atlas/#preview/mixpanel
+  Summary: 浅色画布配 Garnett Medium 无衬线标题，面板采用8px 圆角，以 #7856ff 为强调色，操作使用胶囊按钮。
+- **monday.com** (`monday`) | Productivity & SaaS | light | font: Poppins (sans-serif) | accent: `#6161ff` | canvas: `#ffffff` | radius: 8px / btn: 160px | tokens: 32 type, 18 color, 17 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/monday | Skin: https://oasisatlas.github.io/design-atlas/#preview/monday
+  Summary: 浅色画布配 Poppins 无衬线标题，面板采用8px 圆角，以 #6161ff 为强调色，操作使用胶囊按钮。
+- **MongoDB** (`mongodb`) | Backend, Database & DevOps | light | font: Euclid Circular A (sans-serif) | accent: `#00ed64` | canvas: `#ffffff` | radius: 8px / btn: 9999px | tokens: 19 type, 34 color, 44 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/mongodb | Skin: https://oasisatlas.github.io/design-atlas/#preview/mongodb
+  Summary: 浅色画布配 Euclid Circular A 无衬线标题，面板采用8px 圆角，以 #00ed64 为强调色，操作使用胶囊按钮。
+- **NerdWallet** (`nerdwallet`) | Fintech & Crypto | light | font: Gotham (sans-serif) | accent: `#008254` | canvas: `#ffffff` | radius: 6px / btn: 2px | tokens: 15 type, 23 color, 40 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/nerdwallet | Skin: https://oasisatlas.github.io/design-atlas/#preview/nerdwallet
+  Summary: 浅色画布配 Gotham 无衬线标题，面板采用6px 圆角，以 #008254 为强调色，操作使用2px 圆角按钮。
+- **Netlify** (`netlify`) | Backend, Database & DevOps | light | font: Systemia (sans-serif) | accent: `#01d4e5` | canvas: `#f7f6f4` | radius: 16px / btn: 360px | tokens: 32 type, 18 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/netlify | Skin: https://oasisatlas.github.io/design-atlas/#preview/netlify
+  Summary: 浅色画布配 Systemia 无衬线标题，面板采用16px 圆角，以 #01d4e5 为强调色，操作使用胶囊按钮。
+- **Notion** (`notion`) | Productivity & SaaS | light | font: Notion Sans (sans-serif) | accent: `#5645d4` | canvas: `#ffffff` | radius: 8px / btn: 8px | tokens: 18 type, 47 color, 51 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/notion | Skin: https://oasisatlas.github.io/design-atlas/#preview/notion
+  Summary: 浅色画布配 Notion Sans 无衬线标题，面板采用8px 圆角，以 #5645d4 为强调色，操作使用8px 圆角按钮。
+- **Nuxt** (`nuxt`) | Developer Tools & IDEs | light | font: Outfit (sans-serif) | accent: `#00c16a` | canvas: `#ffffff` | radius: 8px / btn: 6px | tokens: 22 type, 25 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/nuxt | Skin: https://oasisatlas.github.io/design-atlas/#preview/nuxt
+  Summary: 浅色画布配 Outfit 无衬线标题，面板采用8px 圆角，以 #00c16a 为强调色，操作使用6px 圆角按钮。
+- **Ollama** (`ollama`) | AI & LLM Platforms | light | font: SF Pro Rounded (sans-serif) | accent: `#000000` | canvas: `#ffffff` | radius: 8px / btn: 9999px | tokens: 14 type, 19 color, 22 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/ollama | Skin: https://oasisatlas.github.io/design-atlas/#preview/ollama
+  Summary: 浅色画布配 SF Pro Rounded 无衬线标题，面板采用8px 圆角，以 #000000 为强调色，操作使用胶囊按钮。
+- **OpenCode AI** (`opencode.ai`) | AI & LLM Platforms | light | font: Berkeley Mono (monospace) | accent: `#201d1d` | canvas: `#fdfcfc` | radius: 4px / btn: 4px | tokens: 9 type, 27 color, 22 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/opencode.ai | Skin: https://oasisatlas.github.io/design-atlas/#preview/opencode.ai
+  Summary: 浅色画布配 Berkeley Mono 等宽标题，面板采用4px 圆角，以 #201d1d 为强调色，操作使用4px 圆角按钮。
+- **Oracle** (`oracle`) | Backend, Database & DevOps | light | font: Georgia (serif) | accent: `#312d2a` | canvas: `#ffffff` | radius: 8px / btn: 4px | tokens: 17 type, 21 color, 42 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/oracle | Skin: https://oasisatlas.github.io/design-atlas/#preview/oracle
+  Summary: 浅色画布配 Georgia 衬线标题，面板采用8px 圆角，以 #312d2a 为强调色，操作使用4px 圆角按钮。
+- **PayPal** (`paypal`) | Fintech & Crypto | light | font: PayPal Pro (sans-serif) | accent: `#000000` | canvas: `#ffffff` | radius: 24px / btn: 1000px | tokens: 23 type, 13 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/paypal | Skin: https://oasisatlas.github.io/design-atlas/#preview/paypal
+  Summary: 浅色画布配 PayPal Pro 无衬线标题，面板采用24px 圆角，以 #000000 为强调色，操作使用胶囊按钮。
+- **Perplexity** (`perplexity`) | AI & LLM Platforms | dark | font: GT Standard (sans-serif) | accent: `#1a6872` | canvas: `#09090b` | radius: 12px / btn: 8px | tokens: 26 type, 12 color, 19 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/perplexity | Skin: https://oasisatlas.github.io/design-atlas/#preview/perplexity
+  Summary: 深色画布配 GT Standard 无衬线标题，面板采用12px 圆角，以 #1a6872 为强调色，操作使用8px 圆角按钮。
+- **PlanetScale** (`planetscale`) | Backend, Database & DevOps | light | font: ui-monospace (monospace) | accent: `#f35815` | canvas: `#fafafa` | radius: 0px / btn: 0px | tokens: 6 type, 14 color, 16 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/planetscale | Skin: https://oasisatlas.github.io/design-atlas/#preview/planetscale
+  Summary: 浅色画布配 ui-monospace 等宽标题，面板采用直角，以 #f35815 为强调色，操作使用直角按钮。
+- **PostHog** (`posthog`) | Backend, Database & DevOps | light | font: IBM Plex Sans Variable (sans-serif) | accent: `#f7a501` | canvas: `#eeefe9` | radius: 6px / btn: 6px | tokens: 21 type, 28 color, 31 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/posthog | Skin: https://oasisatlas.github.io/design-atlas/#preview/posthog
+  Summary: 浅色画布配 IBM Plex Sans Variable 无衬线标题，面板采用6px 圆角，以 #f7a501 为强调色，操作使用6px 圆角按钮。
+- **Prisma** (`prisma`) | Backend, Database & DevOps | light | font: Sora (sans-serif) | accent: `#01d7e4` | canvas: `#ffffff` | radius: 14px / btn: 3.35544e+07px | tokens: 32 type, 20 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/prisma | Skin: https://oasisatlas.github.io/design-atlas/#preview/prisma
+  Summary: 浅色画布配 Sora 无衬线标题，面板采用14px 圆角，以 #01d7e4 为强调色，操作使用胶囊按钮。
+- **Ramp** (`ramp`) | Fintech & Crypto | light | font: Lausanne (sans-serif) | accent: `#e4f222` | canvas: `#ffffff` | radius: 12px / btn: 8px | tokens: 15 type, 14 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/ramp | Skin: https://oasisatlas.github.io/design-atlas/#preview/ramp
+  Summary: 浅色画布配 Lausanne 无衬线标题，面板采用12px 圆角，以 #e4f222 为强调色，操作使用8px 圆角按钮。
+- **Raycast** (`raycast`) | Developer Tools & IDEs | dark | font: Inter (sans-serif) | accent: `#ffffff` | canvas: `#07080a` | radius: 8px / btn: 8px | tokens: 16 type, 24 color, 28 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/raycast | Skin: https://oasisatlas.github.io/design-atlas/#preview/raycast
+  Summary: 深色画布配 Inter 无衬线标题，面板采用8px 圆角，以 #ffffff 为强调色，操作使用8px 圆角按钮。
+- **Replicate** (`replicate`) | AI & LLM Platforms | light | font: rb-freigeist-neue (sans-serif) | accent: `#ea2804` | canvas: `#f9f7f3` | radius: 10px / btn: 9999px | tokens: 17 type, 22 color, 20 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/replicate | Skin: https://oasisatlas.github.io/design-atlas/#preview/replicate
+  Summary: 浅色画布配 rb-freigeist-neue 无衬线标题，面板采用10px 圆角，以 #ea2804 为强调色，操作使用胶囊按钮。
+- **Replit** (`replit`) | Developer Tools & IDEs | light | font: Replit Diatype (sans-serif) | accent: `#ff3c00` | canvas: `#faf6f1` | radius: 16px / btn: 8px | tokens: 33 type, 41 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/replit | Skin: https://oasisatlas.github.io/design-atlas/#preview/replit
+  Summary: 浅色画布配 Replit Diatype 无衬线标题，面板采用16px 圆角，以 #ff3c00 为强调色，操作使用8px 圆角按钮。
+- **Resend** (`resend`) | Productivity & SaaS | dark | font: Domaine Display (serif) | accent: `#fcfdff` | canvas: `#000000` | radius: 8px / btn: 8px | tokens: 15 type, 18 color, 19 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/resend | Skin: https://oasisatlas.github.io/design-atlas/#preview/resend
+  Summary: 深色画布配 Domaine Display 衬线标题，面板采用8px 圆角，以 #fcfdff 为强调色，操作使用8px 圆角按钮。
+- **Retool** (`retool`) | Developer Tools & IDEs | dark | font: saansFont (sans-serif) | accent: `#e9ebdf` | canvas: `#151515` | radius: 8px / btn: 3.35544e+07px | tokens: 14 type, 14 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/retool | Skin: https://oasisatlas.github.io/design-atlas/#preview/retool
+  Summary: 深色画布配 saansFont 无衬线标题，面板采用8px 圆角，以 #e9ebdf 为强调色，操作使用胶囊按钮。
+- **Revolut** (`revolut`) | Fintech & Crypto | dark | font: Aeonik Pro (sans-serif) | accent: `#494fdf` | canvas: `#000000` | radius: 12px / btn: 9999px | tokens: 16 type, 32 color, 21 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/revolut | Skin: https://oasisatlas.github.io/design-atlas/#preview/revolut
+  Summary: 深色画布配 Aeonik Pro 无衬线标题，面板采用12px 圆角，以 #494fdf 为强调色，操作使用胶囊按钮。
+- **SAP** (`sap`) | Productivity & SaaS | light | font: 72 Brand Variable (sans-serif) | accent: `#0057d2` | canvas: `#ffffff` | radius: 8px / btn: 8px | tokens: 12 type, 17 color, 36 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/sap | Skin: https://oasisatlas.github.io/design-atlas/#preview/sap
+  Summary: 浅色画布配 72 Brand Variable 无衬线标题，面板采用8px 圆角，以 #0057d2 为强调色，操作使用8px 圆角按钮。
+- **Sentry** (`sentry`) | Backend, Database & DevOps | dark | font: Sentri Display (sans-serif) | accent: `#c2ef4e` | canvas: `#1f1633` | radius: 8px / btn: 8px | tokens: 16 type, 21 color, 21 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/sentry | Skin: https://oasisatlas.github.io/design-atlas/#preview/sentry
+  Summary: 深色画布配 Sentri Display 无衬线标题，面板采用8px 圆角，以 #c2ef4e 为强调色，操作使用8px 圆角按钮。
+- **Sketch** (`sketch`) | Design & Creative Tools | light | font: Reckless (serif) | accent: `#151515` | canvas: `#f5f5f5` | radius: 20px / btn: 24px | tokens: 20 type, 11 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/sketch | Skin: https://oasisatlas.github.io/design-atlas/#preview/sketch
+  Summary: 浅色画布配 Reckless 衬线标题，面板采用20px 圆角，以 #151515 为强调色，操作使用胶囊按钮。
+- **Slack** (`slack`) | Productivity & SaaS | light | font: Salesforce-Avant-Garde (sans-serif) | accent: `#4a154b` | canvas: `#ffffff` | radius: 8px / btn: 90px | tokens: 15 type, 19 color, 17 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/slack | Skin: https://oasisatlas.github.io/design-atlas/#preview/slack
+  Summary: 浅色画布配 Salesforce-Avant-Garde 无衬线标题，面板采用8px 圆角，以 #4a154b 为强调色，操作使用胶囊按钮。
+- **Snowflake** (`snowflake`) | Backend, Database & DevOps | light | font: Inter (sans-serif) | accent: `#1a6ce7` | canvas: `#ffffff` | radius: 10px / btn: 6px | tokens: 18 type, 15 color, 12 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/snowflake | Skin: https://oasisatlas.github.io/design-atlas/#preview/snowflake
+  Summary: 浅色画布配 Inter 无衬线标题，面板采用10px 圆角，以 #1a6ce7 为强调色，操作使用6px 圆角按钮。
+- **Square** (`squareup`) | Fintech & Crypto | light | font: Square Sans Display VF (sans-serif) | accent: `#006aff` | canvas: `#ffffff` | radius: 24px / btn: 50px | tokens: 19 type, 12 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/squareup | Skin: https://oasisatlas.github.io/design-atlas/#preview/squareup
+  Summary: 浅色画布配 Square Sans Display VF 无衬线标题，面板采用24px 圆角，以 #006aff 为强调色，操作使用胶囊按钮。
+- **Storybook** (`storybook`) | Developer Tools & IDEs | dark | font: __Nunito_Sans_5c797e (sans-serif) | accent: `#029cfd` | canvas: `#0d1026` | radius: 8px / btn: 9999px | tokens: 32 type, 42 color, 19 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/storybook | Skin: https://oasisatlas.github.io/design-atlas/#preview/storybook
+  Summary: 深色画布配 __Nunito_Sans_5c797e 无衬线标题，面板采用8px 圆角，以 #029cfd 为强调色，操作使用胶囊按钮。
+- **Stripe** (`stripe`) | Fintech & Crypto | light | font: sohne-var (sans-serif) | accent: `#533afd` | canvas: `#ffffff` | radius: 8px / btn: 9999px | tokens: 15 type, 20 color, 16 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/stripe | Skin: https://oasisatlas.github.io/design-atlas/#preview/stripe
+  Summary: 浅色画布配 sohne-var 无衬线标题，面板采用8px 圆角，以 #533afd 为强调色，操作使用胶囊按钮。
+- **Supabase** (`supabase`) | Backend, Database & DevOps | light | font: Circular (sans-serif) | accent: `#3ecf8e` | canvas: `#ffffff` | radius: 8px / btn: 6px | tokens: 13 type, 27 color, 16 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/supabase | Skin: https://oasisatlas.github.io/design-atlas/#preview/supabase
+  Summary: 浅色画布配 Circular 无衬线标题，面板采用8px 圆角，以 #3ecf8e 为强调色，操作使用6px 圆角按钮。
+- **Superhuman** (`superhuman`) | Developer Tools & IDEs | light | font: Super Sans VF (sans-serif) | accent: `#1b1938` | canvas: `#ffffff` | radius: 8px / btn: 8px | tokens: 13 type, 15 color, 16 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/superhuman | Skin: https://oasisatlas.github.io/design-atlas/#preview/superhuman
+  Summary: 浅色画布配 Super Sans VF 无衬线标题，面板采用8px 圆角，以 #1b1938 为强调色，操作使用8px 圆角按钮。
+- **Svelte** (`svelte`) | Developer Tools & IDEs | light | font: DM Serif Display (serif) | accent: `#d43008` | canvas: `#ffffff` | radius: 4px / btn: 56px | tokens: 7 type, 11 color, 15 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/svelte | Skin: https://oasisatlas.github.io/design-atlas/#preview/svelte
+  Summary: 浅色画布配 DM Serif Display 衬线标题，面板采用4px 圆角，以 #d43008 为强调色，操作使用胶囊按钮。
+- **Tailwind CSS** (`tailwindcss`) | Developer Tools & IDEs | light | font: inter (sans-serif) | accent: `#00a6f4` | canvas: `#ffffff` | radius: 12px / btn: 32px | tokens: 32 type, 44 color, 17 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/tailwindcss | Skin: https://oasisatlas.github.io/design-atlas/#preview/tailwindcss
+  Summary: 浅色画布配 inter 无衬线标题，面板采用12px 圆角，以 #00a6f4 为强调色，操作使用胶囊按钮。
+- **Todoist** (`todoist`) | Productivity & SaaS | light | font: Graphik-1bbd4a4c7a2fb472 (sans-serif) | accent: `#e34432` | canvas: `#fefdfc` | radius: 10px / btn: 8px | tokens: 30 type, 21 color, 19 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/todoist | Skin: https://oasisatlas.github.io/design-atlas/#preview/todoist
+  Summary: 浅色画布配 Graphik-1bbd4a4c7a2fb472 无衬线标题，面板采用10px 圆角，以 #e34432 为强调色，操作使用8px 圆角按钮。
+- **Together AI** (`together.ai`) | AI & LLM Platforms | light | font: The Future (sans-serif) | accent: `#000000` | canvas: `#ffffff` | radius: 8px / btn: 4px | tokens: 15 type, 13 color, 36 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/together.ai | Skin: https://oasisatlas.github.io/design-atlas/#preview/together.ai
+  Summary: 浅色画布配 The Future 无衬线标题，面板采用8px 圆角，以 #000000 为强调色，操作使用4px 圆角按钮。
+- **v0** (`v0`) | AI & LLM Platforms | light | font: GeistSans (sans-serif) | accent: `#171717` | canvas: `#ffffff` | radius: 12px / btn: 6px | tokens: 13 type, 8 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/v0 | Skin: https://oasisatlas.github.io/design-atlas/#preview/v0
+  Summary: 浅色画布配 GeistSans 无衬线标题，面板采用12px 圆角，以 #171717 为强调色，操作使用6px 圆角按钮。
+- **Vercel** (`vercel`) | Developer Tools & IDEs | light | font: Geist (sans-serif) | accent: `#171717` | canvas: `#ffffff` | radius: 8px / btn: 100px | tokens: 15 type, 36 color, 40 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/vercel | Skin: https://oasisatlas.github.io/design-atlas/#preview/vercel
+  Summary: 浅色画布配 Geist 无衬线标题，面板采用8px 圆角，以 #171717 为强调色，操作使用胶囊按钮。
+- **Vite** (`vite`) | Developer Tools & IDEs | dark | font: APK Protocol (sans-serif) | accent: `#6c3bff` | canvas: `#16171d` | radius: 8px / btn: 8px | tokens: 18 type, 14 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/vite | Skin: https://oasisatlas.github.io/design-atlas/#preview/vite
+  Summary: 深色画布配 APK Protocol 无衬线标题，面板采用8px 圆角，以 #6c3bff 为强调色，操作使用8px 圆角按钮。
+- **VoltAgent** (`voltagent`) | AI & LLM Platforms | dark | font: Inter (sans-serif) | accent: `#00d992` | canvas: `#101010` | radius: 8px / btn: 6px | tokens: 17 type, 13 color, 26 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/voltagent | Skin: https://oasisatlas.github.io/design-atlas/#preview/voltagent
+  Summary: 深色画布配 Inter 无衬线标题，面板采用8px 圆角，以 #00d992 为强调色，操作使用6px 圆角按钮。
+- **Warp** (`warp`) | Developer Tools & IDEs | dark | font: Inter (sans-serif) | accent: `#f7f5f0` | canvas: `#2b2622` | radius: 4px / btn: 3px | tokens: 14 type, 9 color, 27 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/warp | Skin: https://oasisatlas.github.io/design-atlas/#preview/warp
+  Summary: 深色画布配 Inter 无衬线标题，面板采用4px 圆角，以 #f7f5f0 为强调色，操作使用3px 圆角按钮。
+- **Wise** (`wise`) | Fintech & Crypto | light | font: Wise Sans (sans-serif) | accent: `#9fe870` | canvas: `#ffffff` | radius: 12px / btn: 24px | tokens: 15 type, 22 color, 29 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/wise | Skin: https://oasisatlas.github.io/design-atlas/#preview/wise
+  Summary: 浅色画布配 Wise Sans 无衬线标题，面板采用12px 圆角，以 #9fe870 为强调色，操作使用胶囊按钮。
+- **Zapier** (`zapier`) | Productivity & SaaS | light | font: Degular Display (sans-serif) | accent: `#ff4f00` | canvas: `#fffefb` | radius: 12px / btn: 12px | tokens: 16 type, 10 color, 29 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/zapier | Skin: https://oasisatlas.github.io/design-atlas/#preview/zapier
+  Summary: 浅色画布配 Degular Display 无衬线标题，面板采用12px 圆角，以 #ff4f00 为强调色，操作使用12px 圆角按钮。
+
+## Content, Editorial & Showcase (内容展示) — 35 brands
+
+- **Anthropic** (`anthropic`) | AI & LLM Platforms | light | font: anthropicSerif (serif) | accent: `#30302e` | canvas: `#faf9f5` | radius: 16px / btn: 10px | tokens: 10 type, 15 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/anthropic | Skin: https://oasisatlas.github.io/design-atlas/#preview/anthropic
+  Summary: 浅色画布配 anthropicSerif 衬线标题，面板采用16px 圆角，以 #30302e 为强调色，操作使用10px 圆角按钮。
+- **Apple** (`apple`) | Media & Consumer Tech | light | font: SF Pro Display (sans-serif) | accent: `#0066cc` | canvas: `#ffffff` | radius: 11px / btn: 9999px | tokens: 16 type, 21 color, 24 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/apple | Skin: https://oasisatlas.github.io/design-atlas/#preview/apple
+  Summary: 浅色画布配 SF Pro Display 无衬线标题，面板采用11px 圆角，以 #0066cc 为强调色，操作使用胶囊按钮。
+- **Arc** (`arc`) | Productivity & SaaS | light | font: Exposure VAR (serif) | accent: `#0b0b0b` | canvas: `#ffffff` | radius: 10px / btn: 60px | tokens: 32 type, 27 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/arc | Skin: https://oasisatlas.github.io/design-atlas/#preview/arc
+  Summary: 浅色画布配 Exposure VAR 衬线标题，面板采用10px 圆角，以 #0b0b0b 为强调色，操作使用胶囊按钮。
+- **BMW** (`bmw`) | Automotive | light | font: BMW Type Next Latin (sans-serif) | accent: `#1c69d4` | canvas: `#ffffff` | radius: 8px / btn: 0px | tokens: 13 type, 25 color, 26 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/bmw | Skin: https://oasisatlas.github.io/design-atlas/#preview/bmw
+  Summary: 浅色画布配 BMW Type Next Latin 无衬线标题，面板采用8px 圆角，以 #1c69d4 为强调色，操作使用直角按钮。
+- **BMW M** (`bmw-m`) | Automotive | dark | font: BMWTypeNextLatin (sans-serif) | accent: `#ffffff` | canvas: `#000000` | radius: 6px / btn: 0px | tokens: 14 type, 21 color, 22 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/bmw-m | Skin: https://oasisatlas.github.io/design-atlas/#preview/bmw-m
+  Summary: 深色画布配 BMWTypeNextLatin 无衬线标题，面板采用6px 圆角，以 #ffffff 为强调色，操作使用直角按钮。
+- **Bugatti** (`bugatti`) | Automotive | dark | font: Bugatti Display (sans-serif) | accent: `#ffffff` | canvas: `#000000` | radius: 0px / btn: 9999px | tokens: 12 type, 18 color, 17 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/bugatti | Skin: https://oasisatlas.github.io/design-atlas/#preview/bugatti
+  Summary: 深色画布配 Bugatti Display 无衬线标题，面板采用直角，以 #ffffff 为强调色，操作使用胶囊按钮。
+- **Clay** (`clay`) | Design & Creative Tools | light | font: Plain Black (sans-serif) | accent: `#0a0a0a` | canvas: `#fffaf0` | radius: 12px / btn: 12px | tokens: 14 type, 29 color, 29 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/clay | Skin: https://oasisatlas.github.io/design-atlas/#preview/clay
+  Summary: 浅色画布配 Plain Black 无衬线标题，面板采用12px 圆角，以 #0a0a0a 为强调色，操作使用12px 圆角按钮。
+- **Cohere** (`cohere`) | AI & LLM Platforms | light | font: CohereText (sans-serif) | accent: `#17171c` | canvas: `#ffffff` | radius: 16px / btn: 32px | tokens: 12 type, 23 color, 14 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/cohere | Skin: https://oasisatlas.github.io/design-atlas/#preview/cohere
+  Summary: 浅色画布配 CohereText 无衬线标题，面板采用16px 圆角，以 #17171c 为强调色，操作使用胶囊按钮。
+- **Dell (1996)** (`dell-1996`) | Retro Web | light | font: Arial Black (sans-serif) | accent: `#e91d2a` | canvas: `#ffffff` | radius: 0px / btn: 0px | tokens: 10 type, 17 color, 33 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/dell-1996 | Skin: https://oasisatlas.github.io/design-atlas/#preview/dell-1996
+  Summary: 浅色画布配 Arial Black 无衬线标题，面板采用直角，以 #e91d2a 为强调色，操作使用直角按钮。
+- **Deloitte** (`deloitte`) | Enterprise & Consulting | light | font: Open Sans (sans-serif) | accent: `#007cb0` | canvas: `#ffffff` | radius: 8px / btn: 100px | tokens: 15 type, 15 color, 14 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/deloitte | Skin: https://oasisatlas.github.io/design-atlas/#preview/deloitte
+  Summary: 浅色画布配 Open Sans 无衬线标题，面板采用8px 圆角，以 #007cb0 为强调色，操作使用胶囊按钮。
+- **DJI** (`dji`) | Media & Consumer Tech | light | font: Open Sans (sans-serif) | accent: `#0070d5` | canvas: `#ffffff` | radius: 8px / btn: 60px | tokens: 21 type, 32 color, 60 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/dji | Skin: https://oasisatlas.github.io/design-atlas/#preview/dji
+  Summary: 浅色画布配 Open Sans 无衬线标题，面板采用8px 圆角，以 #0070d5 为强调色，操作使用胶囊按钮。
+- **Ferrari** (`ferrari`) | Automotive | dark | font: FerrariSans (sans-serif) | accent: `#da291c` | canvas: `#181818` | radius: 6px / btn: 0px | tokens: 13 type, 26 color, 24 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/ferrari | Skin: https://oasisatlas.github.io/design-atlas/#preview/ferrari
+  Summary: 深色画布配 FerrariSans 无衬线标题，面板采用6px 圆角，以 #da291c 为强调色，操作使用直角按钮。
+- **Framer** (`framer`) | Design & Creative Tools | dark | font: GT Walsheim Framer Medium (sans-serif) | accent: `#ffffff` | canvas: `#090909` | radius: 10px / btn: 100px | tokens: 13 type, 17 color, 21 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/framer | Skin: https://oasisatlas.github.io/design-atlas/#preview/framer
+  Summary: 深色画布配 GT Walsheim Framer Medium 无衬线标题，面板采用10px 圆角，以 #ffffff 为强调色，操作使用胶囊按钮。
+- **Gamma** (`gamma`) | Productivity & SaaS | light | font: CustomFont_content (sans-serif) | accent: `#1862d4` | canvas: `#f9fafb` | radius: 12px / btn: 24px | tokens: 26 type, 16 color, 21 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/gamma | Skin: https://oasisatlas.github.io/design-atlas/#preview/gamma
+  Summary: 浅色画布配 CustomFont_content 无衬线标题，面板采用12px 圆角，以 #1862d4 为强调色，操作使用胶囊按钮。
+- **GitBook** (`gitbook`) | Productivity & SaaS | light | font: General Sans Variable Variable Bold (sans-serif) | accent: `#fe551b` | canvas: `#ffffff` | radius: 10px / btn: 99px | tokens: 31 type, 23 color, 16 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/gitbook | Skin: https://oasisatlas.github.io/design-atlas/#preview/gitbook
+  Summary: 浅色画布配 General Sans Variable Variable Bold 无衬线标题，面板采用10px 圆角，以 #fe551b 为强调色，操作使用胶囊按钮。
+- **HP** (`hp`) | Media & Consumer Tech | light | font: Forma DJR Micro (sans-serif) | accent: `#024ad8` | canvas: `#ffffff` | radius: 4px / btn: 4px | tokens: 16 type, 28 color, 31 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/hp | Skin: https://oasisatlas.github.io/design-atlas/#preview/hp
+  Summary: 浅色画布配 Forma DJR Micro 无衬线标题，面板采用4px 圆角，以 #024ad8 为强调色，操作使用4px 圆角按钮。
+- **IBM** (`ibm`) | Media & Consumer Tech | light | font: IBM Plex Sans (sans-serif) | accent: `#0f62fe` | canvas: `#ffffff` | radius: 6px / btn: 0px | tokens: 14 type, 21 color, 22 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/ibm | Skin: https://oasisatlas.github.io/design-atlas/#preview/ibm
+  Summary: 浅色画布配 IBM Plex Sans 无衬线标题，面板采用6px 圆角，以 #0f62fe 为强调色，操作使用直角按钮。
+- **Lamborghini** (`lamborghini`) | Automotive | dark | font: LamboType (sans-serif) | accent: `#ffc000` | canvas: `#000000` | radius: 0px / btn: 0px | tokens: 14 type, 22 color, 8 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/lamborghini | Skin: https://oasisatlas.github.io/design-atlas/#preview/lamborghini
+  Summary: 深色画布配 LamboType 无衬线标题，面板采用直角，以 #ffc000 为强调色，操作使用直角按钮。
+- **Lovable** (`lovable`) | Developer Tools & IDEs | light | font: Camera Plain Variable (sans-serif) | accent: `#1c1c1c` | canvas: `#f7f4ed` | radius: 12px / btn: 6px | tokens: 12 type, 10 color, 7 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/lovable | Skin: https://oasisatlas.github.io/design-atlas/#preview/lovable
+  Summary: 浅色画布配 Camera Plain Variable 无衬线标题，面板采用12px 圆角，以 #1c1c1c 为强调色，操作使用6px 圆角按钮。
+- **McKinsey** (`mckinsey`) | Enterprise & Consulting | light | font: Bower (serif) | accent: `#2251ff` | canvas: `#ffffff` | radius: 0px / btn: 0px | tokens: 11 type, 9 color, 8 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/mckinsey | Skin: https://oasisatlas.github.io/design-atlas/#preview/mckinsey
+  Summary: 浅色画布配 Bower 衬线标题，面板采用直角，以 #2251ff 为强调色，操作使用直角按钮。
+- **Meta** (`meta`) | E-commerce & Retail | light | font: Optimistic VF (sans-serif) | accent: `#0064e0` | canvas: `#ffffff` | radius: 6px / btn: 100px | tokens: 16 type, 27 color, 39 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/meta | Skin: https://oasisatlas.github.io/design-atlas/#preview/meta
+  Summary: 浅色画布配 Optimistic VF 无衬线标题，面板采用6px 圆角，以 #0064e0 为强调色，操作使用胶囊按钮。
+- **Midjourney** (`midjourney`) | AI & LLM Platforms | light | font: Apris (sans-serif) | accent: `#ec331d` | canvas: `#ffffff` | radius: 12px / btn: 9999px | tokens: 11 type, 15 color, 16 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/midjourney | Skin: https://oasisatlas.github.io/design-atlas/#preview/midjourney
+  Summary: 浅色画布配 Apris 无衬线标题，面板采用12px 圆角，以 #ec331d 为强调色，操作使用胶囊按钮。
+- **Mintlify** (`mintlify`) | Productivity & SaaS | light | font: Inter (sans-serif) | accent: `#0a0a0a` | canvas: `#ffffff` | radius: 8px / btn: 9999px | tokens: 21 type, 32 color, 51 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/mintlify | Skin: https://oasisatlas.github.io/design-atlas/#preview/mintlify
+  Summary: 浅色画布配 Inter 无衬线标题，面板采用8px 圆角，以 #0a0a0a 为强调色，操作使用胶囊按钮。
+- **Mistral AI** (`mistral.ai`) | AI & LLM Platforms | light | font: PP Editorial Old (serif) | accent: `#fa520f` | canvas: `#ffffff` | radius: 8px / btn: 8px | tokens: 19 type, 36 color, 42 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/mistral.ai | Skin: https://oasisatlas.github.io/design-atlas/#preview/mistral.ai
+  Summary: 浅色画布配 PP Editorial Old 衬线标题，面板采用8px 圆角，以 #fa520f 为强调色，操作使用8px 圆角按钮。
+- **Nintendo.com (2001)** (`nintendo-2001`) | Retro Web | light | font: Arial (sans-serif) | accent: `#e60012` | canvas: `#7a8aba` | radius: 6px / btn: 2px | tokens: 7 type, 22 color, 41 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/nintendo-2001 | Skin: https://oasisatlas.github.io/design-atlas/#preview/nintendo-2001
+  Summary: 浅色画布配 Arial 无衬线标题，面板采用6px 圆角，以 #e60012 为强调色，操作使用2px 圆角按钮。
+- **NVIDIA** (`nvidia`) | Media & Consumer Tech | light | font: NVIDIA-EMEA (sans-serif) | accent: `#76b900` | canvas: `#ffffff` | radius: 2px / btn: 2px | tokens: 18 type, 27 color, 25 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/nvidia | Skin: https://oasisatlas.github.io/design-atlas/#preview/nvidia
+  Summary: 浅色画布配 NVIDIA-EMEA 无衬线标题，面板采用2px 圆角，以 #76b900 为强调色，操作使用2px 圆角按钮。
+- **OpenAI** (`openai`) | AI & LLM Platforms | light | font: OpenAI Sans (sans-serif) | accent: `#000000` | canvas: `#ffffff` | radius: 8px / btn: 40px | tokens: 9 type, 8 color, 20 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/openai | Skin: https://oasisatlas.github.io/design-atlas/#preview/openai
+  Summary: 浅色画布配 OpenAI Sans 无衬线标题，面板采用8px 圆角，以 #000000 为强调色，操作使用胶囊按钮。
+- **Palantir** (`palantir`) | Enterprise & Consulting | light | font: Alliance No.1 (sans-serif) | accent: `#1e2124` | canvas: `#ffffff` | radius: 4px / btn: 0px | tokens: 20 type, 16 color, 18 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/palantir | Skin: https://oasisatlas.github.io/design-atlas/#preview/palantir
+  Summary: 浅色画布配 Alliance No.1 无衬线标题，面板采用4px 圆角，以 #1e2124 为强调色，操作使用直角按钮。
+- **Renault** (`renault`) | Automotive | light | font: NouvelR (sans-serif) | accent: `#ffed00` | canvas: `#ffffff` | radius: 4px / btn: 2px | tokens: 16 type, 23 color, 20 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/renault | Skin: https://oasisatlas.github.io/design-atlas/#preview/renault
+  Summary: 浅色画布配 NouvelR 无衬线标题，面板采用4px 圆角，以 #ffed00 为强调色，操作使用2px 圆角按钮。
+- **Runway** (`runwayml`) | AI & LLM Platforms | dark | font: abcNormal (sans-serif) | accent: `#ffffff` | canvas: `#000000` | radius: 4px / btn: 4px | tokens: 10 type, 19 color, 6 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/runwayml | Skin: https://oasisatlas.github.io/design-atlas/#preview/runwayml
+  Summary: 深色画布配 abcNormal 无衬线标题，面板采用4px 圆角，以 #ffffff 为强调色，操作使用4px 圆角按钮。
+- **Sanity** (`sanity`) | Backend, Database & DevOps | dark | font: waldenburgNormal (sans-serif) | accent: `#f36458` | canvas: `#0b0b0b` | radius: 12px / btn: 99999px | tokens: 16 type, 24 color, 10 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/sanity | Skin: https://oasisatlas.github.io/design-atlas/#preview/sanity
+  Summary: 深色画布配 waldenburgNormal 无衬线标题，面板采用12px 圆角，以 #f36458 为强调色，操作使用胶囊按钮。
+- **SpaceX** (`spacex`) | Media & Consumer Tech | dark | font: D-DIN-Bold (sans-serif) | accent: `#ffffff` | canvas: `#000000` | radius: 16px / btn: 16px | tokens: 8 type, 13 color, 10 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/spacex | Skin: https://oasisatlas.github.io/design-atlas/#preview/spacex
+  Summary: 深色画布配 D-DIN-Bold 无衬线标题，面板采用16px 圆角，以 #ffffff 为强调色，操作使用16px 圆角按钮。
+- **Tesla** (`tesla`) | Automotive | light | font: Universal Sans Display (sans-serif) | accent: `#3e6ae1` | canvas: `#ffffff` | radius: 12px / btn: 4px | tokens: 8 type, 11 color, 5 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/tesla | Skin: https://oasisatlas.github.io/design-atlas/#preview/tesla
+  Summary: 浅色画布配 Universal Sans Display 无衬线标题，面板采用12px 圆角，以 #3e6ae1 为强调色，操作使用4px 圆角按钮。
+- **Webflow** (`webflow`) | Design & Creative Tools | light | font: WF Visual Sans Variable (sans-serif) | accent: `#080808` | canvas: `#ffffff` | radius: 8px / btn: 4px | tokens: 17 type, 19 color, 32 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/webflow | Skin: https://oasisatlas.github.io/design-atlas/#preview/webflow
+  Summary: 浅色画布配 WF Visual Sans Variable 无衬线标题，面板采用8px 圆角，以 #080808 为强调色，操作使用4px 圆角按钮。
+- **xAI** (`x.ai`) | AI & LLM Platforms | dark | font: universalSans (sans-serif) | accent: `#ffffff` | canvas: `#0a0a0a` | radius: 8px / btn: 9999px | tokens: 11 type, 18 color, 23 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/x.ai | Skin: https://oasisatlas.github.io/design-atlas/#preview/x.ai
+  Summary: 深色画布配 universalSans 无衬线标题，面板采用8px 圆角，以 #ffffff 为强调色，操作使用胶囊按钮。
+
+## Lifestyle, Commerce & Consumer (生活消费) — 21 brands
+
+- **1win** (`1win`) | Media & Consumer Tech | dark | font: Inter (sans-serif) | accent: `#00b24b` | canvas: `#141415` | radius: 16px / btn: 10px | tokens: 6 type, 10 color, 27 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/1win | Skin: https://oasisatlas.github.io/design-atlas/#preview/1win
+  Summary: 深色画布配 Inter 无衬线标题，面板采用16px 圆角，以 #00b24b 为强调色，操作使用10px 圆角按钮。
+- **Airbnb** (`airbnb`) | E-commerce & Retail | light | font: Airbnb Cereal VF (sans-serif) | accent: `#ff385c` | canvas: `#ffffff` | radius: 14px / btn: 8px | tokens: 18 type, 23 color, 33 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/airbnb | Skin: https://oasisatlas.github.io/design-atlas/#preview/airbnb
+  Summary: 浅色画布配 Airbnb Cereal VF 无衬线标题，面板采用14px 圆角，以 #ff385c 为强调色，操作使用8px 圆角按钮。
+- **Al Jazeera** (`aljazeera`) | Media & Consumer Tech | light | font: Roboto (sans-serif) | accent: `#fa9000` | canvas: `#ffffff` | radius: 10px / btn: 10px | tokens: 11 type, 20 color, 38 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/aljazeera | Skin: https://oasisatlas.github.io/design-atlas/#preview/aljazeera
+  Summary: 浅色画布配 Roboto 无衬线标题，面板采用10px 圆角，以 #fa9000 为强调色，操作使用10px 圆角按钮。
+- **Character.AI** (`character`) | AI & LLM Platforms | light | font: Character Sans (sans-serif) | accent: `#15171a` | canvas: `#ffffff` | radius: 6px / btn: 30px | tokens: 9 type, 11 color, 11 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/character | Skin: https://oasisatlas.github.io/design-atlas/#preview/character
+  Summary: 浅色画布配 Character Sans 无衬线标题，面板采用6px 圆角，以 #15171a 为强调色，操作使用胶囊按钮。
+- **Dribbble** (`dribbble`) | Design & Creative Tools | light | font: Mona Sans (sans-serif) | accent: `#ea4c89` | canvas: `#ffffff` | radius: 12px / btn: 1e+07px | tokens: 19 type, 17 color, 16 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/dribbble | Skin: https://oasisatlas.github.io/design-atlas/#preview/dribbble
+  Summary: 浅色画布配 Mona Sans 无衬线标题，面板采用12px 圆角，以 #ea4c89 为强调色，操作使用胶囊按钮。
+- **Ghost** (`ghost`) | Media & Consumer Tech | light | font: InterVariable (sans-serif) | accent: `#15171a` | canvas: `#ffffff` | radius: 16px / btn: 6px | tokens: 30 type, 25 color, 13 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/ghost | Skin: https://oasisatlas.github.io/design-atlas/#preview/ghost
+  Summary: 浅色画布配 InterVariable 无衬线标题，面板采用16px 圆角，以 #15171a 为强调色，操作使用6px 圆角按钮。
+- **mydealz** (`mydealz`) | E-commerce & Retail | light | font: Averta CY (sans-serif) | accent: `#30a83c` | canvas: `#f3f5f7` | radius: 8px / btn: 540px | tokens: 9 type, 16 color, 34 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/mydealz | Skin: https://oasisatlas.github.io/design-atlas/#preview/mydealz
+  Summary: 浅色画布配 Averta CY 无衬线标题，面板采用8px 圆角，以 #30a83c 为强调色，操作使用胶囊按钮。
+- **Nike** (`nike`) | E-commerce & Retail | light | font: Nike Futura ND (sans-serif) | accent: `#111111` | canvas: `#ffffff` | radius: 24px / btn: 9999px | tokens: 13 type, 23 color, 24 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/nike | Skin: https://oasisatlas.github.io/design-atlas/#preview/nike
+  Summary: 浅色画布配 Nike Futura ND 无衬线标题，面板采用24px 圆角，以 #111111 为强调色，操作使用胶囊按钮。
+- **Oura** (`oura`) | Media & Consumer Tech | light | font: Editorial New (serif) | accent: `#2a72de` | canvas: `#f7f1e8` | radius: 12px / btn: 9999px | tokens: 15 type, 28 color, 30 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/oura | Skin: https://oasisatlas.github.io/design-atlas/#preview/oura
+  Summary: 浅色画布配 Editorial New 衬线标题，面板采用12px 圆角，以 #2a72de 为强调色，操作使用胶囊按钮。
+- **Pinterest** (`pinterest`) | Media & Consumer Tech | light | font: Pin Sans (sans-serif) | accent: `#e60023` | canvas: `#ffffff` | radius: 16px / btn: 16px | tokens: 14 type, 30 color, 26 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/pinterest | Skin: https://oasisatlas.github.io/design-atlas/#preview/pinterest
+  Summary: 浅色画布配 Pin Sans 无衬线标题，面板采用16px 圆角，以 #e60023 为强调色，操作使用16px 圆角按钮。
+- **PlayStation** (`playstation`) | Media & Consumer Tech | light | font: PlayStation SST (sans-serif) | accent: `#0070d1` | canvas: `#ffffff` | radius: 8px / btn: 9999px | tokens: 15 type, 30 color, 29 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/playstation | Skin: https://oasisatlas.github.io/design-atlas/#preview/playstation
+  Summary: 浅色画布配 PlayStation SST 无衬线标题，面板采用8px 圆角，以 #0070d1 为强调色，操作使用胶囊按钮。
+- **Shopify** (`shopify`) | E-commerce & Retail | dark | font: NeueHaasGrotesk Display (sans-serif) | accent: `#c1fbd4` | canvas: `#000000` | radius: 8px / btn: 9999px | tokens: 16 type, 22 color, 19 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/shopify | Skin: https://oasisatlas.github.io/design-atlas/#preview/shopify
+  Summary: 深色画布配 NeueHaasGrotesk Display 无衬线标题，面板采用8px 圆角，以 #c1fbd4 为强调色，操作使用胶囊按钮。
+- **Spotify** (`spotify`) | Media & Consumer Tech | dark | font: SpotifyMixUITitle (sans-serif) | accent: `#1ed760` | canvas: `#121212` | radius: 8px / btn: 9999px | tokens: 14 type, 20 color, 7 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/spotify | Skin: https://oasisatlas.github.io/design-atlas/#preview/spotify
+  Summary: 深色画布配 SpotifyMixUITitle 无衬线标题，面板采用8px 圆角，以 #1ed760 为强调色，操作使用胶囊按钮。
+- **Starbucks** (`starbucks`) | E-commerce & Retail | light | font: SoDoSans (sans-serif) | accent: `#006241` | canvas: `#ffffff` | radius: 12px / btn: 50px | tokens: 10 type, 16 color, 22 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/starbucks | Skin: https://oasisatlas.github.io/design-atlas/#preview/starbucks
+  Summary: 浅色画布配 SoDoSans 无衬线标题，面板采用12px 圆角，以 #006241 为强调色，操作使用胶囊按钮。
+- **Suno** (`suno`) | Media & Consumer Tech | dark | font: Neue Montreal (sans-serif) | accent: `#f7f4ef` | canvas: `#101012` | radius: 20px / btn: 9999.01px | tokens: 21 type, 12 color, 21 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/suno | Skin: https://oasisatlas.github.io/design-atlas/#preview/suno
+  Summary: 深色画布配 Neue Montreal 无衬线标题，面板采用20px 圆角，以 #f7f4ef 为强调色，操作使用胶囊按钮。
+- **The Verge** (`theverge`) | Media & Consumer Tech | dark | font: Manuka (sans-serif) | accent: `#3cffd0` | canvas: `#131313` | radius: 20px / btn: 24px | tokens: 21 type, 39 color, 7 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/theverge | Skin: https://oasisatlas.github.io/design-atlas/#preview/theverge
+  Summary: 深色画布配 Manuka 无衬线标题，面板采用20px 圆角，以 #3cffd0 为强调色，操作使用胶囊按钮。
+- **Threads** (`threads`) | Media & Consumer Tech | light | font: system-ui (sans-serif) | accent: `#000000` | canvas: `#ffffff` | radius: 16px / btn: 10px | tokens: 5 type, 11 color, 9 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/threads | Skin: https://oasisatlas.github.io/design-atlas/#preview/threads
+  Summary: 浅色画布配 system-ui 无衬线标题，面板采用16px 圆角，以 #000000 为强调色，操作使用10px 圆角按钮。
+- **Uber** (`uber`) | Media & Consumer Tech | light | font: UberMove (sans-serif) | accent: `#000000` | canvas: `#ffffff` | radius: 8px / btn: 999px | tokens: 14 type, 13 color, 40 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/uber | Skin: https://oasisatlas.github.io/design-atlas/#preview/uber
+  Summary: 浅色画布配 UberMove 无衬线标题，面板采用8px 圆角，以 #000000 为强调色，操作使用胶囊按钮。
+- **Vodafone** (`vodafone`) | Media & Consumer Tech | light | font: Vodafone (sans-serif) | accent: `#e60000` | canvas: `#ffffff` | radius: 6px / btn: 60px | tokens: 17 type, 8 color, 26 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/vodafone | Skin: https://oasisatlas.github.io/design-atlas/#preview/vodafone
+  Summary: 浅色画布配 Vodafone 无衬线标题，面板采用6px 圆角，以 #e60000 为强调色，操作使用胶囊按钮。
+- **WIRED** (`wired`) | Media & Consumer Tech | light | font: WiredDisplay (sans-serif) | accent: `#000000` | canvas: `#ffffff` | radius: 0px / btn: 0px | tokens: 14 type, 9 color, 25 comp | bundled offline DESIGN.md | Guide: https://oasisatlas.github.io/design-atlas/#guide/wired | Skin: https://oasisatlas.github.io/design-atlas/#preview/wired
+  Summary: 浅色画布配 WiredDisplay 无衬线标题，面板采用直角，以 #000000 为强调色，操作使用直角按钮。
+- **Saint Laurent** (`ysl`) | E-commerce & Retail | light | font: Helvetica (sans-serif) | accent: `#000000` | canvas: `#ffffff` | radius: 0px / btn: 0px | tokens: 6 type, 8 color, 11 comp | upstream verified route | Guide: https://oasisatlas.github.io/design-atlas/#guide/ysl | Skin: https://oasisatlas.github.io/design-atlas/#preview/ysl
+  Summary: 浅色画布配 Helvetica 无衬线标题，面板采用直角，以 #000000 为强调色，操作使用直角按钮。

@@ -1,6 +1,6 @@
 // This cache is scoped to this Pages project, even on shared github.io hosts.
 const prefix = "design-atlas:" + self.registration.scope + ":";
-const cacheName = prefix + "82186124107305cb";
+const cacheName = prefix + "d08879638360c0cd";
 const files = [
   "./",
   "./index.html",
@@ -31,6 +31,9 @@ const files = [
   "./atlas-data.js",
   "./markdown.js",
   "./LICENSE-VoltAgent.txt",
+  "./llms.txt",
+  "./llms-full.txt",
+  "./sitemap.xml",
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(

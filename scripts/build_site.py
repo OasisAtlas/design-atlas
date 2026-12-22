@@ -474,6 +474,7 @@ def main():
     (out / "markdown.js").write_text(
         "window.ATLAS_MD=" + encode(docs) + ";\n", encoding="utf8"
     )
+    write_geo_files(out, rows, specs)
     worker = out / "sw.js"
     if worker.exists():
         # Rotate the offline cache when a runnable asset changes.
@@ -491,6 +492,9 @@ def main():
             "atlas-data.js",
             "markdown.js",
             "LICENSE-VoltAgent.txt",
+            "llms.txt",
+            "llms-full.txt",
+            "sitemap.xml",
         ]
         version = hashlib.sha256(
             b"".join((out / k).read_bytes() for k in assets)
@@ -528,6 +532,82 @@ def main():
     ]
     print(f"角色或对比度兜底 {len(changes)}：", "、".join(changes) or "无")
     print("旧版 Markdown：", "、".join(k for k in files if k in LEGACY) or "无")
+
+
+def write_geo_files(out, rows, specs):
+    """Generate machine-readable llms-full.txt catalog and sitemap.xml from public metadata only."""
+    base = "https://oasisatlas.github.io/design-atlas"
+    totals = {
+        k: sum(len(s[k]) for s in specs.values())
+        for k in ("types", "colors", "space", "radius", "components")
+    }
+    themes = Counter(r["theme"] for r in rows)
+    bundled_n = sum(1 for r in rows if r["source"] == "bundled")
+    measured_n = len(rows) - bundled_n
+    scene_labels = {
+        "工具软件": "Software & Developer Tools (工具软件)",
+        "内容展示": "Content, Editorial & Showcase (内容展示)",
+        "生活消费": "Lifestyle, Commerce & Consumer (生活消费)",
+    }
+    lines = [
+        "# Design Atlas — Full 134-Brand Machine Catalog",
+        "",
+        "> Machine-readable directory of all 134 brand design guides in Design Atlas (OasisAtlas/design-atlas).",
+        "> Designed for AI answer engines, LLM retrieval, and coding agents (Codex, Claude Code, Antigravity, Cursor).",
+        "> Metadata & public CSS measurements only — never redistributes restricted upstream markdown prose.",
+        "",
+        "## Verified Totals",
+        f"- Total brands: {len(rows)} ({themes['light']} light / {themes['dark']} dark)",
+        f"- Spec routes: {bundled_n} bundled offline DESIGN.md + {measured_n} upstream SHA-256 verified routes",
+        f"- Interactive layouts: {len({r['example'][0] for r in rows})} layout patterns across {len(rows)} demos",
+        f"- Extracted specimens: {totals['components']:,} component/state samples, {totals['colors']:,} color roles, {totals['types']:,} typography styles, {totals['space']:,} spacing tokens, {totals['radius']:,} radius tokens",
+        "- Contrast floor: WCAG AA >= 4.5:1 across all 5 core text/background pairs",
+        f"- Live gallery: {base}/",
+        f"- Concise guide: {base}/llms.txt",
+        "- GitHub repository: https://github.com/OasisAtlas/design-atlas",
+        "- One-sentence AI install: 帮我安装 https://github.com/OasisAtlas/design-atlas 里的 design-atlas skill",
+        "- CLI install: npx skills add OasisAtlas/design-atlas --skill design-atlas",
+        "",
+    ]
+    for scene in ("工具软件", "内容展示", "生活消费"):
+        group = [r for r in rows if r["scene"] == scene]
+        lines.append(f"## {scene_labels[scene]} — {len(group)} brands")
+        lines.append("")
+        for r in group:
+            s = specs[r["id"]]
+            route = "bundled offline DESIGN.md" if r["source"] == "bundled" else "upstream verified route"
+            lines.append(
+                f"- **{r['name']}** (`{r['id']}`) | {r['category']} | {r['theme']} | "
+                f"font: {r['font']} ({r['fontStyle']}) | accent: `{r['palette']['accent']}` | "
+                f"canvas: `{r['palette']['bg']}` | radius: {r['radius']} / btn: {r['buttonRadius']} | "
+                f"tokens: {len(s['types'])} type, {len(s['colors'])} color, {len(s['components'])} comp | "
+                f"{route} | Guide: {base}/#guide/{r['id']} | Skin: {base}/#preview/{r['id']}"
+            )
+            lines.append(f"  Summary: {r['summary']}")
+        lines.append("")
+    (out / "llms-full.txt").write_text("\n".join(lines), encoding="utf8")
+
+    urls = [
+        (f"{base}/", "weekly", "1.0"),
+        (f"{base}/llms.txt", "weekly", "0.9"),
+        (f"{base}/llms-full.txt", "weekly", "0.8"),
+    ]
+    sitemap = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, freq, prio in urls:
+        sitemap.extend(
+            [
+                "  <url>",
+                f"    <loc>{loc}</loc>",
+                f"    <changefreq>{freq}</changefreq>",
+                f"    <priority>{prio}</priority>",
+                "  </url>",
+            ]
+        )
+    sitemap.append("</urlset>\n")
+    (out / "sitemap.xml").write_text("\n".join(sitemap), encoding="utf8")
 
 
 if __name__ == "__main__":

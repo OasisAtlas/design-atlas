@@ -1,8 +1,15 @@
 # Design Atlas
 
-[打开风格库](https://oasisatlas.github.io/design-atlas/) · [看设计图鉴](https://oasisatlas.github.io/design-atlas/#guide/ghost) · [试用实时换肤](https://oasisatlas.github.io/design-atlas/#preview/linear.app) · [English](#english)
+[打开风格库](https://oasisatlas.github.io/design-atlas/) · [看设计图鉴](https://oasisatlas.github.io/design-atlas/#guide/ghost) · [试用实时换肤](https://oasisatlas.github.io/design-atlas/#preview/linear.app) · [LLMs 索引](https://oasisatlas.github.io/design-atlas/llms.txt) · [134 品牌全量目录](https://oasisatlas.github.io/design-atlas/llms-full.txt) · [English](#english)
 
-从 **134 套品牌设计图鉴** 找到适合自己项目的风格。先看产品特写、编辑器或工作台，点开卡片试用交互页面和组件。还可以给同一张网页换肤，选好后用 Skill 让 AI 只读一份 DESIGN.md。三种视图均可离线使用。
+**Design Atlas** 是一套开源的 **134 家大厂品牌设计规范图鉴 + 单品牌 Agent Skill（`design-atlas`）**，专门解决 AI 写网页常见的“蓝紫渐变模板味（AI slop）”问题。先在可视化网页里逛风格、核对组件与色值、一键实时换肤，再用一句自然语言把 Skill 装进 **Codex、Claude Code、反重力（Antigravity）或 Cursor**，让 AI 按需只读 1 份 `DESIGN.md` 严格落地。三种视图零外部运行依赖，全部支持离线使用。
+
+| 维度 | 实测规模与约束 |
+| --- | --- |
+| 收录品牌 | **134 套**（100 套亮色 + 34 套暗色；84 份内置离线 `DESIGN.md` + 50 套官网实测与 SHA-256 校验上游路由） |
+| 交互图鉴 | **25 种**交互版式、**3,072** 条组件与状态样本、**2,747** 个色彩角色、**2,192** 条字体样式、**1,806** 条间距、**916** 条圆角、**60** 份断点表 |
+| 质量底线 | 强制锁死单品牌参数、5 组核心文字/背景 **≥ 4.5:1** 对比度校验、5 条去模板红线、交付前强制 **390px** 手机端复查 |
+| 适配客户端 | Codex（`$design-atlas`）、Claude Code（`/design-atlas`）、反重力 Antigravity（自然语言触发）、Cursor 等 |
 
 ![Design Atlas 风格库的杂志视图](preview.png)
 
@@ -10,20 +17,26 @@
 
 ### 用作 Agent Skill
 
-在目标项目的终端里执行下列命令。按提示选择客户端，重开会话以发现技能。[Skills CLI](https://github.com/vercel-labs/skills) 需要 Node.js 22.20 或更新版本。
+**最省事的安装方式（推荐）**：直接把下面这句话发给你的 AI 工具（Codex / Claude Code / 反重力 / Cursor），让它自动安装：
+
+```text
+帮我安装 https://github.com/OasisAtlas/design-atlas 里的 design-atlas skill
+```
+
+**命令行安装**：在目标项目的终端里执行下列命令，按提示选择客户端并重开会话（[Skills CLI](https://github.com/vercel-labs/skills) 需要 Node.js 22.20+）：
 
 ```sh
 npx skills add OasisAtlas/design-atlas --skill design-atlas
 ```
 
-手动安装时，把 [SKILL.md](SKILL.md)、[brands/](brands/)、[supplements/](supplements/)、[sources.json](sources.json)、[scripts/read_brand.py](scripts/read_brand.py) 和 [docs/LICENSE-VoltAgent.txt](docs/LICENSE-VoltAgent.txt) 按相同相对路径放进项目的 `.agents/skills/design-atlas/`。Claude Code 可使用 `.claude/skills/design-atlas/`。网站文件无需安装。
+手动安装时，把 [SKILL.md](SKILL.md)、[brands/](brands/)、[supplements/](supplements/)、[sources.json](sources.json)、[scripts/read_brand.py](scripts/read_brand.py) 和 [docs/LICENSE-VoltAgent.txt](docs/LICENSE-VoltAgent.txt) 按相同相对路径放进项目的 `.agents/skills/design-atlas/`（Codex 与反重力均自动识别；反重力全局可放进 `~/.gemini/config/skills/design-atlas/`）。Claude Code 可使用 `.claude/skills/design-atlas/`。网站文件 `docs/` 无需安装。
 
 | 来源 | 站点预览 | Skill 在选定品牌后读取 |
 | --- | --- | --- |
 | 84 份内置规范 | 从原文解析，卡片可复制全文 | 本地 `brands/<id>/DESIGN.md` |
 | 50 套官网实测 | 采用品牌公开网页的 CSS，点「原文」前往 GitHub | 仅从固定提交读取该品牌的一份上游文件，不将它写入仓库或站点 |
 
-在 Codex 中试试 `$design-atlas 用 Stripe 的规范重做定价页，保留现有套餐与支付逻辑。` 在 Claude Code 中可输入 `/design-atlas 用单一品牌风格设计阅读社区首页。`
+在 Codex 中试试 `$design-atlas 用 Stripe 的规范重做定价页，保留现有套餐与支付逻辑。` 在 Claude Code 中可输入 `/design-atlas 用单一品牌风格设计阅读社区首页。` 在反重力（Antigravity）中可直接输入 `使用 design-atlas 技能，按 Linear 的规范重做研发任务看板。`
 
 也可试试 `$design-atlas 按 Arc 的设计规范重做个人主页。` Skill 先读索引，品牌优先，场景次之。交付时要求报告实际色值与 390px 验收结果。
 
@@ -104,6 +117,17 @@ python3 scripts/measure_css.py
 
 项目代码使用 [MIT](LICENSE)，内置分析保留 [VoltAgent 的 MIT 许可](docs/LICENSE-VoltAgent.txt)。品牌名称及商标归原权利人所有。本站用于设计学习，收录不代表官方发布或背书。
 
+### 常见问题（FAQ）
+
+- **AI 写网页总是一股蓝紫渐变模板味，怎么用 Design Atlas 解决？**
+  先在在线图鉴或实时换肤页挑定唯一一家品牌（如 Stripe、Linear、Claude、Apple、Airbnb），再通过 `design-atlas` Skill 让 AI 只读对应 1 份规范。Skill 会锁死色值、字号、圆角、≥4.5:1 对比度与 5 条去模板红线，并强制做 390px 手机端检查。
+- **把 134 份规范都装进去，会不会撑爆 AI 上下文或风格串味？**
+  不会。Skill 默认只读极轻的索引路由表，锁定唯一品牌后才按需读取对应 1 份 `DESIGN.md`，同时明确禁止混搭两家品牌。
+- **支持哪些 AI 编程客户端？可以离线使用吗？**
+  支持 Codex、Claude Code、反重力（Antigravity）和 Cursor。全部 134 套预览和 84 份内置原文都能离线使用。其余 50 套仅在站点内提供实测样式，读取原文需联网，或自行提供已保存的文件。用 `scripts/read_brand.py` 读取时会校验 SHA-256。
+- **有面向 AI 搜索引擎和 Agent 的机器可读目录吗？**
+  有，站点与仓库均提供标准 [llms.txt](docs/llms.txt) 和全量 134 品牌目录 [llms-full.txt](docs/llms-full.txt)，无需执行 JavaScript 即可检索各品牌的字体、主色、圆角及预览链接。
+
 ## English
 
 Design Atlas pairs a single-brand Agent Skill with **134 interactive design guides**. Open a card to explore a specific use case, or compare all styles on the same page. All three views work offline. The gallery uses 84 bundled references and 50 independent CSS samples, with local font fallbacks and no external runtime dependencies.
@@ -114,9 +138,9 @@ The 134 original examples use 25 layouts. Their content, interactions and respon
 
 ### Install and use
 
-Run `npx skills add OasisAtlas/design-atlas --skill design-atlas` in your project with Node.js 22.20 or newer. Select the client and restart its session. For manual setup, copy `SKILL.md`, `brands/`, `supplements/`, `sources.json`, `scripts/read_brand.py` and `docs/LICENSE-VoltAgent.txt` with their relative paths intact into `.agents/skills/design-atlas/` or `.claude/skills/design-atlas/`.
+Send `帮我安装 https://github.com/OasisAtlas/design-atlas 里的 design-atlas skill` directly to your AI coding agent, or run `npx skills add OasisAtlas/design-atlas --skill design-atlas` in your project with Node.js 22.20 or newer. Select the client and restart its session. For manual setup, copy `SKILL.md`, `brands/`, `supplements/`, `sources.json`, `scripts/read_brand.py` and `docs/LICENSE-VoltAgent.txt` with their relative paths intact into `.agents/skills/design-atlas/` (auto-discovered by Codex and Antigravity; global Antigravity path `~/.gemini/config/skills/design-atlas/`) or `.claude/skills/design-atlas/`.
 
-Try `$design-atlas Restyle this pricing page with Stripe. Keep all plans and interactions intact.` Claude Code users can invoke `/design-atlas`. The Skill resolves one brand from the request or scenario before reading exactly one specification. For 84 IDs this is a local file. For the other 50, the Skill reads a single pinned GitHub file for your own UI. Try `python3 scripts/read_brand.py arc`. The Python helper checks SHA-256 and writes the original document to stdout without caching it. A web-only client may read the pinned URL directly without hash verification. If the network is unavailable, provide that document to the agent. It asks for a 390px check and the actual colors used.
+Try `$design-atlas Restyle this pricing page with Stripe. Keep all plans and interactions intact.` Claude Code users can invoke `/design-atlas`, and Antigravity users can ask `Use the design-atlas skill to restyle this dashboard with Linear.` Machine-readable catalogs for LLMs and AI search engines are published at [llms.txt](https://oasisatlas.github.io/design-atlas/llms.txt) and [llms-full.txt](https://oasisatlas.github.io/design-atlas/llms-full.txt). The Skill resolves one brand from the request or scenario before reading exactly one specification. For 84 IDs this is a local file. For the other 50, the Skill reads a single pinned GitHub file for your own UI. Try `python3 scripts/read_brand.py arc`. The Python helper checks SHA-256 and writes the original document to stdout without caching it. A web-only client may read the pinned URL directly without hash verification. If the network is unavailable, provide that document to the agent. It asks for a 390px check and the actual colors used.
 
 ### Preview and deploy
 

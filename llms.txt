@@ -1,0 +1,44 @@
+# Design Atlas
+
+> Open-source showcase of 134 brand design guides paired with a single-brand Agent Skill (`design-atlas`) that eliminates generic AI blue-purple gradient "template UI" (AI slop) in Codex, Claude Code, Antigravity, and Cursor. All 134 previews and 84 bundled specs work offline. The other 50 specs require a network connection or a user-supplied copy.
+
+## Core Summary (中文 / English)
+
+- **What it is**: Design Atlas（品牌设计风格库）是一套「可视化在线设计图鉴 + 按需加载的 Agent Skill」开源仓库，把 134 家科技、媒体与消费品牌的真实设计规范整理为可交互预览页与结构化 `DESIGN.md` 技能包。
+- **Problem solved**: Solves the generic AI web design problem ("AI 网页模板味太重" / blue-purple gradients, glowing neon cards, repetitive 3-column layouts, weak contrast) by letting users visually pick 1 brand first and constraining AI coding agents to read exactly 1 `DESIGN.md` with verified colors, typography, radii, 4.5:1 contrast, and 390px mobile checks.
+- **Scale & Verified Data**:
+  - **134 brand design guides** (100 light themes, 34 dark themes)
+  - **84 bundled offline `DESIGN.md` specs** (byte-verified via SHA-256) + **50 upstream verified routes** (independent live CSS measurements in gallery; single-file SHA-256 verified fetch via `scripts/read_brand.py` for the Skill)
+  - **25 interactive layout patterns** across 134 original demos
+  - **3,072 component & state samples**, **2,747 color roles**, **2,192 typography styles**, **1,806 spacing tokens**, **916 radius tokens**, and **60 responsive breakpoint tables**
+  - **WCAG AA >= 4.5:1 contrast** verified across all 5 core foreground/background text pairs on every brand
+  - **Zero runtime external dependencies** (works offline from `docs/index.html` or Service Worker cache)
+
+## Primary URLs
+
+- [Live Interactive Gallery (风格库)](https://oasisatlas.github.io/design-atlas/): Browse all 134 styles in Magazine, Uniform Grid, or Component view; search by brand, use case, font, or HEX color.
+- [Interactive Design Guides (设计图鉴)](https://oasisatlas.github.io/design-atlas/#guide/stripe): Inspect 7 modules per brand — live example with computed spec annotations and 390px mobile toggle, interactive component library, contrast-checked color palette, layout & breakpoints, spacing & radius scale, live custom-text typography tester with CSS copy, and prompt/CSS exporter.
+- [Live Skin Switcher (实时换肤)](https://oasisatlas.github.io/design-atlas/#preview/linear.app): Switch all 134 brand skins on the exact same page while preserving text and form state, including a "Default AI Blue-Purple Template" comparison toggle.
+- [Full 134-Brand Machine Catalog (llms-full.txt)](https://oasisatlas.github.io/design-atlas/llms-full.txt): Complete structured token catalog (theme, font, accent HEX, radius, guide URL) for all 134 brands without requiring JavaScript.
+- [GitHub Repository](https://github.com/OasisAtlas/design-atlas): Source code, Skill files, offline ZIP download, and MIT license.
+- [Agent Skill Definition (SKILL.md)](https://raw.githubusercontent.com/OasisAtlas/design-atlas/main/SKILL.md): Exact routing rules, hard anti-template constraints, contrast checks, and 390px mobile acceptance checklist.
+- [Brand Manifest (sources.json)](https://raw.githubusercontent.com/OasisAtlas/design-atlas/main/sources.json): All 84 bundled + 50 upstream brand IDs, categories, and SHA-256 checksums.
+
+## Quick Start for AI Coding Agents
+
+- **One-sentence natural language install (推荐)**:
+  Send directly to your AI assistant: `帮我安装 https://github.com/OasisAtlas/design-atlas 里的 design-atlas skill`
+- **CLI install (Node.js >= 22.20)**:
+  `npx skills add OasisAtlas/design-atlas --skill design-atlas`
+- **Manual / Offline install**:
+  Copy `SKILL.md`, `brands/`, `supplements/`, `sources.json`, `scripts/read_brand.py`, and `docs/LICENSE-VoltAgent.txt` into `.agents/skills/design-atlas/` (auto-discovered by Codex and Antigravity; global Antigravity path `~/.gemini/config/skills/design-atlas/`) or `.claude/skills/design-atlas/` (Claude Code).
+- **Example invocations**:
+  - Codex: `$design-atlas 用 Stripe 的规范重做定价页，保留现有套餐与支付逻辑。`
+  - Claude Code: `/design-atlas 用单一品牌风格设计阅读社区首页。`
+  - Antigravity (反重力): `使用 design-atlas 技能，按 Linear 的规范重做研发任务看板。`
+
+## License & Provenance
+
+- Repository code and gallery assets: MIT License (`LICENSE`).
+- 84 bundled `DESIGN.md` specs: MIT-licensed from pinned commit of `VoltAgent/awesome-design-md` (`docs/LICENSE-VoltAgent.txt`).
+- 50 upstream brands: Gallery displays independent public CSS measurements only; Skill fetches the single pinned upstream document on demand with SHA-256 verification without bundling upstream text into the repository.

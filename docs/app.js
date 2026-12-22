@@ -1,5 +1,6 @@
 "use strict";
 (() => {
+  const galleryTitle = document.title;
   const $ = (s) => document.querySelector(s);
   const all = (s) => Array.from(document.querySelectorAll(s));
   const esc = (s) =>
@@ -312,7 +313,7 @@
       "aria-current",
       "page",
     );
-    if (!preview) document.title = "Design Atlas · 品牌设计风格库";
+    if (!preview) document.title = galleryTitle;
     if (preview) {
       $("#compare").checked = false;
       $("#find").value = "";
