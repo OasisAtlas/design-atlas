@@ -159,83 +159,9 @@
       .join("");
   }
 
-  // Small vector studies use the selected file's own values, with no logos or fetched artwork.
-  function art(kind, b) {
-    const accent = "var(--accent)",
-      border = "var(--border)",
-      bg = "var(--bg)";
-    const pattern = (n, f) => repeat(n, (i) => `<path d="${f(i)}"/>`);
-    let drawing = "";
-    if (kind === 0) {
-      const line =
-        "M184 148 197 124 209 130 226 114 236 118 254 90 268 101 278 95 289 99 315 63 334 77 348 57 361 61 379 32 394 40 410 21";
-      drawing = `<defs><linearGradient id="a-${b.id}" x2="0" y2="1"><stop stop-color="${accent}" stop-opacity=".32"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></linearGradient></defs>
-    <g stroke="${border}" stroke-width=".9" fill="none">${pattern(5, (i) => "M180 " + (36 + 32 * i) + "H400")}${pattern(7, (i) => "M" + (184 + i * 36) + " 22V178")}</g>
-    <path fill="url(#a-${b.id})" d="${line}V183H184Z"/><path d="${line}" stroke="${accent}" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
-    <path stroke="${accent}" stroke-dasharray="3 3" d="M315 63v111" opacity=".65"/><circle cx="315" cy="63" r="5" stroke="${bg}" fill="${accent}" stroke-width="2"/>`;
-    } else if (kind === 1) {
-      drawing = `<g fill="${accent}">${repeat(135, (i) => `<circle cx="${160 + (i % 15) * 17}" cy="${30 + Math.floor(i / 15) * 17}" r=".8" opacity=".4"/>`)}</g>
-     <g transform="translate(305 99) rotate(-28) scale(.89 1)" stroke="${accent}" fill="none" stroke-width="1.25">${repeat(26, (i) => `<ellipse rx="${82 - i * 1.42}" ry="${36 + i * 0.98}" transform="rotate(${i * 5})" opacity="${0.45 + i * 0.021}"/>`)}</g>`;
-    } else if (kind === 2) {
-      drawing = `<circle cx="315" cy="58" r="27" fill="${accent}"/>
-    <g fill="none" stroke="${accent}" stroke-width="1.2">${pattern(34, (i) => `M${130 - i * 2} ${211 + i * 1.8} C208 ${167 + i * 2} 196 ${59 + i * 4.2} 285 ${101 + i * 2.8} S380 ${59 + i * 5} 430 ${54 + i * 3}`)}</g>
-    <g stroke="${accent}" fill="none" opacity=".68" stroke-width=".85">${pattern(16, (i) => `M196 ${171 + i * 3} Q305 ${80 + i * 3} 423 ${93 + i * 5}`)}</g>`;
-    } else if (kind === 3) {
-      const blocks = b.blocks;
-      drawing = `<g transform="rotate(-12 305 95)">
-      <rect x="247" y="35" width="123" height="123" rx="${parseFloat(b.radius)}" fill="${blocks[1] || border}"/>
-      <path d="M232 150 265 58 326 150Z" fill="${blocks[0] || accent}"/>
-      <circle cx="333" cy="91" r="41" fill="${blocks[5] || bg}"/>
-      <path fill="${accent}" d="M318 104 352 125 338 128 346 145 336 150 328 133 318 144Z"/>
-    </g>`;
-    } else if (kind === 4) {
-      drawing = `<g fill="${accent}">${repeat(38, (i) => {
-        const h =
-          (0.22 + Math.abs(Math.sin(i * 0.21 - 2)) * 0.78) *
-          (0.47 + 0.53 * Math.abs(Math.cos(i * 2.7))) *
-          Math.min(155, 16 + i * 10);
-        return `<rect x="${186 + 6.2 * i}" y="${100 - h / 2}" width="3.5" height="${h}" rx="1.75"/>`;
-      })}</g>`;
-    } else if (kind === 5) {
-      drawing = `<g fill="none" stroke="${accent}" stroke-width="1.3">${repeat(22, (i) => `<path opacity="${0.35 + 0.028 * i}" d="M${186 + i * 4} 211V${147 - i * 2}a67 67 0 0 1 134 0V211"/>`)}</g>
-     <path fill="${accent}" d="M302 57a22 22 0 1 1 44 0q0 14-22 37-22-23-22-37"/><circle cx="324" cy="57" r="8" fill="${bg}"/>`;
-    } else {
-      drawing = `<g transform="translate(304 105) rotate(-15)" stroke="${accent}" stroke-width="1.6">${repeat(11, (i) => `<ellipse cy="${55 - i * 11}" rx="75" ry="23" fill="var(--surface)"/>`)}</g>`;
-    }
-    return `<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true" class="mini-art">${drawing}</svg>`;
-  }
-  const artwork = {
-    money: 0,
-    metric: 0,
-    board: 1,
-    shell: 1,
-    docs: 1,
-    code: 1,
-    search: 1,
-    essay: 2,
-    news: 2,
-    press: 2,
-    letter: 2,
-    chat: 2,
-    studio: 3,
-    gallery: 3,
-    retro: 3,
-    social: 3,
-    voice: 4,
-    media: 4,
-    motion: 4,
-    stay: 5,
-    enterprise: 5,
-    object: 6,
-    market: 6,
-    library: 6,
-    shop: 6,
-  };
   function card(b) {
-    const [pattern, usage, title, lead, items, cta] = b.example;
-    const kind = artwork[pattern];
-    const copy = items.slice(0, 2).join(" · ");
-    const symbol = kind === 3 ? "plus" : "right";
+    const [, usage, title, lead] = b.example;
+    const [template, tip] = b.cover;
     const el = document.createElement("article");
     el.dataset.brand = b.id;
     el.className = "card";
@@ -243,11 +169,10 @@
       b.source === "measured"
         ? `<a class="upstream" href="${esc(b.upstream)}" target="_blank" rel="noopener noreferrer" aria-label="查看 ${esc(b.name)} 上游 DESIGN.md" title="官网 CSS 实测 · 查看上游原文">${icon("out")}原文</a>`
         : `<button data-copy="markdown" aria-label="复制 ${esc(b.name)} DESIGN.md 原文" title="复制 DESIGN.md 原文">${icon("copy")}规范</button>`;
-    el.innerHTML = `<a class="skin mini ${b.fontStyle === "serif" ? "serif" : ""} ex-${pattern}" href="#guide/${b.id}" aria-label="打开 ${esc(b.name)} 设计图鉴" title="${esc(lead)}">
-    ${art(kind, b)}<div class="mini-copy"><h3>${esc(title)}</h3><p>${esc(copy)}</p>
-    <span class="mock-btn">${esc(cta)} ${icon(symbol)}</span></div></a>
+    el.innerHTML = `<a class="skin mini" data-cover="${template}" href="#guide/${b.id}" aria-label="打开 ${esc(b.name)} 设计图鉴" title="${esc(lead)}">
+    <span class="screenTitle">${esc(title)}</span>${window.atlasCover(b, window.ATLAS_SPECS[b.id])}</a>
     <a class="card-guide" href="#guide/${b.id}"><div class="metadata"><h2>${esc(b.name)}</h2>${icon(b.theme)}<span class="tag">${esc(usage)}</span><div class="pal">${swatches(b)}</div></div>
-    <div class="discover"><span>${b.counts[0]} 种文字样式 · ${b.counts[2]} 个组件${b.source === "measured" ? "样本" : ""}</span><b>设计图鉴 ${icon("right")}</b></div></a>
+    <p class="coverTip">${esc(tip)}</p><div class="discover"><span>${b.counts[2]} 个组件${b.source === "measured" ? "样本" : "与状态"} · ${b.counts[1]} 个色彩角色</span><b>设计图鉴 ${icon("right")}</b></div></a>
     <div class="actions">
       ${ref}
       <button data-copy="prompt" aria-label="复制 ${esc(b.name)} 重做指令" title="复制重做页面指令">${icon("prompt")}指令</button>
@@ -266,6 +191,7 @@
       b.font,
       b.fontStyle,
       b.summary,
+      b.cover[1],
       ...b.example.slice(1),
       ...Object.values(b.palette),
     ]
@@ -311,27 +237,10 @@
         )
         .join("") || "<p>没有匹配的品牌</p>";
   }
-  let guideMode = false,
-    loadingSpecs;
+  let guideMode = false;
   const showGuide = window.createGuide({ $, icon, skin, esc, copy, invoke });
   function mountGuide(b) {
-    if (window.ATLAS_SPECS) {
-      showGuide(b, window.ATLAS_SPECS[b.id]);
-      return;
-    }
-    $("#guide").textContent = "正在载入设计图鉴…";
-    if (!loadingSpecs) {
-      loadingSpecs = document.createElement("script");
-      loadingSpecs.src = "./specs.js";
-      loadingSpecs.onload = () => {
-        if (guideMode) mountGuide(current);
-      };
-      loadingSpecs.onerror = () => {
-        loadingSpecs = null;
-        $("#guide").innerHTML = '<button data-do="retry">图鉴加载失败，点此重试</button>';
-      };
-      document.head.append(loadingSpecs);
-    }
+    showGuide(b, window.ATLAS_SPECS[b.id]);
   }
   function pick(b) {
     current = b;
@@ -340,7 +249,7 @@
     $("#fromGuide").href = $("#previewLink").href = "#preview/" + b.id;
     $("#explore").href = $("#guideLink").href = "#guide/" + b.id;
     $("#explore").innerHTML =
-      `<b>${esc(b.name)} 设计图鉴</b><span>${esc(b.example[1])} · 字体层级、配色、间距与组件</span><strong>查看图鉴 ${icon("right")}</strong>`;
+      `<b>${esc(b.name)} 设计图鉴</b><span>${esc(b.example[1])} · 组件、配色、布局与字体</span><strong>查看图鉴 ${icon("right")}</strong>`;
     if (guideMode) mountGuide(b);
     document.title = `${b.name} · ${guideMode ? "设计图鉴" : "实时换肤"} · Design Atlas`;
     $("#selected").textContent = target.name;
@@ -530,7 +439,6 @@
       limit += 18;
       render(true);
     }
-    if (d.do === "retry") mountGuide(current);
     if (d.do === "try") location.hash = "preview/" + b.id;
     if (d.do === "back") location.hash = "library";
     if (d.do === "reset") {

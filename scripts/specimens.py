@@ -22,6 +22,9 @@ def frontmatter(raw):
         if not m:
             continue
         indent, key, value = m.groups()
+        # A trailing YAML comment belongs to the description, not the CSS value.
+        if value:
+            value = re.sub(r'(?<=")\s+#.*$', "", value).strip()
         if not indent:
             block = doc[key] = {}
         elif len(indent) == 2:
@@ -313,6 +316,16 @@ def compile_specs(rows, read_colors):
         examples[key] = [kind, usage, title, lead, items.split("/"), cta]
     if set(examples) != {r["id"] for r in rows}:
         raise ValueError("Examples must cover every brand")
+    covers = {}
+    for line in (ROOT / "scripts/covers.txt").read_text(encoding="utf8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        key, template, tip, refs = line.split("|")
+        if key in covers or not tip:
+            raise ValueError(line)
+        covers[key] = (template, tip, refs.split(","))
+    if set(covers) != set(examples):
+        raise ValueError("Cover inventory mismatch")
     specs = {}
     for b in rows:
         key = b["id"]
@@ -321,6 +334,13 @@ def compile_specs(rows, read_colors):
         else:
             spec = grammar(b, read_colors(b["markdown"].split("\n---", 1)[0]))
         spec["types"].sort(key=lambda t: -float(t[2][:-2]))
+        # Resolve references at build time. A changed source must never silently lose a component.
+        layout, tip, refs = covers[key]
+        names = [n for n, _ in spec["components"]]
+        ids = [int(n) - 1 if key in css else names.index(n) for n in refs]
+        if not ids or any(i < 0 or i >= len(names) for i in ids):
+            raise ValueError(key)
+        b["cover"] = [layout, tip, ids]
         b["example"] = examples[key]
         b["counts"] = [len(spec[x]) for x in ("types", "colors", "components")]
         if not all(b["counts"]) or not all(

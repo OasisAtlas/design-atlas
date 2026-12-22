@@ -481,6 +481,7 @@ def main():
             "index.html",
             "style.css",
             "app.js",
+            "covers.js",
             "guides.js",
             "guides.css",
             "specs.js",

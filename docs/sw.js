@@ -1,11 +1,12 @@
 // This cache is scoped to this Pages project, even on shared github.io hosts.
 const prefix = "design-atlas:" + self.registration.scope + ":";
-const cacheName = prefix + "5ccf63b3fe569530";
+const cacheName = prefix + "ceaa6ac62d7d11c6";
 const files = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
+  "./covers.js",
   "./guides.js",
   "./guides.css",
   "./specs.js",
@@ -27,9 +28,7 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys
-            .filter((key) => key.startsWith(prefix) && key !== cacheName)
-            .map((key) => caches.delete(key)),
+          keys.filter((key) => key.startsWith(prefix) && key !== cacheName).map((key) => caches.delete(key)),
         ),
       )
       .then(() => self.clients.claim()),

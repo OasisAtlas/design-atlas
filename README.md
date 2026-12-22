@@ -2,7 +2,7 @@
 
 [打开风格库](https://oasisatlas.github.io/design-atlas/) · [看设计图鉴](https://oasisatlas.github.io/design-atlas/#guide/ghost) · [试用实时换肤](https://oasisatlas.github.io/design-atlas/#preview/linear.app) · [English](#english)
 
-从 **134 套品牌设计图鉴** 找到适合自己项目的风格。点开卡片，试用一个具体页面，检查它的排版、配色、间距、组件和布局。还可以给同一张网页换肤，选好后用 Skill 让 AI 只读一份 DESIGN.md。三种视图均可离线使用。
+从 **134 套品牌设计图鉴** 找到适合自己项目的风格。先在封面比较任务列表、预订栏、订阅表单等具体界面。点开卡片，试用交互页面，核对组件来源。还可以给同一张网页换肤，选好后用 Skill 让 AI 只读一份 DESIGN.md。三种视图均可离线使用。
 
 ![Design Atlas 站点实拍，含六种原创参数化界面](preview.png)
 
@@ -33,12 +33,12 @@ npx skills add OasisAtlas/design-atlas --skill design-atlas
 
 可以先试试 [Ghost 的刊物与订阅](https://oasisatlas.github.io/design-atlas/#guide/ghost)、[Stripe 的趋势图与定价](https://oasisatlas.github.io/design-atlas/#guide/stripe)、[Arc 的可展开公开信](https://oasisatlas.github.io/design-atlas/#guide/arc)、[Linear 的任务进度](https://oasisatlas.github.io/design-atlas/#guide/linear.app) 和 [Figma 的协作画板](https://oasisatlas.github.io/design-atlas/#guide/figma)。
 
-![Ghost 实例中的标题、首选字体和实际渲染尺寸](guide.png)
+![Stripe 封面和组件参数来源对照](guide.png)
 
 1. 点卡片进入「设计图鉴」。用「看标注」定位标题、正文、控件和留白，切换到 390px 查看示例如何重排。标注显示示例的当前计算值，字体名为样式中声明的首选字体。
-2. 在「字体层级」输入自己的文案，复制某一级的 CSS。在「配色」核对文字对比度，点色块复制 HEX。「间距与形状」提供标尺、圆角和能提取到的投影。
-3. 在「组件库」筛选按钮、表单、卡片或导航，试切换状态，查看和复制参数。组件的名称、类别与数量随来源而异。缺少真实状态值时会标明交互示意。
-4. 在「页面布局」查看内容分区、用法和来源中的容器或网格。60 份内置文档还提供了可解析的断点表。去「实际使用」写下目标页面，复制专用指令或导出 CSS 变量和文字样式。
+2. 点「查看封面设计依据」，对照界面与同一品牌的组件或实测元素。点相应行可以核对原始参数。在「组件库」切换导航和卡片，试用按钮状态，输入关键词筛选控件。
+3. 在「配色」核对对比度或复制 HEX。「页面布局」展示内容分区与容器信息，60 份内置文档还有可解析的断点表。「间距与圆角」提供标尺、圆角和可提取的投影。
+4. 「字体层级」默认精简显示，展开可试排自己的文案，复制某一级的 CSS。去「实际使用」写下目标页面，复制专用指令或导出 CSS 变量和文字样式。
 
 134 个原创实例采用 25 种版式，内容和交互是演示用途。示例按容器适配，参数区保留来源值。共提取 2,147 条文字样式、2,747 个色彩角色、1,806 条间距、916 条圆角和 3,035 条组件、状态及元素样本。同一组件的多个状态会分别计数。
 
@@ -93,7 +93,8 @@ python3 scripts/measure_css.py
 - [官网采样记录](measurements.json) 保留每个角色的 URL、采集时间、选择器、属性、计算值及对应 HEX。2026-12-22 在 Chromium 的 1440 × 1000 视口、浅色偏好下测量。44 个静态页面直接计算样式，3 个需脚本渲染，另外 3 个用公开取得的 HTML 和原站样式表计算。色彩按浏览器的 sRGB 输出记录，保留 CSS 变量、原始字体栈与圆角证据。
 - 取样页可能是品牌产品、地区站或官方栏目。例如 [Dribbble 设计博客](https://dribbble.com/stories)、[Midjourney 杂志](https://mag.midjourney.com/)、[Gamma 开发者文档](https://developers.gamma.app/)、[McKinsey.org](https://www.mckinsey.org/home) 和 [Saint Laurent 中国官网](https://www.ysl.cn/)。不同页面、版本和主题会影响呈现。站点展示选定元素的样式，不保证代表全站。
 - [构建器](scripts/build_site.py) 离线处理 84 份 Markdown 及 50 组 CSS 记录。将实测样式映射到演示组件，缺少独立边框色或次要文字色时可复用同页实测值。五组文字与背景组合逐一要求 4.5∶1，调整仅从同一来源选色，记录在 `fallback`。`buttonBg` 和 `onAccent` 指示按钮配色，`palette.accent` 保留强调色。`python3 scripts/measure_css.py` 离线检查 500 个样式值。可选的 `python3 scripts/measure_css.py --live arc` 仅复测该官网当前页面，若样式或选择器已变动则报告差异，不自动覆写。
-- [图鉴提取器](scripts/specimens.py) 从 74 份结构化规范、10 份旧格式 Markdown 和 [50 组扩展 CSS 样本](css-details.json) 生成 `docs/specs.js`。进入图鉴时载入。补采的 3,014 个元素仅记录路径、样式和测量信息。35 页使用保存的公开 HTML 配合原站样式表，12 页为在线静态页面，3 页执行页面脚本。`python3 scripts/capture_details.py arc` 可输出单次采样结果，不覆盖已提交值。`python3 scripts/measure_css.py` 也会核对扩展样本中的 2,154 个色值转换。
+- [图鉴提取器](scripts/specimens.py) 从 74 份结构化规范、10 份旧格式 Markdown 和 [50 组扩展 CSS 样本](css-details.json) 生成 `docs/specs.js`。封面和详情共用这些数据。补采的 3,014 个元素仅记录路径、样式和测量信息。35 页使用保存的公开 HTML 配合原站样式表，12 页为在线静态页面，3 页执行页面脚本。`python3 scripts/capture_details.py arc` 可输出单次采样结果，不覆盖已提交值。`python3 scripts/measure_css.py` 也会核对扩展样本中的 2,154 个色值转换。
+- [封面配置](scripts/covers.txt) 为每个品牌指定界面构图、设计提示、相关组件名或从 1 开始的实测元素编号。构建时将它们解析为同一图鉴中的组件索引。[封面渲染器](docs/covers.js) 用 SVG 排列文字与控件，颜色、字重和圆角取自该品牌。版式和用途是独立的演示选择，部分品牌使用相同类型的控件。封面按比例缩放，对比度不足时优先使用同源可读色。
 - [应用示例](scripts/examples.txt) 按品牌 ID 指定版式、用途、标题、说明、三个可切换条目与操作文案。`docs/guides.js` 和 `docs/guides.css` 实现交互和自适应样张。
 - [docs/data.json](docs/data.json) 包含全部预览。`bundled` 记录有 `markdown`，`measured` 记录有 `sample` 和 `upstream`。`atlas-data.js` 为轻量索引，`markdown.js` 仅含 84 份内置原文。在更新网站代码或数据后重新构建以刷新离线缓存版本，提交 `docs/`。
 
@@ -103,7 +104,7 @@ python3 scripts/measure_css.py
 
 Design Atlas pairs a single-brand Agent Skill with **134 interactive design guides**. Open a card to explore a specific use case, or compare all styles on the same page. All three views work offline. The gallery uses 84 bundled references and 50 independent CSS samples, with local font fallbacks and no external runtime dependencies.
 
-Explore a [Ghost newsletter](https://oasisatlas.github.io/design-atlas/#guide/ghost), [Stripe dashboard](https://oasisatlas.github.io/design-atlas/#guide/stripe), [Arc letter](https://oasisatlas.github.io/design-atlas/#guide/arc) or [Linear task list](https://oasisatlas.github.io/design-atlas/#guide/linear.app). Select **看标注** to inspect the rendered title, body text, controls and padding. Switch to a 390px frame, try custom text, copy swatches or component properties, and review layout notes and available breakpoint tables. Under **实际使用**, enter your goal to generate a prompt or copy CSS.
+Explore a [Ghost newsletter](https://oasisatlas.github.io/design-atlas/#guide/ghost), [Stripe dashboard](https://oasisatlas.github.io/design-atlas/#guide/stripe), [Arc letter](https://oasisatlas.github.io/design-atlas/#guide/arc) or [Linear task list](https://oasisatlas.github.io/design-atlas/#guide/linear.app). Select **查看封面设计依据** to compare the miniature interface with its source components and inspect their original properties. The component gallery comes first, followed by colors, layout, spacing and compact type samples. Select **看标注** to inspect the rendered title, body text, controls and padding. Switch to a 390px frame, try custom text, copy swatches or component properties, and review layout notes and available breakpoint tables. Under **实际使用**, enter your goal to generate a prompt or copy CSS.
 
 The 134 original examples use 25 layouts. Their content, interactions and responsive adjustments are illustrative. Source panels retain measured or documented values. The 3,035 samples include elements and individual states of the same component. A site measurement covers a specific public page and may differ from the analysis used by the Skill.
 
@@ -125,6 +126,8 @@ Open `docs/index.html` directly with its sibling files intact. For HTTP preview,
 Run `python3 scripts/build_site.py` and `python3 scripts/verify.py` using Python 3.10+ without third-party packages. The optional Playwright suite above checks all three views, filters, clipboard payloads, external link targets and layout at 390px and 1440px. The builder checks [source hashes](sources.json) for local files and enforces a 4.5 to 1 minimum for five text/background pairs per brand. Rebuild before publishing changes.
 
 The [upstream snapshot](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475/design-md) contains 134 analyses. The 50 documents with separate [getdesign.md terms](https://getdesign.md/license) are linked only. Their previews come from [independent measurements](measurements.json) of the brands’ own sites, including product, regional, editorial and documentation pages. A preview and its upstream analysis may differ. The page never fetches remote documents in the background.
+
+The [cover map](scripts/covers.txt) links each brand to a miniature UI, a short design note and relevant component names or one-based sample numbers. The [renderer](docs/covers.js) draws scalable interface examples using the same data as the guides. Compositions are illustrative and can share component patterns.
 
 [Extended samples](css-details.json) store computed styles for 3,014 public elements, including selectors and capture metadata. The [guide builder](scripts/specimens.py) combines these observations and 84 local files with [original example content](scripts/examples.txt) to generate `docs/specs.js`. Run `python3 scripts/capture_details.py arc` to print a fresh single-site sample. No website text, images or fonts are included in these samples.
 

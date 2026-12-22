@@ -24,7 +24,11 @@ def check_guides(browser, width, url):
     page.fill(".xform input", "hello@example.com")
     page.click(".xform button")
     assert "未发送" in page.inner_text(".xresponse")
-    page.click('.localNav [data-chapter="1"]')
+    page.click('[data-ex="evidence"]')
+    page.locator("[data-source-part]").first.click()
+    assert page.locator("#partDetails").evaluate("el => el.open")
+    page.click("#partDetails summary")
+    page.click('.localNav [data-chapter="5"]')
     page.fill("#phrase", "测试 Aa")
     assert page.locator(".letters span").first.text_content() == "测试 Aa"
     page.click("[data-ex=expand]")
@@ -36,15 +40,16 @@ def check_guides(browser, width, url):
     assert not page.locator(".pieceInspect").is_visible()
     page.fill("#searchParts", "")
     page.locator("[data-group]").nth(1).click()
+    page.locator("[data-piece]:visible").first.click()
     page.click("[data-ex=props]")
     assert page.evaluate(
         "JSON.parse(lastCopy)[document.querySelector('#pieceName').textContent].selector"
     )
     page.locator("[data-group]").first.click()
     page.click("[data-ex=next]")
-    page.click("#propsToggle")
+    page.click("#partDetails summary")
     assert not page.locator("#propInfo").is_visible()
-    page.click("#propsToggle")
+    page.click("#partDetails summary")
     page.fill("#goal", "我的周刊")
     page.click("[data-ex=custom]")
     assert page.evaluate("lastCopy.includes('我的周刊')&&lastCopy.includes('Ghost')")
@@ -64,7 +69,7 @@ def check_guides(browser, width, url):
       const expect=(test,why)=>{if(!test)problems.push([key,why])};
       function layout(){
         expect(document.documentElement.scrollWidth<=innerWidth+1,'page overflow');
-        for(const el of qa('.scene,.scene button,.guideBody>section,.guideHeading,.xcta,.taskList,.xsplit,.modTitle,.widget,.partBar,.chipGrid,.face,.dimensionGrid,.componentShelf,.guideBody form,.localNav button,.pieceInspect,.gActions,.pricePair,.wire,.usage')){
+        for(const el of qa('.scene,.scene button,.guideBody>section,.guideHeading,.xcta,.taskList,.xsplit,.modTitle,.liveKit,.kitNav,.kitCard,#kitAction,.sourceParts button,.widget,.partBar,.chipGrid,.face,.dimensionGrid,.componentShelf,.guideBody form,.localNav button,.pieceInspect,.gActions,.pricePair,.wire,.usage')){
             if(el.clientWidth>0&&el.scrollWidth>el.clientWidth+2)problems.push([key,el.className,el.scrollWidth,el.clientWidth]);
         }
       }
@@ -85,7 +90,19 @@ def check_guides(browser, width, url):
         expect(!!$('#readSpec')===(b.source==='bundled'),'source');
         expect(!!$('.guideHeading a')===(b.source==='measured'),'reference');
         expect(qa('.ruleGrid>div').length===(s.breakpoints||[]).length,'responsive rules');
+        expect(qa('.face').filter(n=>n.offsetHeight).length<=3,'condensed type');
+        expect($('#chapter1 .liveKit') && $('#chapter2 .chipGrid') && $('#chapter5 .faces'),'order');
+        $('[data-kit="1"]').click();
+        expect($('#kitName').textContent===b.example[4][1],'kit navigation');
+        $('#kitAction').click();
+        expect($('#kitName').textContent===b.example[4][2],'kit action');
+        expect(qa('[data-source-part]').length===b.cover[2].length,'cover references');
+        for(const link of qa('[data-source-part]')){
+          link.click();
+          expect($('#partDetails').open && $('#pieceName').textContent===s.components[+link.dataset.sourcePart][0],'linked source');
+        }
         layout();
+        $('#partDetails').open=false;
         $('[data-ex=inspect]').click();
         for(const button of qa('[data-mark]')){
           button.click();

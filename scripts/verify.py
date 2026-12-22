@@ -59,9 +59,13 @@ def check_guides(rows, remote):
     assert set(full) == {row["id"] for row in rows}
     assert len({b["example"][2] for b in rows}) == len(rows)
     assert len({b["example"][0] for b in rows}) == 25
+    assert len({b["cover"][1] for b in rows}) == len(rows)
     for row in rows:
         key = row["id"]
         s = full[key]
+        kind, tip, refs = row["cover"]
+        assert kind and tip and refs and len(set(refs)) == len(refs), key
+        assert all(0 <= i < len(s["components"]) for i in refs), key
         assert row["counts"] == [len(s[p]) for p in ("types", "colors", "components")]
         assert (
             len(s["types"]) >= 3

@@ -58,8 +58,7 @@ select {
 button,
 .top a,
 .select,
-.search,
-.mock-btn {
+.search {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -345,74 +344,6 @@ h1 {
   background-color: var(--bg);
   font-family: var(--font);
 }
-.mini {
-  height: 202px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 0 7.5%;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-}
-.mini:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--surface);
-  z-index: -2;
-}
-.mini-art {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  z-index: -1;
-}
-.mini-copy {
-  max-width: 60%;
-  position: relative;
-  letter-spacing: -0.01em;
-}
-.mini h3 {
-  font-family: var(--font);
-  font-size: clamp(23px, 2.1vw, 31px);
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.045em;
-}
-.serif h3 {
-  font-size: clamp(26px, 2.4vw, 35px);
-  font-weight: 500;
-}
-.mini p {
-  font:
-    400 12px/1.5 -apple-system,
-    BlinkMacSystemFont,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
-  margin-top: 6px;
-  color: var(--muted);
-}
-.mock-btn {
-  margin-top: 20px;
-  padding: 0 14px;
-  font:
-    550 11.5px/31px -apple-system,
-    BlinkMacSystemFont,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
-  background: var(--buttonBg);
-  color: var(--onAccent);
-  border-radius: var(--buttonRadius);
-  gap: 7px;
-}
-.mock-btn i {
-  font-size: 10px;
-}
 .metric p {
   margin: 0 0 5px;
   font-weight: 500;
@@ -661,8 +592,7 @@ footer a {
   padding: 0 5% 36px;
   overflow-wrap: anywhere;
 }
-#sample button,
-.mock-btn {
+#sample button {
   letter-spacing: 0;
 }
 #sample button {
@@ -978,9 +908,6 @@ footer a {
   .metadata {
     gap: 6px;
   }
-  .mini {
-    height: 184px;
-  }
   .tag {
     font-size: 11px;
   }
@@ -1009,16 +936,7 @@ footer a {
   .views {
     gap: 22px;
   }
-  .mini {
-    height: 200px;
-  }
-  .mini h3 {
-    font-size: 27px;
-  }
   .metric h3 {
-    font-size: 32px;
-  }
-  .serif h3 {
     font-size: 32px;
   }
   .toolbar {
@@ -1276,9 +1194,6 @@ footer a {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
-  .mini {
-    height: clamp(175px, 51vw, 230px);
-  }
   .metadata,
   .actions {
     padding-left: 17px;
@@ -1412,9 +1327,6 @@ footer a {
   .actions button {
     gap: 3px;
   }
-  .mini h3 {
-    font-size: 24px;
-  }
   .intro p {
     font-size: 12px;
   }
@@ -1432,9 +1344,6 @@ footer a {
     font-size: 12px;
     padding: 7px;
   }
-  .mini p {
-    font-size: 11px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -1444,9 +1353,6 @@ footer a {
 
 .stat strong {
   display: block;
-}
-.mini-art {
-  pointer-events: none;
 }
 
 .dropdowns,

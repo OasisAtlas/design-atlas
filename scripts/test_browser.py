@@ -68,6 +68,38 @@ def run(browser, width):
         const id=card.dataset.brand;
         const b=ATLAS.find(b=>b.id===id);
         const mini=card.querySelector('.mini');
+        const svg=mini.querySelector("svg.coverUI"),s=ATLAS_SPECS[id];
+        if(!svg||svg.querySelector("image")||/NaN|undefined/.test(svg.outerHTML)||svg.querySelectorAll("text").length<3){
+            issues.push(["cover",id]); continue;
+        }
+        const colors=new Set([...Object.values(s.colors),...Object.values(b.palette),b.onAccent,b.buttonBg,...s.components.flatMap(([,attrs])=>Object.values(attrs))]);
+        for(const el of svg.querySelectorAll("[fill],[stroke],[stop-color]")){
+          for(const name of ["fill","stroke","stop-color"]){
+            const token=el.getAttribute(name);
+            if(token?.startsWith("#")&&!colors.has(token))issues.push(["color",id,token]);
+          }
+        }
+        const luma=c=>[1,3,5].reduce((sum,i,k)=>{
+          const v=parseInt(c.slice(i,i+2),16)/255;
+          return sum+[.2126,.7152,.0722][k]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+        },0);
+        const surfaces=[],labels=[];
+        for(const el of svg.querySelectorAll("rect,text")){
+          const r=el.getBBox(),color=el.getAttribute('fill');
+          if(el.localName==='rect'){
+            if(r.height>=10&&r.width>=10&&color?.startsWith('#')) surfaces.unshift([r,color]);
+            continue;
+          }
+          const x=r.x+r.width/2,y=r.y+r.height/2;
+          const bg=surfaces.find(([v])=>x>v.x&&x<v.x+v.width&&y>v.y&&y<v.y+v.height)?.[1]||b.palette.bg;
+          const u=luma(bg),v=luma(color);
+          if((Math.max(u,v)+.05)/(Math.min(u,v)+.05)<4.5)issues.push(['text',id,el.textContent,bg,color]);
+          if(r.x<-.5||r.x+r.width>440.5||r.y<-.5||r.y+r.height>246.5)issues.push(["bounds",id,el.textContent]);
+          for(const [prev,text] of labels){
+            if(Math.min(prev.x+prev.width,r.x+r.width)-Math.max(prev.x,r.x)>2 && Math.min(prev.y+prev.height,r.y+r.height)-Math.max(prev.y,r.y)>3)issues.push(["overlap",id,text,el.textContent]);
+          }
+          labels.push([r,el.textContent]);
+        }
         if (!mini.innerText.trim() || mini.clientHeight<100 || mini.getBoundingClientRect().width<200 ||
             mini.style.getPropertyValue('--accent')!==b.palette.accent ||
             card.scrollWidth>card.clientWidth+1 || card.querySelector('.metadata h2').offsetHeight>55 ||
