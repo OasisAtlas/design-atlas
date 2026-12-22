@@ -52,6 +52,65 @@ def check_single_read():
         send.assert_called_once()
 
 
+def check_guides(rows, remote):
+    full = js_payload("specs.js", "ATLAS_SPECS")
+    details = json.loads((ROOT / "css-details.json").read_text(encoding="utf8"))
+    assert set(details) == set(remote)
+    assert set(full) == {row["id"] for row in rows}
+    assert len({b["example"][2] for b in rows}) == len(rows)
+    assert len({b["example"][0] for b in rows}) == 25
+    for row in rows:
+        key = row["id"]
+        s = full[key]
+        assert row["counts"] == [len(s[p]) for p in ("types", "colors", "components")]
+        assert (
+            len(s["types"]) >= 3
+            and len(s["components"]) >= 5
+            and len(row["example"][4]) == 3
+        )
+        assert all(s[k] for k in ("colors", "radius", "space", "layout"))
+        assert all(
+            t[0] and t[1] and t[2].endswith("px") and float(t[2][:-2]) > 0 and t[3]
+            for t in s["types"]
+        ), key
+        assert all(name and a for name, a in s["components"]), key
+        assert all(re.fullmatch(r"#[\da-f]{6}", v) for v in s["colors"].values()), key
+        if key in remote:
+            record = details[key]
+            assert record["url"] == row["sample"]["url"]
+            assert (
+                record["time"] == s["sampled"]
+                and datetime.fromisoformat(record["time"]).tzinfo
+            )
+            assert set(record) == {"url", "mode", "browser", "time", "elements"}
+            assert len(record["elements"]) == s["elements"]
+            assert "markdown" not in s and "breakpoints" not in s
+            assert all(a["selector"] in record["elements"] for _, a in s["components"])
+            evidence = (
+                json.dumps(record["elements"])
+                + json.dumps(row["palette"])
+                + row["onAccent"]
+                + row["buttonBg"]
+            )
+            assert all(
+                v in evidence
+                for field in ("space", "radius")
+                for v in s[field].values()
+            ), key
+        else:
+            evidence = row["markdown"].lower()
+            assert all(len(item) == 3 for item in s["breakpoints"])
+        assert all(v in evidence for v in s["colors"].values()), key
+    print(
+        len(full),
+        "guides ·",
+        sum(len(s["components"]) for s in full.values()),
+        "component/state samples ·",
+        sum(len(s.get("breakpoints", [])) for s in full.values()),
+        "breakpoint rows",
+    )
+
+
 def verify():
     manifest = read_brand.MANIFEST
     local, remote = manifest["brands"], manifest["remote"]
@@ -157,6 +216,7 @@ def verify():
         for fg, bg in pairs:
             assert contrast(fg, bg) >= TARGET, (key, fg, bg)
             ratios.append(contrast(fg, bg))
+    check_guides(rows, remote)
     check_single_read()
     print(
         f"{len(rows)} verified · {len(local)} bundled · {len(remote)} CSS samples + remote routes · {len(ratios)} contrast pairs · min {min(ratios):.4f}:1"

@@ -49,6 +49,22 @@ def compare(page, sites, *, live=False):
     return page.evaluate(PROBE, {"sites": sites, "live": live})
 
 
+def check_details(page):
+    """Recompute HEX values for every saved component, using the original CSS value."""
+    records = json.loads((ROOT / "css-details.json").read_text(encoding="utf8"))
+    sites = {}
+    for key, record in records.items():
+        tokens = {}
+        for selector, el in record["elements"].items():
+            for name, (raw, hexcode) in el.get("props", {}).items():
+                tokens[selector + " " + name] = {"computed": raw, "hex": hexcode}
+        sites[key] = {"tokens": tokens}
+    result = compare(page, sites)
+    if result["changes"]:
+        raise SystemExit(result["changes"][:5])
+    print(sum(len(r["tokens"]) for r in sites.values()), "computed color properties OK")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -122,6 +138,8 @@ def main():
                 )
             page.wait_for_timeout(2900 if site["mode"] == "rendered" else 1150)
         result = compare(page, sites, live=bool(key))
+        if not key:
+            check_details(page)
         browser.close()
     if key:
         print(json.dumps(result["measured"], ensure_ascii=False, indent=2))

@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from read_brand import MANIFEST, upstream_url
+from specimens import compile_specs
 
 ROOT = Path(__file__).resolve().parents[1]
 HEX = r"#[0-9a-fA-F]{6}(?!\w)|#[0-9a-fA-F]{3}(?!\w)"
@@ -459,6 +460,10 @@ def main():
             .replace("\u2029", "\\u2029")
         )
 
+    specs = compile_specs(rows, read_colors)
+    (out / "specs.js").write_text(
+        "window.ATLAS_SPECS=" + encode(specs) + ";\n", encoding="utf8"
+    )
     (out / "data.json").write_text(encode(rows) + "\n", encoding="utf8")
     # A classic script works under file:// without fetch, a server or CORS exceptions.
     meta = [{k: v for k, v in row.items() if k != "markdown"} for row in rows]
@@ -476,6 +481,9 @@ def main():
             "index.html",
             "style.css",
             "app.js",
+            "guides.js",
+            "guides.css",
+            "specs.js",
             "atlas-data.js",
             "markdown.js",
             "LICENSE-VoltAgent.txt",
@@ -492,6 +500,15 @@ def main():
     themes = Counter(row["theme"] for row in rows)
     print(
         f"成功解析 {len(rows)}/{len(files) + len(remote)} · 本地 {len(files)} · 官网 CSS {len(remote)} · light {themes['light']} · dark {themes['dark']} · 错误 0"
+    )
+    print(
+        "图鉴 · ",
+        len({b["example"][0] for b in rows}),
+        "种示例布局 · ",
+        {
+            k: sum(len(s[k]) for s in specs.values())
+            for k in ["types", "colors", "space", "radius", "components"]
+        },
     )
     changes = [
         r["id"] + "(" + ",".join(r["fallback"]) + ")" for r in rows if r["fallback"]

@@ -193,7 +193,23 @@ def offline_preview(browser):
             assert page.evaluate(
                 "ATLAS.length===134 && Object.keys(ATLAS_MD).length===84"
             )
-            print("Offline reload of #preview/arc OK", flush=True)
+            page.click("#explore")
+            page.wait_for_selector(".scene-letter")
+            assert page.url.endswith("#guide/arc")
+            page.reload(wait_until="networkidle")
+            page.wait_for_selector(".scene-letter")
+            assert page.evaluate("Object.keys(ATLAS_SPECS).length===134")
+            page.click("#pickerBtn")
+            page.click('[data-id="stripe"]')
+            page.wait_for_selector(".scene-money")
+            page.click("#readSpec summary")
+            page.wait_for_function(
+                "document.querySelector('#readSpec pre').textContent===ATLAS_MD.stripe"
+            )
+            print(
+                "Offline reload of #preview/arc, #guide/arc and Stripe document OK",
+                flush=True,
+            )
         finally:
             ctx.close()
             server.shutdown()

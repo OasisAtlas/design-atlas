@@ -2,3 +2,4 @@ brands/*/DESIGN.md -text
 *.json linguist-generated
 docs/atlas-data.js linguist-generated
 docs/markdown.js linguist-generated
+docs/specs.js linguist-generated

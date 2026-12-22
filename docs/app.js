@@ -15,8 +15,7 @@
     sliders:
       '<path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/>',
     copy: '<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
-    prompt:
-      '<path d="M20 11a8.5 8.5 0 0 1-8.5 8.5H4l1.6-3A8.5 8.5 0 1 1 20 11Z"/><path d="M8 10h7m-7 3h4"/>',
+    prompt: '<path d="M20 11a8.5 8.5 0 0 1-8.5 8.5H4l1.6-3A8.5 8.5 0 1 1 20 11Z"/><path d="M8 10h7m-7 3h4"/>',
     search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
     contrast:
       '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>',
@@ -78,6 +77,7 @@
     "airbnb",
     "github",
     "arc",
+    "ghost",
     "dribbble",
     "apple",
     "cursor",
@@ -88,12 +88,9 @@
     "vercel",
     "tesla",
     "sentry",
-    "ghost",
   ];
   const rank = (item) => (order.includes(item.id) ? order.indexOf(item.id) : order.length);
-  const data = window.ATLAS.slice().sort(
-    (a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "en"),
-  );
+  const data = window.ATLAS.slice().sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "en"));
   const byId = new Map(data.map((b) => [b.id, b]));
   const roles = ["bg", "surface", "border", "muted", "text", "accent"];
   const labels = ["背景", "表面", "边框", "次要文字", "正文", "强调"];
@@ -103,7 +100,7 @@
     ? "npx skills add . --skill design-atlas"
     : "npx skills add OasisAtlas/design-atlas --skill design-atlas";
   if (localMode)
-    $("#guide p").textContent =
+    $("#installGuide p").textContent =
       "本地完整版仅供个人使用。在含 SKILL.md 的本地完整版目录运行以下命令，按提示选择客户端。";
   const baseline = {
     name: "默认 AI 蓝紫模板脸",
@@ -207,30 +204,38 @@
     }
     return `<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true" class="mini-art">${drawing}</svg>`;
   }
-  const examples = [
-    [" $48,250", "Total revenue", "View report", "right"],
-    ["In progress", "12 tasks this cycle", "View project", "right"],
-    ["Field notes", "A space for your ideas.", "New note", "plus"],
-    ["Canvas", "Design together.", "Create file", "plus"],
-    ["Daily mix", "24 tracks · 1 hr 32 min", "Play now", "play"],
-    ["City guide", "12 places to explore", "Explore", "right"],
-    ["Form study", "Series 01 · Objects", "View series", "out"],
-  ];
+  const artwork = {
+    money: 0,
+    metric: 0,
+    board: 1,
+    shell: 1,
+    docs: 1,
+    code: 1,
+    search: 1,
+    essay: 2,
+    news: 2,
+    press: 2,
+    letter: 2,
+    chat: 2,
+    studio: 3,
+    gallery: 3,
+    retro: 3,
+    social: 3,
+    voice: 4,
+    media: 4,
+    motion: 4,
+    stay: 5,
+    enterprise: 5,
+    object: 6,
+    market: 6,
+    library: 6,
+    shop: 6,
+  };
   function card(b) {
-    const index = order.indexOf(b.id);
-    const kind =
-      index >= 0 && index <= 5
-        ? index
-        : b.id === "apple"
-          ? 6
-          : b.id === "github"
-            ? 0
-            : b.id === "arc"
-              ? 2
-              : b.id === "dribbble"
-                ? 3
-                : Array.from(b.id).reduce((n, c) => n + c.charCodeAt(0), 0) % 7;
-    const [title, copy, cta, symbol] = examples[kind];
+    const [pattern, usage, title, lead, items, cta] = b.example;
+    const kind = artwork[pattern];
+    const copy = items.slice(0, 2).join(" · ");
+    const symbol = kind === 3 ? "plus" : "right";
     const el = document.createElement("article");
     el.dataset.brand = b.id;
     el.className = "card";
@@ -238,16 +243,16 @@
       b.source === "measured"
         ? `<a class="upstream" href="${esc(b.upstream)}" target="_blank" rel="noopener noreferrer" aria-label="查看 ${esc(b.name)} 上游 DESIGN.md" title="官网 CSS 实测 · 查看上游原文">${icon("out")}原文</a>`
         : `<button data-copy="markdown" aria-label="复制 ${esc(b.name)} DESIGN.md 原文" title="复制 DESIGN.md 原文">${icon("copy")}规范</button>`;
-    el.innerHTML = `<div class="skin mini ${b.fontStyle === "serif" ? "serif" : ""}" data-do="try" title="${esc(b.summary)}">
-    ${art(kind, b)}<div class="mini-copy ${kind === 0 ? "metric" : ""}" lang="en">
-    ${kind === 0 ? "<p>" + copy + "</p>" : ""}<h3>${title}</h3>${kind === 0 ? "" : "<p>" + copy + "</p>"}
-    <span class="mock-btn">${cta} ${icon(symbol)}</span></div></div>
-    <div class="metadata"><h2>${esc(b.name)}</h2>${icon(b.theme)}<span class="tag">${b.scene}</span><div class="pal">${swatches(b)}</div></div>
+    el.innerHTML = `<a class="skin mini ${b.fontStyle === "serif" ? "serif" : ""} ex-${pattern}" href="#guide/${b.id}" aria-label="打开 ${esc(b.name)} 设计图鉴" title="${esc(lead)}">
+    ${art(kind, b)}<div class="mini-copy"><h3>${esc(title)}</h3><p>${esc(copy)}</p>
+    <span class="mock-btn">${esc(cta)} ${icon(symbol)}</span></div></a>
+    <a class="card-guide" href="#guide/${b.id}"><div class="metadata"><h2>${esc(b.name)}</h2>${icon(b.theme)}<span class="tag">${esc(usage)}</span><div class="pal">${swatches(b)}</div></div>
+    <div class="discover"><span>${b.counts[0]} 种文字样式 · ${b.counts[2]} 个组件${b.source === "measured" ? "样本" : ""}</span><b>设计图鉴 ${icon("right")}</b></div></a>
     <div class="actions">
       ${ref}
       <button data-copy="prompt" aria-label="复制 ${esc(b.name)} 重做指令" title="复制重做页面指令">${icon("prompt")}指令</button>
       <button data-copy="skill" aria-label="复制 ${esc(b.name)} Skill 安装和调用命令" title="复制 Skill 安装和调用命令">${icon("terminal")}Skill</button>
-      <button data-do="try" class="try" aria-label="进入 ${esc(b.name)} 实时换肤预览">实时预览 ${icon("out")}</button>
+      <button data-do="try" class="try" aria-label="进入 ${esc(b.name)} 实时换肤预览">实时换肤 ${icon("out")}</button>
     </div>`;
     skin(el.querySelector(".mini"), b);
     return el;
@@ -261,6 +266,7 @@
       b.font,
       b.fontStyle,
       b.summary,
+      ...b.example.slice(1),
       ...Object.values(b.palette),
     ]
       .join(" ")
@@ -305,11 +311,38 @@
         )
         .join("") || "<p>没有匹配的品牌</p>";
   }
+  let guideMode = false,
+    loadingSpecs;
+  const showGuide = window.createGuide({ $, icon, skin, esc, copy, invoke });
+  function mountGuide(b) {
+    if (window.ATLAS_SPECS) {
+      showGuide(b, window.ATLAS_SPECS[b.id]);
+      return;
+    }
+    $("#guide").textContent = "正在载入设计图鉴…";
+    if (!loadingSpecs) {
+      loadingSpecs = document.createElement("script");
+      loadingSpecs.src = "./specs.js";
+      loadingSpecs.onload = () => {
+        if (guideMode) mountGuide(current);
+      };
+      loadingSpecs.onerror = () => {
+        loadingSpecs = null;
+        $("#guide").innerHTML = '<button data-do="retry">图鉴加载失败，点此重试</button>';
+      };
+      document.head.append(loadingSpecs);
+    }
+  }
   function pick(b) {
     current = b;
     $("#pickerBtn b").textContent = b.name;
     const target = $("#compare").checked ? baseline : b;
-    $("#previewLink").href = "#preview/" + b.id;
+    $("#fromGuide").href = $("#previewLink").href = "#preview/" + b.id;
+    $("#explore").href = $("#guideLink").href = "#guide/" + b.id;
+    $("#explore").innerHTML =
+      `<b>${esc(b.name)} 设计图鉴</b><span>${esc(b.example[1])} · 字体层级、配色、间距与组件</span><strong>查看图鉴 ${icon("right")}</strong>`;
+    if (guideMode) mountGuide(b);
+    document.title = `${b.name} · ${guideMode ? "设计图鉴" : "实时换肤"} · Design Atlas`;
     $("#selected").textContent = target.name;
     const buttonValue = parseFloat(target.buttonRadius) >= 999 ? "胶囊" : target.buttonRadius;
     $("#metrics").textContent = `${target.font}  ·  圆角 ${target.radius}  ·  按钮 ${buttonValue}`;
@@ -333,14 +366,22 @@
   }
   function route() {
     const id = location.hash.split("/")[1];
-    const preview = location.hash.startsWith("#preview");
+    guideMode = location.hash.startsWith("#guide/");
+    const preview = guideMode || location.hash.startsWith("#preview");
+    $("#guide").hidden = $("#fromGuide").hidden = !guideMode;
+    $("#preview").setAttribute("aria-label", guideMode ? "设计图鉴" : "实时换肤");
+    $("#quick").hidden = $(".switch").hidden = guideMode;
+    if (!guideMode) $("#guide").replaceChildren();
     const wasGallery = !$("#library").hidden;
     if (preview && wasGallery) wallY = window.scrollY;
     $("#library").hidden = preview;
     $("#preview").hidden = !preview;
-    $("#libraryLink").toggleAttribute("aria-current", !preview);
-    $("#previewLink").toggleAttribute("aria-current", preview);
-    (preview ? $("#previewLink") : $("#libraryLink")).setAttribute("aria-current", "page");
+    all(".views a").forEach((a) => a.removeAttribute("aria-current"));
+    $(guideMode ? "#guideLink" : preview ? "#previewLink" : "#libraryLink").setAttribute(
+      "aria-current",
+      "page",
+    );
+    if (!preview) document.title = "Design Atlas · 品牌设计风格库";
     if (preview) {
       $("#compare").checked = false;
       $("#find").value = "";
@@ -357,7 +398,8 @@
     if (!b) return;
     $("#compare").checked = false;
     pick(b);
-    history.replaceState(null, "", "#preview/" + b.id);
+    history.replaceState(null, "", (guideMode ? "#guide/" : "#preview/") + b.id);
+    if (guideMode) window.scrollTo(0, 0);
     $("#pickerBtn").setAttribute("aria-expanded", "false");
   }
   function graph() {
@@ -385,7 +427,7 @@
     $("#dialogTitle").textContent = text ? "手动复制" : "安装 Design Atlas";
     $("#usage").textContent = invoke(current);
     $("#manual").hidden = !text;
-    $("#guide").hidden = !!text;
+    $("#installGuide").hidden = !!text;
     document.body.style.overflow = "hidden";
     if (text) {
       const node = $("#manual textarea");
@@ -488,6 +530,7 @@
       limit += 18;
       render(true);
     }
+    if (d.do === "retry") mountGuide(current);
     if (d.do === "try") location.hash = "preview/" + b.id;
     if (d.do === "back") location.hash = "library";
     if (d.do === "reset") {
@@ -526,7 +569,7 @@
       !e.metaKey &&
       !e.ctrlKey &&
       !e.altKey &&
-      !e.target.matches("input,textarea,select")
+      !e.target.matches("input,textarea,select,[contenteditable]")
     ) {
       e.preventDefault();
       if ($("#library").hidden) $("#pickerBtn").setAttribute("aria-expanded", "true");

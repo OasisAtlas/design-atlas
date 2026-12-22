@@ -1,11 +1,14 @@
 // This cache is scoped to this Pages project, even on shared github.io hosts.
 const prefix = "design-atlas:" + self.registration.scope + ":";
-const cacheName = prefix + "39caa345045697c3";
+const cacheName = prefix + "5ccf63b3fe569530";
 const files = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
+  "./guides.js",
+  "./guides.css",
+  "./specs.js",
   "./atlas-data.js",
   "./markdown.js",
   "./LICENSE-VoltAgent.txt",
